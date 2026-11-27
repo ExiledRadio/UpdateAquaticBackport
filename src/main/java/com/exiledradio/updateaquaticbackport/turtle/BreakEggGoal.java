@@ -97,7 +97,8 @@ public class BreakEggGoal extends MoveToBlockGoal {
         }
         if (this.breakingTime % 2 == 0) {
             this.creature.motionY = -0.3D;
-            if (this.breakingTime % 6 == 0) {
+            // 26.4 Pre-Release 1: a silent zombie breaks eggs silently.
+            if (this.breakingTime % 6 == 0 && !this.creature.isSilent()) {
                 world.playSound(null, this.destinationBlock, TurtleSounds.ZOMBIE_DESTROY_EGG, SoundCategory.HOSTILE, 0.5F,
                         0.9F + random.nextFloat() * 0.2F);
             }
@@ -109,7 +110,9 @@ public class BreakEggGoal extends MoveToBlockGoal {
                     ((WorldServer) world).spawnParticle(EnumParticleTypes.EXPLOSION_NORMAL, egg.getX() + 0.5D, egg.getY(), egg.getZ() + 0.5D, 1,
                             random.nextGaussian() * 0.02D, random.nextGaussian() * 0.02D, random.nextGaussian() * 0.02D, 0.15F);
                 }
-                world.playSound(null, egg, TurtleSounds.EGG_BREAK, SoundCategory.BLOCKS, 0.7F, 0.9F + world.rand.nextFloat() * 0.2F);
+                if (!this.creature.isSilent()) {
+                    world.playSound(null, egg, TurtleSounds.EGG_BREAK, SoundCategory.BLOCKS, 0.7F, 0.9F + world.rand.nextFloat() * 0.2F);
+                }
             }
         }
         ++this.breakingTime;
