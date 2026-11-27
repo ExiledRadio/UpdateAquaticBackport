@@ -1,6 +1,7 @@
 # 1.2.4
 
 *   **Faster world generation**: bubble columns look up the world's height once per chunk, not once per column.
+*   A silent zombie tramples turtle eggs without a sound, as in 26.4.
 
 # 1.2.3
 
