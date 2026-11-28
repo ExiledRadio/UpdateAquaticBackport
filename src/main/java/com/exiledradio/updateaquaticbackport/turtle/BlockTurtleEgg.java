@@ -120,14 +120,14 @@ public class BlockTurtleEgg extends Block {
         world.playSound(null, pos, TurtleSounds.EGG_BREAK, SoundCategory.BLOCKS, 0.7F, 0.9F + world.rand.nextFloat() * 0.2F);
         int eggs = state.getValue(EGGS);
         if (eggs <= 1) {
+            // Backport Core 1.5.0's patch of World.destroyBlock emits block_destroy, as today's destroyBlock does.
             world.destroyBlock(pos, false);
         } else {
             world.setBlockState(pos, state.withProperty(EGGS, eggs - 1), 2);
             world.playEvent(2001, pos, Block.getStateId(state));
+            // Current Java's game event (vibrations), through Backport Core: one egg of several broken.
+            gameEvent(world, GameEvent.BLOCK_DESTROY, pos, state);
         }
-        // Current Java's game events (vibrations), through Backport Core: an egg broken is block_destroy, whether
-        // the block stays or goes (today's destroyBlock emits it itself).
-        gameEvent(world, GameEvent.BLOCK_DESTROY, pos, state);
     }
 
     /** Server only; Backport Core's dispatcher does nothing until a backport with listeners turns it on. */

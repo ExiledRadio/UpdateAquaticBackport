@@ -12,7 +12,7 @@
 *   **Silk Touch on snow layers** drops one snow layer for each layer.
 *   **A 2x2 spruce grown from saplings** turns the ground around it to podzol.
 *   **Damaged fishing rods and bows** craft carrots on a stick and dispensers, and **purpur pillars** craft purpur slabs and stairs (1.13.1).
-*   **"How Did We Get Here?"** also needs Slow Falling, Conduit Power and Dolphin's Grace.
+*   **"How Did We Get Here?"** also needs Slow Falling, Conduit Power and Dolphin's Grace (through Backport Core).
 *   **`/time set noon` and `/time set midnight`** (6000 and 18000). Game Drops Backport's `/time` already has them.
 *   **`/give` takes more than a stack** and gives it as several stacks, up to 100 stacks.
 *   **Beacons hum** while they work, and sound when they start or stop working and when a player picks their powers.
@@ -23,6 +23,8 @@
 *   **Clicking an item in the Creative inventory selects the search text**, so typing replaces it.
 *   **Turtle eggs make vibrations** when they crack, hatch or break, for the Sculk Sensors of Wild Update Backport and the other backports that listen.
 *   A silent zombie tramples turtle eggs without a sound, as in 26.4.
+
+Needs Backport Core 1.5.0 or newer.
 
 # 1.2.4
 

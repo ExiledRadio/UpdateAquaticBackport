@@ -89,9 +89,9 @@ From `research/xisumavoid/reports/UpdateAquatic.md` (rows marked missing). Tests
     grows it, then `WorldGenMegaPineTree.generateSaplings` places podzol, as 1.14.4's `MegaPineTree.place` ends.
 *   **Recipes** (`BlocksContent.widen`): vanilla's carrot on a stick, dispenser, purpur slab and purpur stairs edited in
     place.
-*   **"How Did We Get Here?"** (`AllEffectsAdvancement`): 1.12.2 reads vanilla advancements only from its jar or a
-    world, so the loaded criterion gets Slow Falling, Conduit Power and Dolphin's Grace (each if registered), checked
-    every server tick since `/reload` loads advancements again.
+*   **"How Did We Get Here?"**: Backport Core 1.5.0's `advancement.AllEffects` edits the advancement; this mod
+    registers Slow Falling, Conduit Power and Dolphin's Grace with it in pre-init (`BlockChanges.preInit`), each only
+    while its stream registered the effect.
 *   **Commands** (`Commands113`): `/time set noon|midnight` (not with Game Drops Backport, whose `/time` has them);
     `/give` over a stack, split as 1.13's `giveItem`, up to 100 stacks.
 *   **Beacon sounds** (`BeaconSounds`, 1.14.4's `BeaconTileEntity`): 1.13's four sound files. After the world tick on
@@ -108,9 +108,10 @@ From `research/xisumavoid/reports/UpdateAquatic.md` (rows marked missing). Tests
     that compares names ignoring case when the setting is on; a click on the Creative grid selects the search text
     (`setCursorPositionEnd`, `setSelectionPos(0)`), as 1.14.4's `handleMouseClick`. The Creative click is not covered
     by the automated client test.
-*   **Turtle eggs** (`turtle/BlockTurtleEgg`): cracking is `block_change`, hatching and losing an egg are
+*   **Turtle eggs** (`turtle/BlockTurtleEgg`): cracking is `block_change`, hatching and losing one of several eggs are
     `block_destroy` (26.3's `TurtleEggBlock`), through Backport Core's game events (nothing happens until a backport
-    that listens, such as Wild Update Backport, turns them on).
+    that listens, such as Wild Update Backport, turns them on). The last egg goes through `World.destroyBlock`, which
+    Backport Core 1.5.0's patch P82 makes emit `block_destroy` itself, as today's `destroyBlock`.
 *   **Already 1.12.2**: the witch's nose bob (M9): 1.12.2's `ModelWitch.setRotationAngles` has the same code as 1.14.4's.
 
 Left from that report, and why:
@@ -130,7 +131,7 @@ Left from that report, and why:
 *   U3 frame map marker fixes (MC-73): not clear from the video what changed.
 *   U14 statistics: the absorbed, resisted and shield-blocked amounts exist only inside `damageEntity` and
     `attackEntityFrom`; exact numbers need a new patch there.
-*   Cmd6 `/bossbar`, Cmd8 `/forceload`: `family-notes/COMMANDS.md` puts them in Core (1.5.0).
+*   Cmd6 `/bossbar`, Cmd8 `/forceload`: `family-notes/COMMANDS.md` puts them in Core; Core 1.5.0 does not have them.
 
 ## Not done
 

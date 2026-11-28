@@ -49,6 +49,13 @@ public final class BlockChanges {
             Blocks.FLOWING_LAVA.setTickRandomly(false);
         }
         MinecraftForge.TERRAIN_GEN_BUS.register(Saplings.class);
+        // How Did We Get Here? asks for 1.13's three effects (Backport Core 1.5.0's AllEffects edits the advancement);
+        // each counts only while its stream registered it.
+        for (String name : new String[] {"slow_falling", "conduit_power", "dolphins_grace"}) {
+            final net.minecraft.util.ResourceLocation id = new net.minecraft.util.ResourceLocation(UpdateAquaticBackport.MOD_ID, name);
+            com.exiledradio.backportcore.advancement.AllEffects.register(name,
+                    () -> net.minecraftforge.fml.common.registry.ForgeRegistries.POTIONS.getValue(id));
+        }
     }
 
     @SubscribeEvent

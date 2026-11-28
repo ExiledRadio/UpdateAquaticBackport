@@ -2,7 +2,6 @@ package com.exiledradio.updateaquaticbackport.selftest;
 
 import com.exiledradio.updateaquaticbackport.ModConfig;
 import com.exiledradio.updateaquaticbackport.UpdateAquaticBackport;
-import com.exiledradio.updateaquaticbackport.mechanics.AllEffectsAdvancement;
 import com.exiledradio.updateaquaticbackport.mechanics.BannerMarkers;
 import com.exiledradio.updateaquaticbackport.mechanics.Commands113;
 import com.exiledradio.updateaquaticbackport.mechanics.FurnaceXp;
@@ -468,10 +467,32 @@ public final class ParitySelfTest implements SelfTest {
 
     // --------------------------------------------------------------------------------------- all effects
 
+    /** The effects the all_effects criterion asks for (vanilla's private fields, found by type). */
+    @SuppressWarnings("unchecked")
+    private static Map<Potion, MobEffectsPredicate.InstancePredicate> effects(Advancement advancement) {
+        try {
+            Object instance = advancement.getCriteria().get("all_effects").getCriterionInstance();
+            Object predicate = only(instance.getClass(), MobEffectsPredicate.class).get(instance);
+            return (Map<Potion, MobEffectsPredicate.InstancePredicate>) only(MobEffectsPredicate.class, Map.class).get(predicate);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    private static java.lang.reflect.Field only(Class<?> owner, Class<?> type) throws NoSuchFieldException {
+        for (java.lang.reflect.Field f : owner.getDeclaredFields()) {
+            if (type.isAssignableFrom(f.getType()) && !java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                f.setAccessible(true);
+                return f;
+            }
+        }
+        throw new NoSuchFieldException(type.getSimpleName());
+    }
+
     private void allEffects(Check c) {
         c.section("How Did We Get Here?");
         Advancement advancement = c.world.getMinecraftServer().getAdvancementManager().getAdvancement(new ResourceLocation("minecraft", "nether/all_effects"));
-        Map<Potion, MobEffectsPredicate.InstancePredicate> wanted = advancement == null ? null : AllEffectsAdvancement.effects(advancement);
+        Map<Potion, MobEffectsPredicate.InstancePredicate> wanted = advancement == null ? null : effects(advancement);
         c.ok(wanted != null, "the all_effects criterion is readable");
         if (wanted == null) {
             return;
@@ -577,6 +598,11 @@ public final class ParitySelfTest implements SelfTest {
             heard.clear();
             block.removeOneEgg(c.world, egg, c.world.getBlockState(egg));
             c.ok(heard.contains("block_destroy") && c.world.getBlockState(egg).getBlock() == block, "breaking one of two eggs is block_destroy: " + heard);
+            heard.clear();
+            block.removeOneEgg(c.world, egg, c.world.getBlockState(egg));
+            c.ok(heard.size() == 1 && heard.contains("block_destroy") && c.world.isAirBlock(egg),
+                    "breaking the last egg is one block_destroy (Backport Core's destroyBlock patch): " + heard);
+            c.world.setBlockState(egg, two, 2);
             heard.clear();
             block.hatch(c.world, egg, c.world.getBlockState(egg), rand);
             c.ok(heard.contains("block_destroy"), "hatching is block_destroy: " + heard);
