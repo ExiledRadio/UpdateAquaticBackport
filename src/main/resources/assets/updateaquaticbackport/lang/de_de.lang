@@ -417,6 +417,22 @@ config.updateaquaticbackport.mechanics.creativeSleep=Schlafen im Kreativmodus tr
 config.updateaquaticbackport.mechanics.creativeSleep.tooltip=Spieler im Kreativmodus können schlafen, auch wenn Monster in der Nähe sind.
 config.updateaquaticbackport.mechanics.chestPairing=Truhenverbindung wie in 1.13
 config.updateaquaticbackport.mechanics.chestPairing.tooltip=Truhen verbinden sich wie in 1.13: Eine beim Schleichen platzierte Truhe bleibt einzeln, sodass zwei Truhen nebeneinander stehen können, und neben einer großen Truhe kann eine Truhe platziert werden. Eine große Truhe bleibt, wie sie ist.
+config.updateaquaticbackport.mechanics.furnaceXp=Öfen speichern Erfahrung
+config.updateaquaticbackport.mechanics.furnaceXp.tooltip=Öfen behalten die Erfahrung aus allem, was sie schmelzen, auch aus Gegenständen, die ein Trichter herausnimmt, und geben sie ganz dem nächsten Spieler, der etwas aus dem Ergebnisfeld nimmt, oder lassen sie fallen, wenn sie abgebaut werden.
+config.updateaquaticbackport.mechanics.bannerMarkers=Bannermarkierungen auf Karten
+config.updateaquaticbackport.mechanics.bannerMarkers.tooltip=Eine Karte auf einem Banner benutzt markiert es auf der Karte in der Farbe des Banners, mit seinem Namen, falls es benannt wurde. Die Karte erneut darauf benutzt entfernt die Markierung.
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate=Kein zufälliges Fließen
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate.tooltip=Fließendes Wasser und fließende Lava breiten sich nur aus, wenn sich ein Block neben ihnen ändert, nicht zusätzlich zu zufälligen Zeiten.
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse=Werkzeuge brechen beim letzten Gebrauch
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse.tooltip=Werkzeuge, Waffen und Rüstung zerbrechen bei dem Gebrauch, der ihre Haltbarkeit auf 0 bringt, sodass die angezeigte Haltbarkeit die verbleibenden Gebräuche sind.
+config.updateaquaticbackport.mechanics.minecartSteering=Nur Spieler lenken Loren
+config.updateaquaticbackport.mechanics.minecartSteering.tooltip=Nur Spieler können eine Lore, in der sie sitzen, durch Vorwärtsgehen anschieben; Kreaturen in einer Lore lenken sie nicht mehr.
+config.updateaquaticbackport.mechanics.leverParticles=Hebelpartikel
+config.updateaquaticbackport.mechanics.leverParticles.tooltip=Eingeschaltete Hebel geben ab und zu einen kleinen Redstone-Partikel ab.
+config.updateaquaticbackport.mechanics.silkTouchSnow=Behutsamkeit bei Schneeschichten
+config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Behutsamkeit auf Schneeschichten lässt die Schneeschichten fallen, eine für jede Schicht.
+config.updateaquaticbackport.mechanics.sprucePodzol=Podsol unter gewachsenen Fichten
+config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Eine aus Setzlingen gewachsene 2x2-Fichte verwandelt den Boden um sich herum in Podsol.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

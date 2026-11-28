@@ -417,6 +417,22 @@ config.updateaquaticbackport.mechanics.creativeSleep=创造模式下在怪物附
 config.updateaquaticbackport.mechanics.creativeSleep.tooltip=创造模式下的玩家在附近有怪物时也能睡觉。
 config.updateaquaticbackport.mechanics.chestPairing=1.13 箱子合并
 config.updateaquaticbackport.mechanics.chestPairing.tooltip=箱子按 1.13 的方式合并：潜行时放置的箱子保持单个，因此两个箱子可以并排放置，大型箱子旁边也可以放置箱子。大型箱子保持不变。
+config.updateaquaticbackport.mechanics.furnaceXp=熔炉储存经验
+config.updateaquaticbackport.mechanics.furnaceXp.tooltip=熔炉会储存冶炼所得的经验，包括被漏斗取出的物品，并全部交给下一个从产物栏取物的玩家，或在被破坏时掉落。
+config.updateaquaticbackport.mechanics.bannerMarkers=地图上的旗帜标记
+config.updateaquaticbackport.mechanics.bannerMarkers.tooltip=对旗帜使用已填充的地图，会在地图上以旗帜的颜色标记它；若旗帜有名字，也会显示名字。再次使用地图会移除标记。
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate=液体不再随机扩散
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate.tooltip=流动的水和熔岩只在相邻方块变化时扩散，不再在随机时刻扩散。
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse=工具在最后一次使用时损坏
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse.tooltip=工具、武器和盔甲在耐久度降为0的那次使用时损坏，因此显示的耐久度就是剩余的使用次数。
+config.updateaquaticbackport.mechanics.minecartSteering=只有玩家能驾驶矿车
+config.updateaquaticbackport.mechanics.minecartSteering.tooltip=只有玩家能通过向前走来推动所乘坐的矿车；乘坐矿车的生物不再驾驶它。
+config.updateaquaticbackport.mechanics.leverParticles=拉杆粒子
+config.updateaquaticbackport.mechanics.leverParticles.tooltip=开启的拉杆会不时冒出一个小小的红石粒子。
+config.updateaquaticbackport.mechanics.silkTouchSnow=精准采集雪层
+config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=用精准采集挖掘雪层会掉落雪层，每层一个。
+config.updateaquaticbackport.mechanics.sprucePodzol=长成的云杉下生成灰化土
+config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=由树苗长成的2x2云杉会把周围的地面变成灰化土。
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

@@ -417,6 +417,22 @@ config.updateaquaticbackport.mechanics.creativeSleep=Sen w trybie kreatywnym prz
 config.updateaquaticbackport.mechanics.creativeSleep.tooltip=Gracze w trybie kreatywnym mogą spać, gdy w pobliżu są potwory.
 config.updateaquaticbackport.mechanics.chestPairing=Łączenie skrzyń z 1.13
 config.updateaquaticbackport.mechanics.chestPairing.tooltip=Skrzynie łączą się jak w 1.13: skrzynia postawiona podczas skradania zostaje pojedyncza, więc dwie skrzynie mogą stać obok siebie, a skrzynię można postawić obok dużej skrzyni. Duża skrzynia pozostaje bez zmian.
+config.updateaquaticbackport.mechanics.furnaceXp=Piece przechowują doświadczenie
+config.updateaquaticbackport.mechanics.furnaceXp.tooltip=Piece zachowują doświadczenie z tego, co przetapiają, także z przedmiotów wyjętych przez lej, i oddają je całe następnemu graczowi, który weźmie wynik, lub upuszczają je po zniszczeniu.
+config.updateaquaticbackport.mechanics.bannerMarkers=Znaczniki sztandarów na mapach
+config.updateaquaticbackport.mechanics.bannerMarkers.tooltip=Użycie zapełnionej mapy na sztandarze zaznacza go na mapie w kolorze sztandaru, z jego nazwą, jeśli go nazwano. Ponowne użycie mapy usuwa znacznik.
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate=Bez losowego rozlewania cieczy
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate.tooltip=Płynąca woda i lawa rozlewają się tylko wtedy, gdy zmienia się blok obok nich, a nie także w losowych chwilach.
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse=Narzędzia psują się przy ostatnim użyciu
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse.tooltip=Narzędzia, broń i zbroja psują się przy użyciu, które sprowadza ich wytrzymałość do 0, więc pokazana wytrzymałość to liczba pozostałych użyć.
+config.updateaquaticbackport.mechanics.minecartSteering=Tylko gracze kierują wagonikami
+config.updateaquaticbackport.mechanics.minecartSteering.tooltip=Tylko gracze mogą pchać wagonik, którym jadą, idąc do przodu; stworzenia w wagoniku już nim nie kierują.
+config.updateaquaticbackport.mechanics.leverParticles=Cząsteczki dźwigni
+config.updateaquaticbackport.mechanics.leverParticles.tooltip=Włączone dźwignie co jakiś czas wydzielają małą cząsteczkę czerwonego kamienia.
+config.updateaquaticbackport.mechanics.silkTouchSnow=Jedwabny dotyk na warstwach śniegu
+config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Jedwabny dotyk na warstwach śniegu upuszcza warstwy śniegu, po jednej na każdą warstwę.
+config.updateaquaticbackport.mechanics.sprucePodzol=Bielica pod wyrośniętymi świerkami
+config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Świerk 2x2 wyrośnięty z sadzonek zamienia ziemię wokół siebie w bielicę.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

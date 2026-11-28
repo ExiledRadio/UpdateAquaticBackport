@@ -63,6 +63,9 @@ public final class BubbleContent {
         Content.multipart(column);
         LegacyWater.always(column);
         GameRegistry.registerWorldGenerator(new BubbleGenerator(), GENERATOR_WEIGHT);
+        // 1.13's magma block never boils away the water above it: its random tick only hisses inside water
+        // (impossible here), and the column comes from BubbleEvents. 1.12.2's random tick set the water above to air.
+        net.minecraft.init.Blocks.MAGMA.setTickRandomly(false);
     }
 
     @SubscribeEvent

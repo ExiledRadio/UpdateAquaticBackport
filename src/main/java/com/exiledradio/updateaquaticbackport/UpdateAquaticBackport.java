@@ -60,6 +60,7 @@ public final class UpdateAquaticBackport {
         com.exiledradio.updateaquaticbackport.lookfeel.LookAndFeel.preInit();
         com.exiledradio.updateaquaticbackport.structure.StructureContent.preInit();
         com.exiledradio.updateaquaticbackport.swim.SwimContent.preInit(event.getSide().isClient());
+        com.exiledradio.updateaquaticbackport.mechanics.BlockChanges.preInit();
 
         // Client-only setup lives in a class a dedicated server never loads. The call names no client
         // type, so this class verifies on a server - a guarded method here would not.
@@ -93,6 +94,7 @@ public final class UpdateAquaticBackport {
 
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
+        com.exiledradio.updateaquaticbackport.mechanics.Commands113.register(event);
     }
 
     /**

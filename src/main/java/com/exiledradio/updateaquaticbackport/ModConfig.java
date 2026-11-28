@@ -410,6 +410,42 @@ public final class ModConfig {
                 "side, and a chest can be placed beside a double chest. A double chest stays as it is."})
         @Config.LangKey("config.updateaquaticbackport.mechanics.chestPairing")
         public boolean chestPairing = true;
+
+        @Config.Comment({"Furnaces keep the experience from what they smelt, items a hopper takes out included, and give all of",
+                "it to the next player who takes from the output, or drop it when broken."})
+        @Config.LangKey("config.updateaquaticbackport.mechanics.furnaceXp")
+        public boolean furnaceXp = true;
+
+        @Config.Comment({"Using a filled map on a banner marks it on the map in the banner's color, with its name if it was",
+                "named. Using the map on it again removes the mark."})
+        @Config.LangKey("config.updateaquaticbackport.mechanics.bannerMarkers")
+        public boolean bannerMarkers = true;
+
+        @Config.RequiresMcRestart
+        @Config.Comment("Flowing water and lava spread only when a block next to them changes, not also at random times.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate")
+        public boolean liquidsSpreadOnUpdate = true;
+
+        @Config.Comment("Tools, weapons and armor break on the use that brings their durability to 0, so the durability shown is the uses left.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.toolsBreakOnLastUse")
+        public boolean toolsBreakOnLastUse = true;
+
+        @Config.Comment("Only players can push a minecart they ride by walking forward; mobs riding one no longer steer it.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.minecartSteering")
+        public boolean minecartSteering = true;
+
+        @Setting.Client
+        @Config.Comment("Levers that are on give off a small redstone particle now and then.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.leverParticles")
+        public boolean leverParticles = true;
+
+        @Config.Comment("Silk Touch on snow layers drops the snow layers, one for each layer.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.silkTouchSnow")
+        public boolean silkTouchSnow = true;
+
+        @Config.Comment("A 2x2 spruce grown from saplings turns the ground around it to podzol.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.sprucePodzol")
+        public boolean sprucePodzol = true;
     }
 
     // ------------------------------------------------------------------------------------------

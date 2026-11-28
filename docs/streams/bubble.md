@@ -33,7 +33,8 @@ or packets used (45-49 and 55-59 stay free).
 *   **Soul sand and magma stay vanilla's**: `BubbleEvents` sees them placed, or water placed over them
     (`NeighborNotifyEvent`), and puts them on a list of its own, worked through by the world tick 20 ticks
     later (1.14.4's tick rate). Vanilla's scheduled tick is not used for them: it would run 1.12.2's magma
-    tick, which boils the water above away.
+    tick, which boils the water above away. Since 1.2.5 the magma block does not tick at random either (1.13's
+    random tick only hisses inside water), so no water above magma boils away.
 *   **Pushing** (1.14.4's `Entity.onEnterBubbleColumn` numbers, unchanged today), from the block's
     `onEntityCollision`, which every entity's move calls on both sides: inside, +0.06 up to 0.7 or -0.03 down
     to -0.3, fall distance reset; in the top block under air, +0.1 up to 1.8 or -0.03 down to -0.9, with
@@ -101,8 +102,6 @@ or packets used (45-49 and 55-59 stay free).
     sets it quietly) is not noticed until something next to it changes.
 *   Water does not flow out of the side of a column into a hole dug next to it (the column is not a vanilla
     liquid; the same limit as kelp). Once the column goes, its water flows normally.
-*   Vanilla 1.12.2's magma block still boils away plain water above it on a random tick when there is no
-    column (for example flowing water over it). A column above it is safe.
 *   Boats from other mods with their own renderer do not tilt (they still sink and are thrown).
 
 ## For the integrator

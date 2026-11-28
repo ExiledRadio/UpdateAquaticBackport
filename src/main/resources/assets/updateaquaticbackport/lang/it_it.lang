@@ -417,6 +417,22 @@ config.updateaquaticbackport.mechanics.creativeSleep=Dormire in Creativa vicino 
 config.updateaquaticbackport.mechanics.creativeSleep.tooltip=I giocatori in modalità Creativa possono dormire anche con dei mostri nelle vicinanze.
 config.updateaquaticbackport.mechanics.chestPairing=Unione delle casse della 1.13
 config.updateaquaticbackport.mechanics.chestPairing.tooltip=Le casse si uniscono come nella 1.13: una cassa piazzata mentre si è accovacciati resta singola, così due casse possono stare una accanto all'altra, e una cassa può essere piazzata accanto a una cassa grande. Una cassa grande resta com'è.
+config.updateaquaticbackport.mechanics.furnaceXp=Le fornaci conservano l'esperienza
+config.updateaquaticbackport.mechanics.furnaceXp.tooltip=Le fornaci conservano l'esperienza di ciò che cuociono, compresi gli oggetti presi da una tramoggia, e la danno tutta al prossimo giocatore che prende dal risultato, o la lasciano cadere quando vengono rotte.
+config.updateaquaticbackport.mechanics.bannerMarkers=Stendardi sulle mappe
+config.updateaquaticbackport.mechanics.bannerMarkers.tooltip=Usare una mappa piena su uno stendardo lo segna sulla mappa nel colore dello stendardo, con il suo nome se ne ha uno. Usare di nuovo la mappa su di esso toglie il segno.
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate=Nessuna espansione casuale dei liquidi
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate.tooltip=L'acqua e la lava che scorrono si espandono solo quando cambia un blocco accanto a loro, non anche in momenti casuali.
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse=Gli strumenti si rompono all'ultimo uso
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse.tooltip=Strumenti, armi e armature si rompono con l'uso che porta la loro durabilità a 0, quindi la durabilità mostrata è il numero di usi rimasti.
+config.updateaquaticbackport.mechanics.minecartSteering=Solo i giocatori guidano i carrelli
+config.updateaquaticbackport.mechanics.minecartSteering.tooltip=Solo i giocatori possono spingere il carrello su cui viaggiano camminando in avanti; le creature su un carrello non lo guidano più.
+config.updateaquaticbackport.mechanics.leverParticles=Particelle delle leve
+config.updateaquaticbackport.mechanics.leverParticles.tooltip=Le leve attive emettono ogni tanto una piccola particella di redstone.
+config.updateaquaticbackport.mechanics.silkTouchSnow=Tocco di velluto sulla neve
+config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Tocco di velluto sugli strati di neve fa cadere gli strati di neve, uno per ogni strato.
+config.updateaquaticbackport.mechanics.sprucePodzol=Podzol sotto gli abeti cresciuti
+config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Un abete 2x2 cresciuto da arbusti trasforma il terreno intorno in podzol.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

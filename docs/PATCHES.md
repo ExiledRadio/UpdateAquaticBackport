@@ -182,6 +182,70 @@ under `mod/asm/plugins/vanilla`: no `EntityLiving`, `BlockPumpkin`, `BlockLog`, 
     containers stay 1.12.2's.
 *   **Tested** (`-Pselftest=chests`, and `runClient -Pselftest=clientmech`): see `docs/streams/mechanics.md`.
 
+## P12. Furnaces store experience
+
+*   **Classes**: `net.minecraft.tileentity.TileEntityFurnace`, `net.minecraft.inventory.SlotFurnaceOutput`,
+    `net.minecraft.block.BlockFurnace`. **Transformer**: `asm/FurnaceXpPatch`. **Hooks**: `mechanics/FurnaceXp`.
+    **Setting**: `mechanics.furnaceXp`. **Since**: 1.2.5.
+*   **Vanilla 1.13+**: `AbstractFurnaceTileEntity` counts each recipe it smelts (`recipeAmounts`, saved as
+    `RecipesUsed`), however the output leaves; `FurnaceResultSlot.onCrafting` gives all of it to the player taking
+    from the output, whatever they take; 1.16+ drops it as orbs when the furnace is broken (current Java). 1.12.2 gives
+    experience only for the items a player takes, so a hopper's items give none.
+*   **Why a patch**: smelting, taking and breaking happen inside vanilla's methods with no event that can count a
+    smelt or stop 1.12.2's own orbs.
+*   **What changes**: `smeltItem`'s one `ItemStack.shrink(int)` (the input, after the result went in) becomes
+    `FurnaceXp.smelted(stack, amount, this)`, which records the result (item and meta, the furnace's Forge data
+    `updateaquaticbackport:RecipesUsed`) and shrinks. `SlotFurnaceOutput.onCrafting(ItemStack)`'s one
+    `FurnaceRecipes.getSmeltingExperience` becomes `FurnaceXp.slotExperience(recipes, stack, this, this.player)`: for
+    vanilla's furnace it spawns the stored experience at the player (1.14.4's rounding per output) and answers 0, so
+    vanilla's loop spawns nothing. After `BlockFurnace.breakBlock`'s one `InventoryHelper.dropInventoryItems` (skipped
+    while the furnace only lights or goes out), `FurnaceXp.broken(world, pos)` drops it at the furnace. Only
+    `TileEntityFurnace` itself is handled: another mod's subclass (Village & Pillage's smoker and blast furnace) keeps
+    1.12.2's experience.
+*   **Fails safe**: each of the three parts is skipped on its own (logged) if its call is not there exactly once. With
+    the slot part skipped and the others applied, players get 1.12.2's experience per item and the store is dropped
+    when the furnace breaks.
+*   **Tested** (`-Pselftest=parity`): 3 gold smelted store 3; a hopper's take leaves them; shift-clicking the output
+    gives all 5 stored and empties the store; picking up 1 ingot gives all 4 (the hopper's 3 included); lighting and
+    going out keeps the store and drops nothing; breaking drops the 2 stored; the store is saved; with the setting off
+    nothing is stored and 1.12.2's per-item experience is given.
+
+## P13. Tools break on their last use
+
+*   **Class**: `net.minecraft.item.ItemStack`. **Transformer**: `asm/SmallMechanicsPatch`. **Hook**:
+    `MechanicsHooks.breakAbove`. **Setting**: `mechanics.toolsBreakOnLastUse`. **Since**: 1.2.5.
+*   **Vanilla 1.13.1+**: `ItemStack.attemptDamageItem` breaks the item when its damage reaches its durability
+    (`>=`); 1.12.2's `>` gave one more use than the durability shown.
+*   **Why a patch**: the comparison is inside `attemptDamageItem`, which every item's damage goes through.
+*   **What changes**: its one `getMaxDamage()` becomes `MechanicsHooks.breakAbove(this)`: the durability minus 1 with
+    the setting on.
+*   **Fails safe**: not exactly one call: left alone (1.12.2's extra use).
+*   **Tested** (`-Pselftest=parity`): a pickaxe with 2 uses left survives one and breaks on the next; setting off,
+    1.12.2's extra use; an elytra worn to 1 stays.
+
+## P14. Mobs do not steer minecarts
+
+*   **Class**: `net.minecraft.entity.item.EntityMinecart`. **Transformer**: `asm/SmallMechanicsPatch`. **Hook**:
+    `MechanicsHooks.steersCart`. **Setting**: `mechanics.minecartSteering`. **Since**: 1.2.5.
+*   **Vanilla 1.13+** (18w01a): only a player riding a still cart pushes it by walking forward
+    (`AbstractMinecartEntity.moveAlongTrack` tests `instanceof PlayerEntity`); 1.12.2 lets any living passenger.
+*   **What changes**: the one `instanceof EntityLivingBase` in `moveAlongTrack` becomes `MechanicsHooks.steersCart`.
+*   **Fails safe**: not exactly one: left alone.
+*   **Tested** (`-Pselftest=parity`): a zombie walking forward in a still cart leaves it still, a player pushes it,
+    setting off the zombie pushes it.
+
+## P15. Lever particles
+
+*   **Class**: `net.minecraft.block.BlockLever`. **Transformer**: `asm/SmallMechanicsPatch`. **Hook**:
+    `mechanics/client/LeverParticles.animate` (client only). **Setting**: `mechanics.leverParticles`. **Since**: 1.2.5.
+*   **Vanilla 1.13+** (17w48a): `LeverBlock.animateTick`: a lever that is on, a quarter of its display ticks, gives a
+    redstone particle at half size near the tip of its handle. 1.12.2's lever has no `randomDisplayTick`.
+*   **What changes**: `BlockLever` gets a `randomDisplayTick` (SRG name in a release) that calls the hook. Only a
+    client runs display ticks, so a server never loads the client class. 1.12.2's orientations are read as 1.13's
+    flattening reads them (`up_x` is floor facing west, `up_z` floor facing north, and so on).
+*   **Fails safe**: a `randomDisplayTick` already there: nothing added.
+*   **Tested** (`-Pselftest=parity`): the method is there; the particles themselves are client only.
+
 ## P4 and P5: moved to Backport Core
 
 The villages' 1.13 biome point (P4) and the 1.13 pick of the strongholds' and spawn point's biome search (P5)

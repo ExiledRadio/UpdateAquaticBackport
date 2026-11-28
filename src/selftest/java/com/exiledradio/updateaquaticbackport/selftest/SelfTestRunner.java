@@ -69,6 +69,7 @@ public final class SelfTestRunner {
             new CommandsFurnaceSelfTest(),
             new MechanicsSelfTest(),
             new ChestSelfTest(),
+            new ParitySelfTest(),
     };
 
     private final List<String> wanted;

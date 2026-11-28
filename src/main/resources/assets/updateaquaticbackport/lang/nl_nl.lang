@@ -417,6 +417,22 @@ config.updateaquaticbackport.mechanics.creativeSleep=Creatief slapen bij monster
 config.updateaquaticbackport.mechanics.creativeSleep.tooltip=Spelers in de creatieve modus kunnen slapen terwijl er monsters in de buurt zijn.
 config.updateaquaticbackport.mechanics.chestPairing=Kistkoppeling van 1.13
 config.updateaquaticbackport.mechanics.chestPairing.tooltip=Kisten koppelen zoals in 1.13: een kist die je sluipend plaatst blijft los, zodat twee kisten naast elkaar kunnen staan, en een kist kan naast een grote kist worden geplaatst. Een grote kist blijft zoals ze is.
+config.updateaquaticbackport.mechanics.furnaceXp=Ovens bewaren ervaring
+config.updateaquaticbackport.mechanics.furnaceXp.tooltip=Ovens bewaren de ervaring van wat ze smelten, ook van voorwerpen die een trechter eruit haalt, en geven alles aan de volgende speler die iets uit het resultaatvak pakt, of laten het vallen als ze worden gebroken.
+config.updateaquaticbackport.mechanics.bannerMarkers=Banieren op kaarten
+config.updateaquaticbackport.mechanics.bannerMarkers.tooltip=Een gevulde kaart op een banier gebruiken markeert die op de kaart in de kleur van de banier, met de naam als hij een naam heeft. De kaart er nog eens op gebruiken haalt de markering weg.
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate=Geen willekeurige vloeistofverspreiding
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate.tooltip=Stromend water en stromende lava verspreiden zich alleen als een blok ernaast verandert, niet ook op willekeurige momenten.
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse=Gereedschap breekt bij laatste gebruik
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse.tooltip=Gereedschap, wapens en harnassen breken bij het gebruik dat hun duurzaamheid op 0 brengt, dus de getoonde duurzaamheid is het aantal keer dat je ze nog kunt gebruiken.
+config.updateaquaticbackport.mechanics.minecartSteering=Alleen spelers sturen mijnkarretjes
+config.updateaquaticbackport.mechanics.minecartSteering.tooltip=Alleen spelers kunnen een mijnkarretje waarin ze zitten duwen door vooruit te lopen; wezens in een mijnkarretje sturen het niet meer.
+config.updateaquaticbackport.mechanics.leverParticles=Hendeldeeltjes
+config.updateaquaticbackport.mechanics.leverParticles.tooltip=Hendels die aan staan geven af en toe een klein redstonedeeltje af.
+config.updateaquaticbackport.mechanics.silkTouchSnow=Zijdezacht op sneeuwlagen
+config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Zijdezacht op sneeuwlagen laat de sneeuwlagen vallen, één per laag.
+config.updateaquaticbackport.mechanics.sprucePodzol=Podzol onder gegroeide sparren
+config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Een 2x2-spar die uit jonge boompjes groeit, verandert de grond eromheen in podzol.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

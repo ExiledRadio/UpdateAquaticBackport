@@ -2,8 +2,10 @@
 
 Package `mechanics` (client part `mechanics/client`). Config `mechanics`: `leafDistance`, `squidBiomes`,
 `floorItemFrames`, `shapedOutlines` (client), `cactusBreaksSigns`, `placementSounds`, `witchHutMushroom` (new
-chunks), `creativeSleep`, `chestPairing`, all on by default. Entity id 30 (block 30-34): `updateaquaticbackport:item_frame`. No
-packets, blocks or items. Patches P7 to P11 (`docs/PATCHES.md`). From the family audit of 2026-11-16
+chunks), `creativeSleep`, `chestPairing`, and since 1.2.5 `furnaceXp`, `bannerMarkers`, `liquidsSpreadOnUpdate`,
+`toolsBreakOnLastUse`, `minecartSteering`, `leverParticles` (client), `silkTouchSnow`, `sprucePodzol`, all on by
+default. Entity id 30 (block 30-34): `updateaquaticbackport:item_frame`. Packet id 90 (block 90-94): banner markers.
+No blocks or items. Patches P7 to P15 (`docs/PATCHES.md`). From the family audit of 2026-11-16
 (`family-notes/MECHANICS_AUDIT_2026-11-16.md`), its 1.13 rows.
 
 ## Changelog section
@@ -61,6 +63,54 @@ packets, blocks or items. Patches P7 to P11 (`docs/PATCHES.md`). From the family
     `ItemBlock`s, and its banner item places on its own; none plays a sound. Forge's place event (server) gives the
     block placed; for a sign, banner, head or redstone dust placed by anything but another mod's `ItemBlock`
     (which plays its own), the block's place sound plays for everyone around at `ItemBlock`'s volume and pitch.
+
+## 1.2.5: gaps from the xisumavoid audit
+
+From `research/xisumavoid/reports/UpdateAquatic.md` (rows marked missing). Tests: `-Pselftest=parity`.
+
+*   **Furnace experience**: patch P12 (`FurnaceXp`).
+*   **Banner map markers** (`BannerMarkers`, 1.14.4's `MapBanner`, `MapData.tryAddBanner`, `removeStaleBanners`):
+    a filled map used on a banner (Forge's right-click event, both sides answer success) toggles a marker for that map
+    in world data `updateaquaticbackport_banner_markers` (by map name: block, base color, custom name). A player holding
+    the map removes, every 10 ticks, the markers within 128 blocks whose banner is gone or changed (in loaded chunks, in
+    the map's dimension). 1.12.2's map packet carries a decoration's type in 4 bits and no name, so markers go to
+    clients in packet 90 (all of a map's, on change and at login) and the client puts them into its map data each
+    frame as decorations that draw themselves through Forge's `MapDecoration.render` (1.13's banner icons, cut from
+    the 1.13-1.19 `map_icons.png`, and the name under them as 1.14.4's renderer draws it), on held maps and in frames.
+*   **Magma**: no random tick (`BubbleContent`), so 1.12.2's boiling never runs. Sneaking: 1.12.2's `Entity.move`
+    already skips `onEntityWalk` for a sneaking player on the ground (as 1.14.4's does), so it took no damage before
+    either; the audit row was wrong, the test covers it.
+*   **Liquids** (`BlockChanges.preInit`): flowing water and lava stop ticking at random. Still lava keeps its random
+    tick (fire), as in 1.13.
+*   **Tools**, **minecarts**, **levers**: patches P13 to P15.
+*   **Silk Touch snow** (`BlockChanges`, harvest drops event): layers, one per layer, as current Java.
+*   **Spruce podzol** (`BlockChanges.Saplings`, Forge's terrain bus): a 2x2 spruce is grown here as 1.12.2's sapling
+    grows it, then `WorldGenMegaPineTree.generateSaplings` places podzol, as 1.14.4's `MegaPineTree.place` ends.
+*   **Recipes** (`BlocksContent.widen`): vanilla's carrot on a stick, dispenser, purpur slab and purpur stairs edited in
+    place.
+*   **"How Did We Get Here?"** (`AllEffectsAdvancement`): 1.12.2 reads vanilla advancements only from its jar or a
+    world, so the loaded criterion gets Slow Falling, Conduit Power and Dolphin's Grace (each if registered), checked
+    every server tick since `/reload` loads advancements again.
+*   **Commands** (`Commands113`): `/time set noon|midnight` (not with Game Drops Backport, whose `/time` has them);
+    `/give` over a stack, split as 1.13's `giveItem`, up to 100 stacks.
+
+Left from that report, and why:
+
+*   O7 biome renames: F3 shows `Biome.biomeName`, which mods (Open Terrain Generator, Biomes O' Plenty, RTG configs)
+    key on; renaming it is not safe, and F3's text is Backport Core's.
+*   O9 Buffet world type: a world type and its screen; large.
+*   W2 Distance Swum: the swim stream keeps 1.12.2's numbers on purpose (`swim.md`).
+*   X4 all-sides mushroom blocks: 1.13 gives each face its own state (64 combinations); 1.12.2's block has 16 fixed
+    variants in its metadata.
+*   X12 infested blocks break instantly: 1.13 only; current Java takes half the time of the plain block, 0.75 for
+    infested stone, which is 1.12.2's value already.
+*   X20 repeater and comparator bottoms: 1.12.2's models already have a stone slab bottom face.
+*   M8 new horse model, M9 witch nose: model work; M13 instant-mining ghost blocks, M14 2-tick repeater into an
+    observer, M15 rail placement: timing and client-server fixes with no clear 1.12.2 cause found.
+*   U2 maps show the highest block, U3 frame map marker fixes: not clear from the video what changed.
+*   U4 beacon hum: needs 1.13's beacon sounds and a beacon tick; U7 advancement colors, U13 creative search and tab
+    list order, U14 statistics, U15 bed death message: Backport Core's screens or new statistics; left for Core.
+*   Cmd6 `/bossbar`, Cmd8 `/forceload`: `family-notes/COMMANDS.md` puts them in Core.
 
 ## Not done
 

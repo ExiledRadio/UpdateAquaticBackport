@@ -17,6 +17,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
  *   15-19 fish            40-44 conduit       65-69 mobs
  *   20-24 turtles         45-49 structures    70-74 water
  *   75-79 swimming        80-84 waterlogging  85-89 woodset
+ *   90-94 mechanics
  * </pre>
  *
  * <p>The channel name is short because Forge caps channel names at 20 characters, one fewer than the
@@ -43,5 +44,7 @@ public final class NetworkHandler {
                 65, net.minecraftforge.fml.relauncher.Side.CLIENT);
         channel.registerMessage(com.exiledradio.updateaquaticbackport.swim.PacketSwimRules.Handler.class,
                 com.exiledradio.updateaquaticbackport.swim.PacketSwimRules.class, 75, net.minecraftforge.fml.relauncher.Side.CLIENT);
+        channel.registerMessage(com.exiledradio.updateaquaticbackport.mechanics.PacketBannerMarkers.Handler.class,
+                com.exiledradio.updateaquaticbackport.mechanics.PacketBannerMarkers.class, 90, net.minecraftforge.fml.relauncher.Side.CLIENT);
     }
 }

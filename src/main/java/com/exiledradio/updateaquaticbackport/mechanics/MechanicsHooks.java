@@ -5,6 +5,7 @@ import com.exiledradio.updateaquaticbackport.ModConfig;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLeaves;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -188,5 +189,27 @@ public final class MechanicsHooks {
      */
     public static boolean noMonstersNear(List<?> monsters, EntityPlayer player) {
         return monsters.isEmpty() || ModConfig.mechanics.creativeSleep && player.isCreative();
+    }
+
+    // ------------------------------------------------------------------------- P13 tools break on last use
+
+    /**
+     * Replaces {@code getMaxDamage()} in {@code ItemStack.attemptDamageItem}'s {@code return getItemDamage() >
+     * getMaxDamage()}: 1.13.1 breaks an item when its damage reaches its durability ({@code >=}), so the durability
+     * shown is the uses left. 1.12.2 broke it one use later.
+     */
+    public static int breakAbove(ItemStack stack) {
+        return ModConfig.mechanics.toolsBreakOnLastUse ? stack.getMaxDamage() - 1 : stack.getMaxDamage();
+    }
+
+    // ----------------------------------------------------------------------------- P14 minecart steering
+
+    /**
+     * Replaces {@code entity instanceof EntityLivingBase} in {@code EntityMinecart.moveAlongTrack}, where a
+     * passenger walking forward pushes a still cart: since 1.13 (18w01a) only a player does, so mobs riding carts
+     * no longer steer them.
+     */
+    public static boolean steersCart(Object passenger) {
+        return ModConfig.mechanics.minecartSteering ? passenger instanceof EntityPlayer : passenger instanceof EntityLivingBase;
     }
 }

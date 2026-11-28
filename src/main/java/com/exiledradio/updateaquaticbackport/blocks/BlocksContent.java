@@ -268,6 +268,16 @@ public final class BlocksContent {
 
         jackOLanternFromCarved(registry);
 
+        // 1.13: a damaged fishing rod or bow still crafts a carrot on a stick or a dispenser (1.12.2's recipes took
+        // only an undamaged one), and 1.13.1: purpur pillars make purpur slabs and stairs as purpur blocks do.
+        widen(registry, "carrot_on_a_stick", new ItemStack(Items.FISHING_ROD),
+                Ingredient.fromStacks(new ItemStack(Items.FISHING_ROD, 1, OreDictionary.WILDCARD_VALUE)));
+        widen(registry, "dispenser", new ItemStack(Items.BOW),
+                Ingredient.fromStacks(new ItemStack(Items.BOW, 1, OreDictionary.WILDCARD_VALUE)));
+        Ingredient purpur = Ingredient.fromStacks(new ItemStack(Blocks.PURPUR_BLOCK), new ItemStack(Blocks.PURPUR_PILLAR));
+        widen(registry, "purpur_slab", new ItemStack(Blocks.PURPUR_BLOCK), purpur);
+        widen(registry, "purpur_stairs", new ItemStack(Blocks.PURPUR_BLOCK), purpur);
+
         // 1.12.2's shells-and-chest recipe made a purple box; 1.13's makes the undyed one. Replaced under
         // vanilla's name so the recipe book and its unlocking advancement still find it. Dyeing (any box
         // plus a dye, vanilla's special recipe) already takes the undyed box, since it is a shulker box.
@@ -295,6 +305,24 @@ public final class BlocksContent {
         for (int i = 0; i < slots.size(); i++) {
             if (slots.get(i) != Ingredient.EMPTY && slots.get(i).apply(pumpkin)) {
                 slots.set(i, carved);
+            }
+        }
+    }
+
+    /**
+     * Edits a vanilla shaped recipe in place, as the family narrows recipes: every slot that takes {@code old} takes
+     * {@code wider} instead, and the recipe keeps its name, its book entry and its advancement.
+     */
+    private static void widen(IForgeRegistry<IRecipe> registry, String name, ItemStack old, Ingredient wider) {
+        IRecipe recipe = registry.getValue(new ResourceLocation("minecraft", name));
+        if (!(recipe instanceof ShapedRecipes)) {
+            UpdateAquaticBackport.LOGGER.warn("minecraft:{} is not vanilla's recipe; left as it is.", name);
+            return;
+        }
+        NonNullList<Ingredient> slots = ((ShapedRecipes) recipe).recipeItems;
+        for (int i = 0; i < slots.size(); i++) {
+            if (slots.get(i) != Ingredient.EMPTY && slots.get(i).apply(old)) {
+                slots.set(i, wider);
             }
         }
     }

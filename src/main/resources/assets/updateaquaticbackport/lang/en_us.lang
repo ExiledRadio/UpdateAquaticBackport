@@ -416,6 +416,22 @@ config.updateaquaticbackport.mechanics.creativeSleep=Creative Sleep Near Monster
 config.updateaquaticbackport.mechanics.creativeSleep.tooltip=Players in Creative can sleep with monsters nearby.
 config.updateaquaticbackport.mechanics.chestPairing=1.13 Chest Pairing
 config.updateaquaticbackport.mechanics.chestPairing.tooltip=Chests join as in 1.13: a chest placed while sneaking stays single, so two chests can stand side by side, and a chest can be placed beside a double chest. A double chest stays as it is.
+config.updateaquaticbackport.mechanics.furnaceXp=Furnaces Store Experience
+config.updateaquaticbackport.mechanics.furnaceXp.tooltip=Furnaces keep the experience from what they smelt, items a hopper takes out included, and give all of it to the next player who takes from the output, or drop it when broken.
+config.updateaquaticbackport.mechanics.bannerMarkers=Banner Map Markers
+config.updateaquaticbackport.mechanics.bannerMarkers.tooltip=Using a filled map on a banner marks it on the map in the banner's color, with its name if it was named. Using the map on it again removes the mark.
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate=No Random Liquid Spread
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate.tooltip=Flowing water and lava spread only when a block next to them changes, not also at random times.
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse=Tools Break on Last Use
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse.tooltip=Tools, weapons and armor break on the use that brings their durability to 0, so the durability shown is the uses left.
+config.updateaquaticbackport.mechanics.minecartSteering=Only Players Steer Minecarts
+config.updateaquaticbackport.mechanics.minecartSteering.tooltip=Only players can push a minecart they ride by walking forward; mobs riding one no longer steer it.
+config.updateaquaticbackport.mechanics.leverParticles=Lever Particles
+config.updateaquaticbackport.mechanics.leverParticles.tooltip=Levers that are on give off a small redstone particle now and then.
+config.updateaquaticbackport.mechanics.silkTouchSnow=Silk Touch Snow Layers
+config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Silk Touch on snow layers drops the snow layers, one for each layer.
+config.updateaquaticbackport.mechanics.sprucePodzol=Podzol Under Grown Spruces
+config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=A 2x2 spruce grown from saplings turns the ground around it to podzol.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

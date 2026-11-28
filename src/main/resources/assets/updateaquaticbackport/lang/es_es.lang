@@ -417,6 +417,22 @@ config.updateaquaticbackport.mechanics.creativeSleep=Dormir en creativo con mons
 config.updateaquaticbackport.mechanics.creativeSleep.tooltip=Los jugadores en modo creativo pueden dormir aunque haya monstruos cerca.
 config.updateaquaticbackport.mechanics.chestPairing=Unión de cofres de la 1.13
 config.updateaquaticbackport.mechanics.chestPairing.tooltip=Los cofres se unen como en la 1.13: un cofre colocado mientras te agachas queda solo, así que dos cofres pueden estar uno junto al otro, y se puede colocar un cofre junto a un cofre grande. Un cofre grande sigue como está.
+config.updateaquaticbackport.mechanics.furnaceXp=Los hornos guardan experiencia
+config.updateaquaticbackport.mechanics.furnaceXp.tooltip=Los hornos guardan la experiencia de lo que funden, incluidos los objetos que saca una tolva, y se la dan toda al siguiente jugador que coja algo del resultado, o la sueltan al romperse.
+config.updateaquaticbackport.mechanics.bannerMarkers=Marcas de estandartes en mapas
+config.updateaquaticbackport.mechanics.bannerMarkers.tooltip=Usar un mapa lleno en un estandarte lo marca en el mapa con el color del estandarte y su nombre si lo tiene. Usar el mapa en él de nuevo quita la marca.
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate=Sin expansión aleatoria de líquidos
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate.tooltip=El agua y la lava que fluyen solo se expanden cuando cambia un bloque a su lado, no también en momentos aleatorios.
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse=Las herramientas se rompen en su último uso
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse.tooltip=Las herramientas, armas y armaduras se rompen con el uso que deja su durabilidad en 0, así que la durabilidad mostrada son los usos que quedan.
+config.updateaquaticbackport.mechanics.minecartSteering=Solo los jugadores dirigen vagonetas
+config.updateaquaticbackport.mechanics.minecartSteering.tooltip=Solo los jugadores pueden empujar la vagoneta en la que van al caminar hacia delante; las criaturas que van en una ya no la dirigen.
+config.updateaquaticbackport.mechanics.leverParticles=Partículas de palancas
+config.updateaquaticbackport.mechanics.leverParticles.tooltip=Las palancas activadas sueltan de vez en cuando una pequeña partícula de redstone.
+config.updateaquaticbackport.mechanics.silkTouchSnow=Toque de seda en capas de nieve
+config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Toque de seda en capas de nieve suelta las capas de nieve, una por cada capa.
+config.updateaquaticbackport.mechanics.sprucePodzol=Podsol bajo abetos crecidos
+config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Un abeto de 2x2 crecido de brotes convierte el suelo de su alrededor en podsol.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

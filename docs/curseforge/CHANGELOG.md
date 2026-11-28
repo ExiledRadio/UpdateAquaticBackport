@@ -1,7 +1,25 @@
+# 1.2.5
+
+1.13 changes found missing in a check against xisumavoid's update videos. The new ones are settings in the Mechanics category (all on).
+
+*   **Furnaces store experience**: smelting adds the experience to the furnace, items a hopper takes out included. The next player to take from the output (shift-click too) gets all of it, and a broken furnace drops it. Village & Pillage's smoker and blast furnace keep their own.
+*   **Banner markers on maps**: use a filled map on a banner to mark it on the map in the banner's color, with its name under it if the banner was named. Use the map on it again to remove the mark. The mark also goes when the banner is broken or changed and someone holding the map comes near.
+*   **Magma blocks no longer boil away water above them**, flowing water included. Sneaking on magma already avoided its damage in 1.12.2.
+*   **Flowing water and lava no longer spread at random times**, only when a block next to them changes.
+*   **Tools, weapons and armor break on their last use**, so the durability shown is the uses left (1.13.1).
+*   **Mobs riding minecarts no longer steer them.** Only players push a cart by walking forward.
+*   **Levers that are on give off a small redstone particle** now and then.
+*   **Silk Touch on snow layers** drops one snow layer for each layer.
+*   **A 2x2 spruce grown from saplings** turns the ground around it to podzol.
+*   **Damaged fishing rods and bows** craft carrots on a stick and dispensers, and **purpur pillars** craft purpur slabs and stairs (1.13.1).
+*   **"How Did We Get Here?"** also needs Slow Falling, Conduit Power and Dolphin's Grace.
+*   **`/time set noon` and `/time set midnight`** (6000 and 18000). Game Drops Backport's `/time` already has them.
+*   **`/give` takes more than a stack** and gives it as several stacks, up to 100 stacks.
+*   A silent zombie tramples turtle eggs without a sound, as in 26.4.
+
 # 1.2.4
 
 *   **Faster world generation**: bubble columns look up the world's height once per chunk, not once per column.
-*   A silent zombie tramples turtle eggs without a sound, as in 26.4.
 
 # 1.2.3
 

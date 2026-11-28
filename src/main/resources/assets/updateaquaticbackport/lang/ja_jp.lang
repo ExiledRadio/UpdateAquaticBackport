@@ -417,6 +417,22 @@ config.updateaquaticbackport.mechanics.creativeSleep=モンスターの近くで
 config.updateaquaticbackport.mechanics.creativeSleep.tooltip=クリエイティブモードのプレイヤーは、近くにモンスターがいても眠れます。
 config.updateaquaticbackport.mechanics.chestPairing=1.13のチェストの連結
 config.updateaquaticbackport.mechanics.chestPairing.tooltip=チェストが1.13と同じように連結されます。スニークしながら置いたチェストは単体のままなので、2つのチェストを並べて置けます。また、ラージチェストの隣にもチェストを置けます。ラージチェストはそのままです。
+config.updateaquaticbackport.mechanics.furnaceXp=かまどが経験値をためる
+config.updateaquaticbackport.mechanics.furnaceXp.tooltip=かまどは製錬した分の経験値をためておき、ホッパーが取り出したアイテムの分も含めて、次に完成品を取り出したプレイヤーにすべて与えるか、壊されたときに落とします。
+config.updateaquaticbackport.mechanics.bannerMarkers=地図の旗マーカー
+config.updateaquaticbackport.mechanics.bannerMarkers.tooltip=使用済みの地図を旗に使うと、旗の色で地図に印が付き、名前が付いていればその名前も表示されます。もう一度使うと印が消えます。
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate=液体がランダムに広がらない
+config.updateaquaticbackport.mechanics.liquidsSpreadOnUpdate.tooltip=流れる水と溶岩は、隣のブロックが変わったときだけ広がり、ランダムなタイミングでは広がりません。
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse=道具は最後の使用で壊れる
+config.updateaquaticbackport.mechanics.toolsBreakOnLastUse.tooltip=道具、武器、防具は耐久値が0になる使用で壊れるため、表示される耐久値が残りの使用回数になります。
+config.updateaquaticbackport.mechanics.minecartSteering=トロッコを操作できるのはプレイヤーだけ
+config.updateaquaticbackport.mechanics.minecartSteering.tooltip=乗っているトロッコを前に歩いて押せるのはプレイヤーだけで、トロッコに乗ったモブはもう操作しません。
+config.updateaquaticbackport.mechanics.leverParticles=レバーのパーティクル
+config.updateaquaticbackport.mechanics.leverParticles.tooltip=オンのレバーから時々小さなレッドストーンのパーティクルが出ます。
+config.updateaquaticbackport.mechanics.silkTouchSnow=雪の層にシルクタッチ
+config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=雪の層をシルクタッチで壊すと、層の数だけ雪の層が落ちます。
+config.updateaquaticbackport.mechanics.sprucePodzol=育ったトウヒの下にポドゾル
+config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=苗木から育った2x2のトウヒは、周りの地面をポドゾルに変えます。
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
