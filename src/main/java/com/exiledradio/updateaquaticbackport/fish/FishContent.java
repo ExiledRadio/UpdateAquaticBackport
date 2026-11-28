@@ -174,6 +174,8 @@ public final class FishContent {
 
         for (Class<? extends EntityLiving> c : new Class[] {EntityCod.class, EntitySalmon.class, EntityPufferfish.class, EntityTropicalFish.class}) {
             EntitySpawnPlacementRegistry.setPlacementType(c, EntityLiving.SpawnPlacementType.IN_WATER);
+            // Current Java checks these before it builds the fish; 1.12.2 built one for every attempt in water.
+            com.exiledradio.backportcore.worldgen.SpawnPrechecks.register(c, FishSpawning::refusesBeforeBuilt);
         }
         for (ResourceLocation table : new ResourceLocation[] {COD_LOOT, SALMON_LOOT, PUFFERFISH_LOOT, TROPICAL_FISH_LOOT}) {
             LootTableList.register(table);

@@ -170,12 +170,20 @@ public abstract class EntityAbstractFish extends EntityCreature implements IAnim
     /** Current Java: from 13 below sea level to sea level, water below and above. */
     @Override
     public boolean getCanSpawnHere() {
-        BlockPos pos = new BlockPos(this);
-        int sea = this.world.getSeaLevel();
+        return canSpawnAt(this.world, new BlockPos(this));
+    }
+
+    /**
+     * Current Java's water animal spawn rule ({@code WaterAnimal.checkSurfaceWaterAnimalSpawnRules}): between 13
+     * below sea level and sea level, in water with water above and below. Also asked before a natural spawn builds the
+     * fish (Backport Core's {@code SpawnPrechecks}).
+     */
+    static boolean canSpawnAt(World world, BlockPos pos) {
+        int sea = world.getSeaLevel();
         return pos.getY() >= sea - 13 && pos.getY() <= sea
-                && Waterlogging.hasWater(this.world, pos)
-                && Waterlogging.hasWater(this.world, pos.down())
-                && Waterlogging.hasWater(this.world, pos.up());
+                && Waterlogging.hasWater(world, pos)
+                && Waterlogging.hasWater(world, pos.down())
+                && Waterlogging.hasWater(world, pos.up());
     }
 
     @Override
