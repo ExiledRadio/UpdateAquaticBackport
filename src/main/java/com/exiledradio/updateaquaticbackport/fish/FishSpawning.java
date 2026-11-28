@@ -133,6 +133,19 @@ public final class FishSpawning {
     }
 
     /**
+     * What the spawner asks before it builds a fish (Backport Core's {@code SpawnPrechecks}, as current Java orders
+     * it): refused with no player within 64 blocks ({@link #checkSpawn}'s rule) or where the fish's own spawn rule
+     * says no ({@link EntityAbstractFish#getCanSpawnHere}). Those spawns were refused after the fish was built.
+     */
+    static boolean refusesBeforeBuilt(World world, BlockPos pos) {
+        if (!spawns()) {
+            return false;
+        }
+        return !EntityAbstractFish.canSpawnAt(world, pos)
+                || world.getClosestPlayer(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 64.0D, false) == null;
+    }
+
+    /**
      * The natural spawner is about to spawn a fish. As in current Java, not beyond its despawn distance
      * (64 blocks from every player: 1.12.2 spawns up to 128 out, where a fish would vanish at once);
      * otherwise it will bring its group once set up.

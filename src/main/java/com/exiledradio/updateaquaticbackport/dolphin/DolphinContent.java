@@ -186,11 +186,53 @@ public final class DolphinContent {
             if (dx * dx + dz * dz > CAP_RANGE * CAP_RANGE) {
                 continue;
             }
-            if (waterCreaturesAround(world, player.posX, player.posZ) < WATER_CREATURE_CAP) {
+            if (cachedAround(world, player) < WATER_CREATURE_CAP) {
                 return true;
             }
         }
         return false;
+    }
+
+    /*
+     * Each player's count, kept for the rest of the tick. The count is a 256-block-wide entity search (17 by 17
+     * chunks, every section), and the spawner asks it for every dolphin spawn attempt. Within a tick's spawning
+     * the entities only change by joining the world, so any living entity joining clears the counts and the next
+     * check counts again: the answers are the ones a fresh count would give.
+     */
+    private static net.minecraft.world.World countedWorld;
+    private static long countedTick = Long.MIN_VALUE;
+    private static final java.util.Map<net.minecraft.entity.player.EntityPlayer, Integer> COUNTS =
+            new java.util.IdentityHashMap<net.minecraft.entity.player.EntityPlayer, Integer>();
+
+    private static int cachedAround(net.minecraft.world.World world, net.minecraft.entity.player.EntityPlayer player) {
+        long tick = world.getTotalWorldTime();
+        if (world != countedWorld || tick != countedTick) {
+            COUNTS.clear();
+            countedWorld = world;
+            countedTick = tick;
+        }
+        Integer count = COUNTS.get(player);
+        if (count == null) {
+            count = waterCreaturesAround(world, player.posX, player.posZ);
+            COUNTS.put(player, count);
+        }
+        return count;
+    }
+
+    @SubscribeEvent
+    public static void entityJoined(net.minecraftforge.event.entity.EntityJoinWorldEvent event) {
+        if (event.getWorld() == countedWorld && event.getEntity() instanceof EntityLiving) {
+            COUNTS.clear();
+        }
+    }
+
+    /** Lets go of the counted world when it unloads. */
+    @SubscribeEvent
+    public static void worldUnloaded(net.minecraftforge.event.world.WorldEvent.Unload event) {
+        if (event.getWorld() == countedWorld) {
+            COUNTS.clear();
+            countedWorld = null;
+        }
     }
 
     /** @return how many water creatures count against the cap round this spot, stopping at the cap */

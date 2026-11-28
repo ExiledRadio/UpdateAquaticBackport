@@ -2,6 +2,7 @@
 
 1.13 changes found missing in a check against xisumavoid's update videos. The new ones are settings in the Mechanics category (all on).
 
+*   **Lighter servers**: cod, salmon, pufferfish and tropical fish are only built when the spot passes their spawn rules (through Backport Core 1.5.0), and dolphins count the water mobs near a player once a tick instead of once per spawn attempt.
 *   **Furnaces store experience**: smelting adds the experience to the furnace, items a hopper takes out included. The next player to take from the output (shift-click too) gets all of it, and a broken furnace drops it. Village & Pillage's smoker and blast furnace keep their own.
 *   **Banner markers on maps**: use a filled map on a banner to mark it on the map in the banner's color, with its name under it if the banner was named. Use the map on it again to remove the mark. The mark also goes when the banner is broken or changed and someone holding the map comes near.
 *   **Magma blocks no longer boil away water above them**, flowing water included. Sneaking on magma already avoided its damage in 1.12.2.
