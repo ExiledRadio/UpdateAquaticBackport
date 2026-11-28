@@ -1,4 +1,4 @@
-# 1.2.5
+# 1.3.0
 
 1.13 changes found missing in a check against xisumavoid's update videos. The new ones are settings in the Mechanics category (all on).
 
