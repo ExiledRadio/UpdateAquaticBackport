@@ -446,6 +446,32 @@ public final class ModConfig {
         @Config.Comment("A 2x2 spruce grown from saplings turns the ground around it to podzol.")
         @Config.LangKey("config.updateaquaticbackport.mechanics.sprucePodzol")
         public boolean sprucePodzol = true;
+
+        @Config.Comment("Beacons hum while they work, and make a sound when they start or stop working and when a player picks their powers.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.beaconSounds")
+        public boolean beaconSounds = true;
+
+        @Config.Comment("Dying to a bed that explodes in the Nether or the End shows its own death message, with a link to the bug report it comes from.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.bedDeathMessage")
+        public boolean bedDeathMessage = true;
+
+        @Config.Comment("Maps color each spot by its highest block, so stained glass, shulker boxes, cauldrons and other blocks that let light through show.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.mapsShowHighestBlock")
+        public boolean mapsShowHighestBlock = true;
+
+        @Config.Comment("Hovering an advancement's name in chat shows its description in the advancement's color too: green, or dark purple for a challenge.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.advancementColors")
+        public boolean advancementColors = true;
+
+        @Setting.Client
+        @Config.Comment("The player list (Tab) sorts names without regard to capital letters.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.playerListOrder")
+        public boolean playerListOrder = true;
+
+        @Setting.Client
+        @Config.Comment("Clicking an item in the Creative inventory selects the search text, so the next typing replaces it.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.creativeSearchSelect")
+        public boolean creativeSearchSelect = true;
     }
 
     // ------------------------------------------------------------------------------------------

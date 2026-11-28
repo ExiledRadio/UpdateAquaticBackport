@@ -82,6 +82,11 @@ public final class ParitySelfTest implements SelfTest {
         recipes(c);
         allEffects(c);
         commands(c);
+        turtleEggEvents(c);
+        beacon(c);
+        bed(c);
+        maps(c);
+        advancementHover(c);
     }
 
     // ------------------------------------------------------------------------------------------- furnace
@@ -519,5 +524,187 @@ public final class ParitySelfTest implements SelfTest {
         }
         c.ok(pearls == 40 && stacks == 3, "/give 40 ender pearls gives 16 + 16 + 8: " + pearls + " in " + stacks);
         c.eq(1600, Commands113.Give.limit(Items.ENDER_PEARL), "up to 100 stacks of ender pearls");
+    }
+
+    // ------------------------------------------------------------------------------- turtle egg events
+
+    private static boolean gameEventsOn;
+
+    private void turtleEggEvents(Check c) {
+        c.section("turtle egg game events");
+        com.exiledradio.backportcore.gameevent.GameEvents.require("1.20", () -> gameEventsOn);
+        BlockPos corner = c.area();
+        final BlockPos egg = corner.add(6, 1, 6);
+        c.fill(egg.down(), egg.down(), Blocks.SAND.getDefaultState());
+        final List<String> heard = new java.util.ArrayList<>();
+        com.exiledradio.backportcore.gameevent.GameEventListener listener = new com.exiledradio.backportcore.gameevent.GameEventListener() {
+            @Override
+            public com.exiledradio.backportcore.gameevent.PositionSource position() {
+                return new com.exiledradio.backportcore.gameevent.PositionSource.Block(egg.east(3));
+            }
+
+            @Override
+            public int radius() {
+                return 16;
+            }
+
+            @Override
+            public boolean immediate() {
+                return true;
+            }
+
+            @Override
+            public boolean handle(net.minecraft.world.WorldServer world, com.exiledradio.backportcore.gameevent.GameEvent event,
+                                  net.minecraft.util.math.Vec3d origin, com.exiledradio.backportcore.gameevent.GameEventContext context) {
+                if (origin.squareDistanceTo(egg.getX() + 0.5, egg.getY() + 0.5, egg.getZ() + 0.5) < 0.01) {
+                    heard.add(event.name().getPath());
+                }
+                return false;
+            }
+        };
+        gameEventsOn = true;
+        com.exiledradio.backportcore.gameevent.GameEvents.add(c.world, listener);
+        try {
+            com.exiledradio.updateaquaticbackport.turtle.BlockTurtleEgg block = (com.exiledradio.updateaquaticbackport.turtle.BlockTurtleEgg)
+                    ForgeRegistries.BLOCKS.getValue(new ResourceLocation(UpdateAquaticBackport.MOD_ID, "turtle_egg"));
+            IBlockState two = block.getDefaultState().withProperty(com.exiledradio.updateaquaticbackport.turtle.BlockTurtleEgg.EGGS, 2);
+            c.world.setBlockState(egg, two, 2);
+            Random rand = new Random(3);
+            for (int i = 0; i < 20000 && c.world.getBlockState(egg).getValue(com.exiledradio.updateaquaticbackport.turtle.BlockTurtleEgg.HATCH) == 0; i++) {
+                block.randomTick(c.world, egg, c.world.getBlockState(egg), rand);
+            }
+            c.ok(heard.contains("block_change"), "a cracking egg is a block_change game event: " + heard);
+            heard.clear();
+            block.removeOneEgg(c.world, egg, c.world.getBlockState(egg));
+            c.ok(heard.contains("block_destroy") && c.world.getBlockState(egg).getBlock() == block, "breaking one of two eggs is block_destroy: " + heard);
+            heard.clear();
+            block.hatch(c.world, egg, c.world.getBlockState(egg), rand);
+            c.ok(heard.contains("block_destroy"), "hatching is block_destroy: " + heard);
+        } finally {
+            gameEventsOn = false;
+            com.exiledradio.backportcore.gameevent.GameEvents.remove(c.world, listener);
+            for (Entity e : c.world.getEntitiesWithinAABB(Entity.class, new AxisAlignedBB(egg).grow(4))) {
+                if (!(e instanceof EntityPlayerMP)) {
+                    c.world.removeEntityDangerously(e);
+                }
+            }
+        }
+    }
+
+    // -------------------------------------------------------------------------------------------- beacon
+
+    private void beacon(Check c) {
+        c.section("beacon sounds");
+        c.ok(com.exiledradio.updateaquaticbackport.mechanics.BeaconSounds.ambient != null
+                && ForgeRegistries.SOUND_EVENTS.containsKey(new ResourceLocation(UpdateAquaticBackport.MOD_ID, "block.beacon.power_select")),
+                "the four beacon sounds are registered");
+        BlockPos corner = c.area();
+        BlockPos base = corner.add(10, 0, 10);
+        c.fill(base.add(-1, 0, -1), base.add(1, 0, 1), Blocks.IRON_BLOCK.getDefaultState());
+        c.world.setBlockState(base.up(), Blocks.BEACON.getDefaultState(), 3);
+        net.minecraft.tileentity.TileEntityBeacon beacon = (net.minecraft.tileentity.TileEntityBeacon) c.world.getTileEntity(base.up());
+        beacon.updateBeacon();
+        c.ok(beacon.getField(0) == 1, "a beacon on a 3x3 iron base works: level " + beacon.getField(0));
+        c.ok(com.exiledradio.updateaquaticbackport.mechanics.BeaconSounds.update(beacon) == null, "a beacon seen for the first time makes no start sound");
+        c.world.setBlockState(base.add(1, 0, 1), Blocks.STONE.getDefaultState(), 2);
+        beacon.updateBeacon();
+        c.ok(com.exiledradio.updateaquaticbackport.mechanics.BeaconSounds.update(beacon) == com.exiledradio.updateaquaticbackport.mechanics.BeaconSounds.deactivate,
+                "a broken pyramid plays the stop sound");
+        c.world.setBlockState(base.add(1, 0, 1), Blocks.IRON_BLOCK.getDefaultState(), 2);
+        beacon.updateBeacon();
+        c.ok(com.exiledradio.updateaquaticbackport.mechanics.BeaconSounds.update(beacon) == com.exiledradio.updateaquaticbackport.mechanics.BeaconSounds.activate,
+                "a mended pyramid plays the start sound");
+        c.ok(com.exiledradio.updateaquaticbackport.mechanics.BeaconSounds.update(beacon) == null, "a beacon that keeps working only hums");
+        c.world.setBlockToAir(base.up());
+    }
+
+    // ----------------------------------------------------------------------------------------------- bed
+
+    private void bed(Check c) {
+        c.section("bed explosion death message");
+        net.minecraft.util.text.ITextComponent message = com.exiledradio.updateaquaticbackport.mechanics.BedExplosion.source()
+                .getDeathMessage(new EntityZombie(c.world));
+        boolean key = message instanceof net.minecraft.util.text.TextComponentTranslation
+                && "death.attack.badRespawnPoint.message".equals(((net.minecraft.util.text.TextComponentTranslation) message).getKey());
+        c.ok(key, "the death message is the badRespawnPoint message");
+        if (key) {
+            Object link = ((net.minecraft.util.text.TextComponentTranslation) message).getFormatArgs()[1];
+            c.ok(link instanceof net.minecraft.util.text.ITextComponent && ((net.minecraft.util.text.ITextComponent) link).getStyle().getClickEvent() != null
+                    && ((net.minecraft.util.text.ITextComponent) link).getStyle().getClickEvent().getValue().endsWith("MCPE-28723"),
+                    "with the Intentional Game Design link");
+        }
+
+        BlockPos corner = c.area();
+        BlockPos bed = corner.add(16, 1, 16);
+        final List<String> types = new java.util.ArrayList<>();
+        Object listener = new Object() {
+            @net.minecraftforge.fml.common.eventhandler.SubscribeEvent
+            public void hurt(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
+                types.add(event.getSource().getDamageType());
+            }
+        };
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(listener);
+        try {
+            EntityZombie zombie = new EntityZombie(c.world);
+            zombie.setPosition(bed.getX() + 2.5, bed.getY(), bed.getZ() + 0.5);
+            c.world.spawnEntity(zombie);
+            com.exiledradio.updateaquaticbackport.mechanics.BedExplosion.mark(c.world, bed);
+            c.world.newExplosion(null, bed.getX() + 0.5, bed.getY() + 0.5, bed.getZ() + 0.5, 5.0F, false, false);
+            c.ok(types.contains("badRespawnPoint") && !types.contains("explosion"), "a bed explosion hurts with the bed source: " + types);
+            types.clear();
+            zombie.isDead = false;
+            zombie.setHealth(zombie.getMaxHealth());
+            zombie.setPosition(bed.getX() + 2.5, bed.getY(), bed.getZ() + 0.5);
+            zombie.hurtResistantTime = 0;
+            c.world.newExplosion(null, bed.getX() + 0.5, bed.getY() + 0.5, bed.getZ() + 0.5, 5.0F, false, false);
+            c.ok(types.contains("explosion") && !types.contains("badRespawnPoint"), "any other explosion is still an explosion: " + types);
+            c.world.removeEntityDangerously(zombie);
+        } finally {
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.unregister(listener);
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------- maps
+
+    private void maps(Check c) {
+        c.section("maps show the highest block");
+        BlockPos corner = c.area();
+        BlockPos glass = corner.add(3, 6, 3);
+        c.world.setBlockState(glass, Blocks.STAINED_GLASS.getDefaultState(), 2);
+        net.minecraft.world.chunk.Chunk chunk = c.world.getChunk(glass);
+        int x = glass.getX() & 15;
+        int z = glass.getZ() & 15;
+        c.eq(100, chunk.getHeightValue(x, z), "the 1.12.2 height map sees the stone under the glass");
+        c.eq(glass.getY() + 1, MechanicsHooks.mapHeight(chunk, x, z), "the map height is the stained glass");
+        ModConfig.mechanics.mapsShowHighestBlock = false;
+        try {
+            c.eq(100, MechanicsHooks.mapHeight(chunk, x, z), "setting off: the 1.12.2 height");
+        } finally {
+            ModConfig.mechanics.mapsShowHighestBlock = true;
+        }
+    }
+
+    // --------------------------------------------------------------------------------- advancement hover
+
+    private static net.minecraft.util.text.ITextComponent hoverOf(Advancement a) {
+        for (net.minecraft.util.text.ITextComponent part : a.getDisplayText()) {
+            if (part.getStyle().getHoverEvent() != null) {
+                return part.getStyle().getHoverEvent().getValue();
+            }
+        }
+        return null;
+    }
+
+    private void advancementHover(Check c) {
+        c.section("advancement colors");
+        net.minecraft.advancements.AdvancementManager manager = c.world.getMinecraftServer().getAdvancementManager();
+        net.minecraft.util.text.ITextComponent task = hoverOf(manager.getAdvancement(new ResourceLocation("minecraft", "story/mine_stone")));
+        net.minecraft.util.text.ITextComponent challenge = hoverOf(manager.getAdvancement(new ResourceLocation("minecraft", "nether/all_effects")));
+        c.ok(task != null && task.getStyle().getColor() == net.minecraft.util.text.TextFormatting.GREEN && task.getSiblings().size() == 2,
+                "a task hover is all green, description included: " + task);
+        c.ok(challenge != null && challenge.getStyle().getColor() == net.minecraft.util.text.TextFormatting.DARK_PURPLE,
+                "a challenge hover is dark purple");
+        c.ok(task != null && task.getSiblings().size() == 2 && task.getSiblings().get(1).getStyle().getColor() == net.minecraft.util.text.TextFormatting.GREEN,
+                "the description inherits the color");
     }
 }

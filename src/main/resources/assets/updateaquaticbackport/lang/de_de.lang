@@ -313,6 +313,12 @@ subtitles.updateaquaticbackport.block.conduit.activate=Aquisator aktiviert
 subtitles.updateaquaticbackport.block.conduit.ambient=Aquisator pulsiert
 subtitles.updateaquaticbackport.block.conduit.attack.target=Aquisator greift an
 subtitles.updateaquaticbackport.block.conduit.deactivate=Aquisator deaktiviert
+subtitles.updateaquaticbackport.block.beacon.activate=Leuchtfeuer aktiviert
+subtitles.updateaquaticbackport.block.beacon.ambient=Leuchtfeuer wummert
+subtitles.updateaquaticbackport.block.beacon.deactivate=Leuchtfeuer deaktiviert
+subtitles.updateaquaticbackport.block.beacon.power_select=Leuchtfeuerkraft wird ausgewählt
+death.attack.badRespawnPoint.message=%1$s wurde von %2$s getötet
+death.attack.badRespawnPoint.link=beabsichtigtem Spieldesign
 
 # --- bubble ---
 tile.updateaquaticbackport.bubble_column.name=Blasensäule
@@ -433,6 +439,18 @@ config.updateaquaticbackport.mechanics.silkTouchSnow=Behutsamkeit bei Schneeschi
 config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Behutsamkeit auf Schneeschichten lässt die Schneeschichten fallen, eine für jede Schicht.
 config.updateaquaticbackport.mechanics.sprucePodzol=Podsol unter gewachsenen Fichten
 config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Eine aus Setzlingen gewachsene 2x2-Fichte verwandelt den Boden um sich herum in Podsol.
+config.updateaquaticbackport.mechanics.beaconSounds=Leuchtfeuergeräusche
+config.updateaquaticbackport.mechanics.beaconSounds.tooltip=Leuchtfeuer summen, solange sie wirken, und machen ein Geräusch, wenn sie zu wirken beginnen oder aufhören und wenn ein Spieler ihre Kräfte wählt.
+config.updateaquaticbackport.mechanics.bedDeathMessage=Todesnachricht bei Bettexplosionen
+config.updateaquaticbackport.mechanics.bedDeathMessage.tooltip=Wer durch ein Bett stirbt, das im Nether oder im Ende explodiert, bekommt eine eigene Todesnachricht mit einem Link zum Fehlerbericht, aus dem sie stammt.
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock=Karten zeigen den höchsten Block
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock.tooltip=Karten färben jede Stelle nach ihrem höchsten Block, sodass gefärbtes Glas, Shulker-Kisten, Kessel und andere lichtdurchlässige Blöcke erscheinen.
+config.updateaquaticbackport.mechanics.advancementColors=Fortschrittsfarben im Chat
+config.updateaquaticbackport.mechanics.advancementColors.tooltip=Fährt man im Chat über den Namen eines Fortschritts, erscheint auch seine Beschreibung in der Farbe des Fortschritts: grün, oder dunkelviolett bei einer Herausforderung.
+config.updateaquaticbackport.mechanics.playerListOrder=Spielerliste ignoriert Groß-/Kleinschreibung
+config.updateaquaticbackport.mechanics.playerListOrder.tooltip=Die Spielerliste (Tab) sortiert Namen ohne Rücksicht auf Großbuchstaben.
+config.updateaquaticbackport.mechanics.creativeSearchSelect=Kreativsuche markiert Text
+config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Ein Klick auf einen Gegenstand im Kreativinventar markiert den Suchtext, sodass die nächste Eingabe ihn ersetzt.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

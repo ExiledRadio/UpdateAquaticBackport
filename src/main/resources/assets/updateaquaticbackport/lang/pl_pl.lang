@@ -313,6 +313,12 @@ subtitles.updateaquaticbackport.block.conduit.activate=Przewodnia się włącza
 subtitles.updateaquaticbackport.block.conduit.ambient=Przewodnia pulsuje
 subtitles.updateaquaticbackport.block.conduit.attack.target=Przewodnia atakuje
 subtitles.updateaquaticbackport.block.conduit.deactivate=Przewodnia się wyłącza
+subtitles.updateaquaticbackport.block.beacon.activate=Magiczna latarnia się włącza
+subtitles.updateaquaticbackport.block.beacon.ambient=Magiczna latarnia buczy
+subtitles.updateaquaticbackport.block.beacon.deactivate=Magiczna latarnia się wyłącza
+subtitles.updateaquaticbackport.block.beacon.power_select=Wybór mocy magicznej latarni
+death.attack.badRespawnPoint.message=Gracz %1$s został zabity przez %2$s
+death.attack.badRespawnPoint.link=celową funkcję w grze
 
 # --- bubble ---
 tile.updateaquaticbackport.bubble_column.name=Kolumna bąbelków
@@ -433,6 +439,18 @@ config.updateaquaticbackport.mechanics.silkTouchSnow=Jedwabny dotyk na warstwach
 config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Jedwabny dotyk na warstwach śniegu upuszcza warstwy śniegu, po jednej na każdą warstwę.
 config.updateaquaticbackport.mechanics.sprucePodzol=Bielica pod wyrośniętymi świerkami
 config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Świerk 2x2 wyrośnięty z sadzonek zamienia ziemię wokół siebie w bielicę.
+config.updateaquaticbackport.mechanics.beaconSounds=Dźwięki magicznej latarni
+config.updateaquaticbackport.mechanics.beaconSounds.tooltip=Magiczne latarnie buczą, gdy działają, i wydają dźwięk, gdy zaczynają lub przestają działać oraz gdy gracz wybiera ich moce.
+config.updateaquaticbackport.mechanics.bedDeathMessage=Komunikat o śmierci od wybuchu łóżka
+config.updateaquaticbackport.mechanics.bedDeathMessage.tooltip=Śmierć od łóżka, które wybucha w Netherze lub Endzie, pokazuje własny komunikat z linkiem do zgłoszenia błędu, z którego pochodzi.
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock=Mapy pokazują najwyższy blok
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock.tooltip=Mapy barwią każde miejsce według najwyższego bloku, więc widać barwione szkło, shulkery, kotły i inne bloki przepuszczające światło.
+config.updateaquaticbackport.mechanics.advancementColors=Kolory postępów na czacie
+config.updateaquaticbackport.mechanics.advancementColors.tooltip=Po najechaniu na nazwę postępu na czacie także jego opis jest w kolorze postępu: zielonym, a ciemnofioletowym dla wyzwania.
+config.updateaquaticbackport.mechanics.playerListOrder=Lista graczy ignoruje wielkość liter
+config.updateaquaticbackport.mechanics.playerListOrder.tooltip=Lista graczy (Tab) sortuje nazwy bez względu na wielkie litery.
+config.updateaquaticbackport.mechanics.creativeSearchSelect=Wyszukiwanie w trybie kreatywnym zaznacza tekst
+config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Kliknięcie przedmiotu w ekwipunku trybu kreatywnego zaznacza tekst wyszukiwania, więc kolejne wpisywanie go zastępuje.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

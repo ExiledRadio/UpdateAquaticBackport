@@ -246,6 +246,20 @@ under `mod/asm/plugins/vanilla`: no `EntityLiving`, `BlockPumpkin`, `BlockLog`, 
 *   **Fails safe**: a `randomDisplayTick` already there: nothing added.
 *   **Tested** (`-Pselftest=parity`): the method is there; the particles themselves are client only.
 
+## P16. Maps show the highest block
+
+*   **Class**: `net.minecraft.item.ItemMap`. **Transformer**: `asm/SmallMechanicsPatch`. **Hook**:
+    `MechanicsHooks.mapHeight`. **Setting**: `mechanics.mapsShowHighestBlock`. **Since**: 1.2.5.
+*   **Vanilla 1.13+** (pre7): a map pixel takes its color from the highest block in the column of any kind (today's
+    `WORLD_SURFACE` height map), so stained glass, shulker boxes, cauldrons and slime blocks show. 1.12.2 starts from
+    its light height map, which skips blocks that let light through.
+*   **What changes**: the one `Chunk.getHeightValue(int, int)` in `updateMapData` becomes the hook: the y above the
+    highest block that is not air (searched from the chunk's top filled section down to the light height), else the
+    light height. Vanilla's loop then goes down past blocks with no map color, as before.
+*   **Fails safe**: not exactly one call: left alone.
+*   **Tested** (`-Pselftest=parity`): stained glass over stone: 1.12.2's height is the stone's, the hook's the glass's;
+    setting off gives 1.12.2's.
+
 ## P4 and P5: moved to Backport Core
 
 The villages' 1.13 biome point (P4) and the 1.13 pick of the strongholds' and spawn point's biome search (P5)

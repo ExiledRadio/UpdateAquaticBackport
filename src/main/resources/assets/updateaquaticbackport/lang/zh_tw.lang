@@ -313,6 +313,12 @@ subtitles.updateaquaticbackport.block.conduit.activate=海靈核心啟動
 subtitles.updateaquaticbackport.block.conduit.ambient=海靈核心脈動
 subtitles.updateaquaticbackport.block.conduit.attack.target=海靈核心攻擊
 subtitles.updateaquaticbackport.block.conduit.deactivate=海靈核心關閉
+subtitles.updateaquaticbackport.block.beacon.activate=烽火台啟動
+subtitles.updateaquaticbackport.block.beacon.ambient=烽火台嗡嗡作響
+subtitles.updateaquaticbackport.block.beacon.deactivate=烽火台關閉
+subtitles.updateaquaticbackport.block.beacon.power_select=選取烽火台效果
+death.attack.badRespawnPoint.message=%1$s 被 %2$s 殺死了
+death.attack.badRespawnPoint.link=刻意的遊戲設計
 
 # --- bubble ---
 tile.updateaquaticbackport.bubble_column.name=氣泡柱
@@ -433,6 +439,18 @@ config.updateaquaticbackport.mechanics.silkTouchSnow=絲綢之觸採集雪層
 config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=用絲綢之觸挖掘雪層會掉落雪層，每層一個。
 config.updateaquaticbackport.mechanics.sprucePodzol=長成的雲杉下生成灰壤
 config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=由樹苗長成的2x2雲杉會把周圍的地面變成灰壤。
+config.updateaquaticbackport.mechanics.beaconSounds=烽火台聲音
+config.updateaquaticbackport.mechanics.beaconSounds.tooltip=烽火台在運作時會發出嗡鳴聲，在開始或停止運作以及玩家選擇其能力時也會發出聲音。
+config.updateaquaticbackport.mechanics.bedDeathMessage=床爆炸死亡訊息
+config.updateaquaticbackport.mechanics.bedDeathMessage.tooltip=因在地獄或終界爆炸的床而死亡時，會顯示專屬的死亡訊息，並附上其來源的錯誤回報連結。
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock=地圖顯示最高的方塊
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock.tooltip=地圖依每個位置最高的方塊著色，因此染色玻璃、界伏盒、鍋釜等透光方塊也會顯示。
+config.updateaquaticbackport.mechanics.advancementColors=聊天中的進度顏色
+config.updateaquaticbackport.mechanics.advancementColors.tooltip=在聊天中將游標移到進度名稱上時，其描述也會以進度的顏色顯示：綠色，挑戰則為深紫色。
+config.updateaquaticbackport.mechanics.playerListOrder=玩家列表不分大小寫
+config.updateaquaticbackport.mechanics.playerListOrder.tooltip=玩家列表（Tab）排序名稱時不區分大小寫。
+config.updateaquaticbackport.mechanics.creativeSearchSelect=創造模式搜尋選取文字
+config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=在創造模式物品欄中點擊物品會選取搜尋文字，接下來輸入的內容會取代它。
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

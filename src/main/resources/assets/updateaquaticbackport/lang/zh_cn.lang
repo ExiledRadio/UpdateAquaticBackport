@@ -313,6 +313,12 @@ subtitles.updateaquaticbackport.block.conduit.activate=潮涌核心：激活
 subtitles.updateaquaticbackport.block.conduit.ambient=潮涌核心：涌动
 subtitles.updateaquaticbackport.block.conduit.attack.target=潮涌核心：攻击
 subtitles.updateaquaticbackport.block.conduit.deactivate=潮涌核心：失效
+subtitles.updateaquaticbackport.block.beacon.activate=信标：激活
+subtitles.updateaquaticbackport.block.beacon.ambient=信标：嗡嗡作响
+subtitles.updateaquaticbackport.block.beacon.deactivate=信标：失效
+subtitles.updateaquaticbackport.block.beacon.power_select=信标效果：被选中
+death.attack.badRespawnPoint.message=%1$s被%2$s杀死了
+death.attack.badRespawnPoint.link=刻意的游戏设计
 
 # --- bubble ---
 tile.updateaquaticbackport.bubble_column.name=气泡柱
@@ -433,6 +439,18 @@ config.updateaquaticbackport.mechanics.silkTouchSnow=精准采集雪层
 config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=用精准采集挖掘雪层会掉落雪层，每层一个。
 config.updateaquaticbackport.mechanics.sprucePodzol=长成的云杉下生成灰化土
 config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=由树苗长成的2x2云杉会把周围的地面变成灰化土。
+config.updateaquaticbackport.mechanics.beaconSounds=信标声音
+config.updateaquaticbackport.mechanics.beaconSounds.tooltip=信标在工作时会发出嗡鸣声，在开始或停止工作以及玩家选择其能力时也会发出声音。
+config.updateaquaticbackport.mechanics.bedDeathMessage=床爆炸死亡消息
+config.updateaquaticbackport.mechanics.bedDeathMessage.tooltip=因在下界或末地爆炸的床而死亡时，会显示专门的死亡消息，并附带其来源的漏洞报告链接。
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock=地图显示最高的方块
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock.tooltip=地图按每个位置最高的方块着色，因此染色玻璃、潜影盒、炼药锅等透光方块也会显示。
+config.updateaquaticbackport.mechanics.advancementColors=聊天栏中的进度颜色
+config.updateaquaticbackport.mechanics.advancementColors.tooltip=在聊天栏中悬停于进度名称上时，其描述也会显示为进度的颜色：绿色，挑战则为深紫色。
+config.updateaquaticbackport.mechanics.playerListOrder=玩家列表不区分大小写
+config.updateaquaticbackport.mechanics.playerListOrder.tooltip=玩家列表（Tab）在排序名称时不区分大小写。
+config.updateaquaticbackport.mechanics.creativeSearchSelect=创造模式搜索选中文本
+config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=在创造模式物品栏中点击物品会选中搜索文本，接下来输入的内容将替换它。
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

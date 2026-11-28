@@ -176,6 +176,7 @@ public final class ClientBannerMapTest {
                     }
                 }
                 ok(drawn == 4, "the client's map has 4 banner decorations: " + drawn);
+                ok(playerListOrder().equals("Alice,bob,Carl"), "the player list sorts names ignoring case: " + playerListOrder());
                 shot(mc, "ua_banner_held_map");
                 look(mc, 0.5, 4.0, 2.6, 0.0F, 15.0F);
                 this.wait = 40;
@@ -188,6 +189,31 @@ public final class ClientBannerMapTest {
             default:
                 finish(mc);
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static String playerListOrder() {
+        try {
+            for (java.lang.reflect.Field f : net.minecraft.client.gui.GuiPlayerTabOverlay.class.getDeclaredFields()) {
+                if (java.lang.reflect.Modifier.isStatic(f.getModifiers()) && com.google.common.collect.Ordering.class.isAssignableFrom(f.getType())) {
+                    f.setAccessible(true);
+                    com.google.common.collect.Ordering<net.minecraft.client.network.NetworkPlayerInfo> order =
+                            (com.google.common.collect.Ordering<net.minecraft.client.network.NetworkPlayerInfo>) f.get(null);
+                    java.util.List<net.minecraft.client.network.NetworkPlayerInfo> infos = new java.util.ArrayList<>();
+                    for (String name : new String[] {"bob", "Carl", "Alice"}) {
+                        infos.add(new net.minecraft.client.network.NetworkPlayerInfo(new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), name)));
+                    }
+                    StringBuilder out = new StringBuilder();
+                    for (net.minecraft.client.network.NetworkPlayerInfo i : order.sortedCopy(infos)) {
+                        out.append(out.length() > 0 ? "," : "").append(i.getGameProfile().getName());
+                    }
+                    return out.toString();
+                }
+            }
+        } catch (ReflectiveOperationException e) {
+            return e.toString();
+        }
+        return "no ordering";
     }
 
     private void finish(Minecraft mc) {

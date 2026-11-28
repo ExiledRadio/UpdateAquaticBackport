@@ -313,6 +313,12 @@ subtitles.updateaquaticbackport.block.conduit.activate=Oluk etkinleşiyor
 subtitles.updateaquaticbackport.block.conduit.ambient=Oluk titreşiyor
 subtitles.updateaquaticbackport.block.conduit.attack.target=Oluk saldırdı
 subtitles.updateaquaticbackport.block.conduit.deactivate=Oluk kapandı
+subtitles.updateaquaticbackport.block.beacon.activate=Fener etkinleşiyor
+subtitles.updateaquaticbackport.block.beacon.ambient=Fener uğulduyor
+subtitles.updateaquaticbackport.block.beacon.deactivate=Fener kapandı
+subtitles.updateaquaticbackport.block.beacon.power_select=Fener gücü seçildi
+death.attack.badRespawnPoint.message=%1$s, %2$s tarafından öldürüldü
+death.attack.badRespawnPoint.link=Kasıtlı Oyun Tasarımı
 
 # --- bubble ---
 tile.updateaquaticbackport.bubble_column.name=Kabarcık Sütunu
@@ -433,6 +439,18 @@ config.updateaquaticbackport.mechanics.silkTouchSnow=Kar katmanlarına İpeksi D
 config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Kar katmanlarına İpeksi Dokunuş, her katman için bir kar katmanı düşürür.
 config.updateaquaticbackport.mechanics.sprucePodzol=Büyüyen ladinlerin altında podzol
 config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Fidanlardan büyüyen 2x2 bir ladin çevresindeki toprağı podzola çevirir.
+config.updateaquaticbackport.mechanics.beaconSounds=Fener sesleri
+config.updateaquaticbackport.mechanics.beaconSounds.tooltip=Fenerler çalışırken uğuldar; çalışmaya başladıklarında, durduklarında ve bir oyuncu güçlerini seçtiğinde ses çıkarır.
+config.updateaquaticbackport.mechanics.bedDeathMessage=Yatak patlaması ölüm mesajı
+config.updateaquaticbackport.mechanics.bedDeathMessage.tooltip=Nether'da ya da End'de patlayan bir yatak yüzünden ölmek, geldiği hata raporuna bağlantı içeren kendi ölüm mesajını gösterir.
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock=Haritalar en yüksek bloğu gösterir
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock.tooltip=Haritalar her noktayı en yüksek bloğuna göre renklendirir; böylece boyalı cam, shulker kutuları, kazanlar ve ışık geçiren diğer bloklar görünür.
+config.updateaquaticbackport.mechanics.advancementColors=Sohbette ilerleme renkleri
+config.updateaquaticbackport.mechanics.advancementColors.tooltip=Sohbette bir ilerlemenin adının üzerine gelince açıklaması da ilerlemenin renginde görünür: yeşil ya da meydan okumalar için koyu mor.
+config.updateaquaticbackport.mechanics.playerListOrder=Oyuncu listesi büyük/küçük harf ayırmaz
+config.updateaquaticbackport.mechanics.playerListOrder.tooltip=Oyuncu listesi (Tab) adları büyük harflere bakmadan sıralar.
+config.updateaquaticbackport.mechanics.creativeSearchSelect=Yaratıcı arama metni seçer
+config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Yaratıcı envanterde bir eşyaya tıklamak arama metnini seçer, böylece sonraki yazılan onun yerine geçer.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

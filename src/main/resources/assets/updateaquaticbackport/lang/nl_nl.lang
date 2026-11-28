@@ -313,6 +313,12 @@ subtitles.updateaquaticbackport.block.conduit.activate=Kracht van de zee activee
 subtitles.updateaquaticbackport.block.conduit.ambient=Kracht van de zee pulseert
 subtitles.updateaquaticbackport.block.conduit.attack.target=Kracht van de zee valt aan
 subtitles.updateaquaticbackport.block.conduit.deactivate=Kracht van de zee deactiveert
+subtitles.updateaquaticbackport.block.beacon.activate=Baken activeert
+subtitles.updateaquaticbackport.block.beacon.ambient=Baken zoemt
+subtitles.updateaquaticbackport.block.beacon.deactivate=Baken deactiveert
+subtitles.updateaquaticbackport.block.beacon.power_select=Bakenkracht wordt geselecteerd
+death.attack.badRespawnPoint.message=%2$s doodde %1$s
+death.attack.badRespawnPoint.link=intentioneel spelontwerp
 
 # --- bubble ---
 tile.updateaquaticbackport.bubble_column.name=Bellenkolom
@@ -433,6 +439,18 @@ config.updateaquaticbackport.mechanics.silkTouchSnow=Zijdezacht op sneeuwlagen
 config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Zijdezacht op sneeuwlagen laat de sneeuwlagen vallen, één per laag.
 config.updateaquaticbackport.mechanics.sprucePodzol=Podzol onder gegroeide sparren
 config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Een 2x2-spar die uit jonge boompjes groeit, verandert de grond eromheen in podzol.
+config.updateaquaticbackport.mechanics.beaconSounds=Bakengeluiden
+config.updateaquaticbackport.mechanics.beaconSounds.tooltip=Bakens zoemen zolang ze werken en maken geluid als ze beginnen of stoppen met werken en als een speler hun krachten kiest.
+config.updateaquaticbackport.mechanics.bedDeathMessage=Doodsbericht bij ontploffende bedden
+config.updateaquaticbackport.mechanics.bedDeathMessage.tooltip=Wie sterft door een bed dat ontploft in de Nether of het End, krijgt een eigen doodsbericht met een link naar het bugrapport waar het vandaan komt.
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock=Kaarten tonen het hoogste blok
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock.tooltip=Kaarten kleuren elke plek naar het hoogste blok, zodat gekleurd glas, shulkerdozen, ketels en andere blokken die licht doorlaten zichtbaar zijn.
+config.updateaquaticbackport.mechanics.advancementColors=Vooruitgangskleuren in de chat
+config.updateaquaticbackport.mechanics.advancementColors.tooltip=Met de muis over de naam van een vooruitgang in de chat staat ook de beschrijving in de kleur van de vooruitgang: groen, of donkerpaars bij een uitdaging.
+config.updateaquaticbackport.mechanics.playerListOrder=Spelerslijst negeert hoofdletters
+config.updateaquaticbackport.mechanics.playerListOrder.tooltip=De spelerslijst (Tab) sorteert namen zonder op hoofdletters te letten.
+config.updateaquaticbackport.mechanics.creativeSearchSelect=Creatief zoeken selecteert tekst
+config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Klikken op een voorwerp in de creatieve inventaris selecteert de zoektekst, zodat wat je daarna typt hem vervangt.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

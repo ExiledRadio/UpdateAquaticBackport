@@ -313,6 +313,12 @@ subtitles.updateaquaticbackport.block.conduit.activate=Conduto ativa-se
 subtitles.updateaquaticbackport.block.conduit.ambient=Conduto pulsa
 subtitles.updateaquaticbackport.block.conduit.attack.target=Conduto ataca
 subtitles.updateaquaticbackport.block.conduit.deactivate=Conduto desativa-se
+subtitles.updateaquaticbackport.block.beacon.activate=Sinalizador ativa-se
+subtitles.updateaquaticbackport.block.beacon.ambient=Sinalizador zune
+subtitles.updateaquaticbackport.block.beacon.deactivate=Sinalizador desativa-se
+subtitles.updateaquaticbackport.block.beacon.power_select=Poder do Sinalizador selecionado
+death.attack.badRespawnPoint.message=%2$s matou %1$s
+death.attack.badRespawnPoint.link=A programação intencional do jogo
 
 # --- bubble ---
 tile.updateaquaticbackport.bubble_column.name=Coluna de Bolhas
@@ -433,6 +439,18 @@ config.updateaquaticbackport.mechanics.silkTouchSnow=Toque Suave em camadas de n
 config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Toque Suave em camadas de neve derruba as camadas de neve, uma para cada camada.
 config.updateaquaticbackport.mechanics.sprucePodzol=Podzol sob pinheiros crescidos
 config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Um pinheiro 2x2 crescido de mudas transforma o chão ao redor em podzol.
+config.updateaquaticbackport.mechanics.beaconSounds=Sons do sinalizador
+config.updateaquaticbackport.mechanics.beaconSounds.tooltip=Sinalizadores zumbem enquanto funcionam e fazem um som ao começar ou parar de funcionar e quando um jogador escolhe seus poderes.
+config.updateaquaticbackport.mechanics.bedDeathMessage=Mensagem de morte por explosão de cama
+config.updateaquaticbackport.mechanics.bedDeathMessage.tooltip=Morrer por uma cama que explode no Nether ou no End mostra uma mensagem de morte própria, com um link para o relatório de bug de onde ela vem.
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock=Mapas mostram o bloco mais alto
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock.tooltip=Os mapas colorem cada ponto pelo bloco mais alto, então vidro tingido, caixas de Shulker, caldeirões e outros blocos que deixam a luz passar aparecem.
+config.updateaquaticbackport.mechanics.advancementColors=Cores dos progressos no chat
+config.updateaquaticbackport.mechanics.advancementColors.tooltip=Ao passar o mouse pelo nome de um progresso no chat, a descrição também aparece na cor do progresso: verde, ou roxo escuro para um desafio.
+config.updateaquaticbackport.mechanics.playerListOrder=Lista de jogadores ignora maiúsculas
+config.updateaquaticbackport.mechanics.playerListOrder.tooltip=A lista de jogadores (Tab) ordena os nomes sem levar em conta letras maiúsculas.
+config.updateaquaticbackport.mechanics.creativeSearchSelect=Busca criativa seleciona o texto
+config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Clicar em um item no inventário criativo seleciona o texto da busca, então o que você digitar em seguida o substitui.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

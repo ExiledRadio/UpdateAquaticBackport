@@ -15,6 +15,13 @@
 *   **"How Did We Get Here?"** also needs Slow Falling, Conduit Power and Dolphin's Grace.
 *   **`/time set noon` and `/time set midnight`** (6000 and 18000). Game Drops Backport's `/time` already has them.
 *   **`/give` takes more than a stack** and gives it as several stacks, up to 100 stacks.
+*   **Beacons hum** while they work, and sound when they start or stop working and when a player picks their powers.
+*   **Dying to a bed that explodes** in the Nether or the End says "was killed by [Intentional Game Design]", linking to the bug report.
+*   **Maps show the highest block** of each spot, so stained glass, shulker boxes, cauldrons and other blocks that let light through appear.
+*   **Hovering an advancement's name in chat** shows its description in the advancement's color too: green, or dark purple for a challenge.
+*   **The player list (Tab) sorts names without regard to capital letters.**
+*   **Clicking an item in the Creative inventory selects the search text**, so typing replaces it.
+*   **Turtle eggs make vibrations** when they crack, hatch or break, for the Sculk Sensors of Wild Update Backport and the other backports that listen.
 *   A silent zombie tramples turtle eggs without a sound, as in 26.4.
 
 # 1.2.4

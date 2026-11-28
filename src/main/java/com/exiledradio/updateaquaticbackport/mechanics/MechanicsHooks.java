@@ -4,6 +4,7 @@ import com.exiledradio.updateaquaticbackport.ModConfig;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLeaves;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -14,6 +15,7 @@ import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 
@@ -211,5 +213,27 @@ public final class MechanicsHooks {
      */
     public static boolean steersCart(Object passenger) {
         return ModConfig.mechanics.minecartSteering ? passenger instanceof EntityPlayer : passenger instanceof EntityLivingBase;
+    }
+
+    // ------------------------------------------------------------------------ P16 maps show the highest block
+
+    /**
+     * Replaces {@code chunk.getHeightValue(x, z)} in {@code ItemMap.updateMapData}: 1.13 (pre7) colors a map pixel
+     * from the highest block of any kind in the column (today's {@code WORLD_SURFACE} heightmap), so stained glass,
+     * shulker boxes, cauldrons and other blocks that let light through show. 1.12.2's height map skips blocks that
+     * let light through. Returns the y just above that block, as {@code getHeightValue} does; vanilla's loop then goes
+     * down past blocks with no map color.
+     */
+    public static int mapHeight(Chunk chunk, int x, int z) {
+        int light = chunk.getHeightValue(x, z);
+        if (!ModConfig.mechanics.mapsShowHighestBlock) {
+            return light;
+        }
+        for (int y = chunk.getTopFilledSegment() + 15; y >= light; y--) {
+            if (chunk.getBlockState(x, y, z).getMaterial() != Material.AIR) {
+                return y + 1;
+            }
+        }
+        return light;
     }
 }

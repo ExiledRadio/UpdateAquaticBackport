@@ -4,8 +4,9 @@ Package `mechanics` (client part `mechanics/client`). Config `mechanics`: `leafD
 `floorItemFrames`, `shapedOutlines` (client), `cactusBreaksSigns`, `placementSounds`, `witchHutMushroom` (new
 chunks), `creativeSleep`, `chestPairing`, and since 1.2.5 `furnaceXp`, `bannerMarkers`, `liquidsSpreadOnUpdate`,
 `toolsBreakOnLastUse`, `minecartSteering`, `leverParticles` (client), `silkTouchSnow`, `sprucePodzol`, all on by
-default. Entity id 30 (block 30-34): `updateaquaticbackport:item_frame`. Packet id 90 (block 90-94): banner markers.
-No blocks or items. Patches P7 to P15 (`docs/PATCHES.md`). From the family audit of 2026-11-16
+default, plus `beaconSounds`, `bedDeathMessage`, `mapsShowHighestBlock`, `advancementColors`, `playerListOrder`
+(client), `creativeSearchSelect` (client). Entity id 30 (block 30-34): `updateaquaticbackport:item_frame`. Packet id
+90 (block 90-94): banner markers. No blocks or items. Patches P7 to P16 (`docs/PATCHES.md`). From the family audit of 2026-11-16
 (`family-notes/MECHANICS_AUDIT_2026-11-16.md`), its 1.13 rows.
 
 ## Changelog section
@@ -93,6 +94,24 @@ From `research/xisumavoid/reports/UpdateAquatic.md` (rows marked missing). Tests
     every server tick since `/reload` loads advancements again.
 *   **Commands** (`Commands113`): `/time set noon|midnight` (not with Game Drops Backport, whose `/time` has them);
     `/give` over a stack, split as 1.13's `giveItem`, up to 100 stacks.
+*   **Beacon sounds** (`BeaconSounds`, 1.14.4's `BeaconTileEntity`): 1.13's four sound files. After the world tick on
+    each 80th tick (when 1.12.2's beacon updates its level) a working beacon hums, and a level that went from 0 or to 0
+    since the last look plays the start or stop sound (a beacon seen for the first time, just loaded, plays none);
+    breaking a working beacon plays the stop sound; a beacon screen whose powers changed plays the select sound.
+*   **Bed explosions** (`BedExplosion`): the bed clicked where it explodes is noted, and its explosion (Forge's detonate
+    event, same tick) deals 1.12.2's own damage and knockback itself with today's `badRespawnPoint` source, whose death
+    message links MCPE-28723. Death message keys are today's, so the language tool takes Mojang's translations.
+*   **Maps**: patch P16.
+*   **Advancement colors** (`AdvancementHover`): the hover text of each advancement name in chat is rebuilt as 1.14.4's
+    (title in the frame's color with the description appended, so it inherits the color), again after `/reload`.
+*   **Client** (`client/ClientChanges`): the player list's ordering (a static final field) is replaced, once, with one
+    that compares names ignoring case when the setting is on; a click on the Creative grid selects the search text
+    (`setCursorPositionEnd`, `setSelectionPos(0)`), as 1.14.4's `handleMouseClick`. The Creative click is not covered
+    by the automated client test.
+*   **Turtle eggs** (`turtle/BlockTurtleEgg`): cracking is `block_change`, hatching and losing an egg are
+    `block_destroy` (26.3's `TurtleEggBlock`), through Backport Core's game events (nothing happens until a backport
+    that listens, such as Wild Update Backport, turns them on).
+*   **Already 1.12.2**: the witch's nose bob (M9): 1.12.2's `ModelWitch.setRotationAngles` has the same code as 1.14.4's.
 
 Left from that report, and why:
 
@@ -105,12 +124,13 @@ Left from that report, and why:
 *   X12 infested blocks break instantly: 1.13 only; current Java takes half the time of the plain block, 0.75 for
     infested stone, which is 1.12.2's value already.
 *   X20 repeater and comparator bottoms: 1.12.2's models already have a stone slab bottom face.
-*   M8 new horse model, M9 witch nose: model work; M13 instant-mining ghost blocks, M14 2-tick repeater into an
-    observer, M15 rail placement: timing and client-server fixes with no clear 1.12.2 cause found.
-*   U2 maps show the highest block, U3 frame map marker fixes: not clear from the video what changed.
-*   U4 beacon hum: needs 1.13's beacon sounds and a beacon tick; U7 advancement colors, U13 creative search and tab
-    list order, U14 statistics, U15 bed death message: Backport Core's screens or new statistics; left for Core.
-*   Cmd6 `/bossbar`, Cmd8 `/forceload`: `family-notes/COMMANDS.md` puts them in Core.
+*   M8 new horse model: model and texture work. M13 instant-mining ghost blocks, M14 2-tick repeater into an
+    observer, M15 rail placement: timing and client-server fixes inside vanilla methods, each a new patch with no
+    clear 1.12.2 cause found yet.
+*   U3 frame map marker fixes (MC-73): not clear from the video what changed.
+*   U14 statistics: the absorbed, resisted and shield-blocked amounts exist only inside `damageEntity` and
+    `attackEntityFrom`; exact numbers need a new patch there.
+*   Cmd6 `/bossbar`, Cmd8 `/forceload`: `family-notes/COMMANDS.md` puts them in Core (1.5.0).
 
 ## Not done
 

@@ -313,6 +313,12 @@ subtitles.updateaquaticbackport.block.conduit.activate=Canalizador activado
 subtitles.updateaquaticbackport.block.conduit.ambient=Latidos de canalizador
 subtitles.updateaquaticbackport.block.conduit.attack.target=Canalizador atacando
 subtitles.updateaquaticbackport.block.conduit.deactivate=Canalizador desactivado
+subtitles.updateaquaticbackport.block.beacon.activate=Faro activado
+subtitles.updateaquaticbackport.block.beacon.ambient=Zumbido de faro
+subtitles.updateaquaticbackport.block.beacon.deactivate=Faro desactivado
+subtitles.updateaquaticbackport.block.beacon.power_select=Poder de faro seleccionado
+death.attack.badRespawnPoint.message=%1$s fue víctima de %2$s
+death.attack.badRespawnPoint.link=Diseño intencional del juego
 
 # --- bubble ---
 tile.updateaquaticbackport.bubble_column.name=Columna de burbujas
@@ -433,6 +439,18 @@ config.updateaquaticbackport.mechanics.silkTouchSnow=Toque de seda en capas de n
 config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Toque de seda en capas de nieve suelta las capas de nieve, una por cada capa.
 config.updateaquaticbackport.mechanics.sprucePodzol=Podsol bajo abetos crecidos
 config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Un abeto de 2x2 crecido de brotes convierte el suelo a su alrededor en podsol.
+config.updateaquaticbackport.mechanics.beaconSounds=Sonidos del faro
+config.updateaquaticbackport.mechanics.beaconSounds.tooltip=Los faros zumban mientras funcionan y suenan al empezar o dejar de funcionar y cuando un jugador elige sus poderes.
+config.updateaquaticbackport.mechanics.bedDeathMessage=Mensaje de muerte por explosión de cama
+config.updateaquaticbackport.mechanics.bedDeathMessage.tooltip=Morir por una cama que explota en el Nether o el End muestra su propio mensaje de muerte, con un enlace al reporte de error del que viene.
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock=Los mapas muestran el bloque más alto
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock.tooltip=Los mapas colorean cada punto según su bloque más alto, así que se ven el vidrio teñido, las cajas de shulker, los calderos y otros bloques que dejan pasar la luz.
+config.updateaquaticbackport.mechanics.advancementColors=Colores de los logros en el chat
+config.updateaquaticbackport.mechanics.advancementColors.tooltip=Al pasar el cursor por el nombre de un logro en el chat, su descripción también aparece en el color del logro: verde, o morado oscuro si es un desafío.
+config.updateaquaticbackport.mechanics.playerListOrder=La lista de jugadores ignora mayúsculas
+config.updateaquaticbackport.mechanics.playerListOrder.tooltip=La lista de jugadores (Tab) ordena los nombres sin tomar en cuenta las mayúsculas.
+config.updateaquaticbackport.mechanics.creativeSearchSelect=La búsqueda creativa selecciona el texto
+config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Hacer clic en un objeto del inventario creativo selecciona el texto de búsqueda, así que lo siguiente que escribas lo reemplaza.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

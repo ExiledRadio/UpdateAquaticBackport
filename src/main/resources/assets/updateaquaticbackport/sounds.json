@@ -1458,5 +1458,35 @@
       }
     ],
     "subtitle": "subtitles.updateaquaticbackport.item.axe.strip"
+  },
+  "block.beacon.activate": {
+    "sounds": [
+      "updateaquaticbackport:block/beacon/activate"
+    ],
+    "subtitle": "subtitles.updateaquaticbackport.block.beacon.activate"
+  },
+  "block.beacon.ambient": {
+    "sounds": [
+      {
+        "attenuation_distance": 7,
+        "name": "updateaquaticbackport:block/beacon/ambient",
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.updateaquaticbackport.block.beacon.ambient"
+  },
+  "block.beacon.deactivate": {
+    "sounds": [
+      "updateaquaticbackport:block/beacon/deactivate"
+    ],
+    "subtitle": "subtitles.updateaquaticbackport.block.beacon.deactivate"
+  },
+  "block.beacon.power_select": {
+    "sounds": [
+      "updateaquaticbackport:block/beacon/power1",
+      "updateaquaticbackport:block/beacon/power2",
+      "updateaquaticbackport:block/beacon/power3"
+    ],
+    "subtitle": "subtitles.updateaquaticbackport.block.beacon.power_select"
   }
 }

@@ -313,6 +313,12 @@ subtitles.updateaquaticbackport.block.conduit.activate=Морской источ
 subtitles.updateaquaticbackport.block.conduit.ambient=Морской источник пульсирует
 subtitles.updateaquaticbackport.block.conduit.attack.target=Морской источник атакует
 subtitles.updateaquaticbackport.block.conduit.deactivate=Морской источник выключается
+subtitles.updateaquaticbackport.block.beacon.activate=Маяк включается
+subtitles.updateaquaticbackport.block.beacon.ambient=Маяк гудит
+subtitles.updateaquaticbackport.block.beacon.deactivate=Маяк выключается
+subtitles.updateaquaticbackport.block.beacon.power_select=Мощность маяка установлена
+death.attack.badRespawnPoint.message=%1$s стал жертвой %2$s
+death.attack.badRespawnPoint.link=жестоких правил игры
 
 # --- bubble ---
 tile.updateaquaticbackport.bubble_column.name=Колонна пузырей
@@ -433,6 +439,18 @@ config.updateaquaticbackport.mechanics.silkTouchSnow=Шёлковое касан
 config.updateaquaticbackport.mechanics.silkTouchSnow.tooltip=Шёлковое касание на слоях снега выбивает слои снега, по одному на каждый слой.
 config.updateaquaticbackport.mechanics.sprucePodzol=Подзол под выросшими елями
 config.updateaquaticbackport.mechanics.sprucePodzol.tooltip=Ель 2x2, выросшая из саженцев, превращает землю вокруг себя в подзол.
+config.updateaquaticbackport.mechanics.beaconSounds=Звуки маяка
+config.updateaquaticbackport.mechanics.beaconSounds.tooltip=Маяки гудят, пока работают, и издают звук, когда начинают или перестают работать и когда игрок выбирает их силы.
+config.updateaquaticbackport.mechanics.bedDeathMessage=Сообщение о смерти от взрыва кровати
+config.updateaquaticbackport.mechanics.bedDeathMessage.tooltip=Смерть от кровати, взорвавшейся в Нижнем мире или Энде, показывает своё сообщение со ссылкой на отчёт об ошибке, из которого оно взялось.
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock=Карты показывают самый высокий блок
+config.updateaquaticbackport.mechanics.mapsShowHighestBlock.tooltip=Карты окрашивают каждую точку по самому высокому блоку, поэтому видно окрашенное стекло, шалкеровые ящики, котлы и другие блоки, пропускающие свет.
+config.updateaquaticbackport.mechanics.advancementColors=Цвета достижений в чате
+config.updateaquaticbackport.mechanics.advancementColors.tooltip=При наведении на название достижения в чате его описание тоже окрашено в цвет достижения: зелёный, а для испытания тёмно-фиолетовый.
+config.updateaquaticbackport.mechanics.playerListOrder=Список игроков без учёта регистра
+config.updateaquaticbackport.mechanics.playerListOrder.tooltip=Список игроков (Tab) сортирует имена без учёта заглавных букв.
+config.updateaquaticbackport.mechanics.creativeSearchSelect=Поиск в творческом режиме выделяет текст
+config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Щелчок по предмету в творческом инвентаре выделяет текст поиска, и следующий ввод его заменяет.
 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and

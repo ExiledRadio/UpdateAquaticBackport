@@ -1,5 +1,8 @@
 package com.exiledradio.updateaquaticbackport.turtle;
 
+import com.exiledradio.backportcore.gameevent.GameEvent;
+import com.exiledradio.backportcore.gameevent.GameEventContext;
+import com.exiledradio.backportcore.gameevent.GameEvents;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.MapColor;
@@ -122,6 +125,16 @@ public class BlockTurtleEgg extends Block {
             world.setBlockState(pos, state.withProperty(EGGS, eggs - 1), 2);
             world.playEvent(2001, pos, Block.getStateId(state));
         }
+        // Current Java's game events (vibrations), through Backport Core: an egg broken is block_destroy, whether
+        // the block stays or goes (today's destroyBlock emits it itself).
+        gameEvent(world, GameEvent.BLOCK_DESTROY, pos, state);
+    }
+
+    /** Server only; Backport Core's dispatcher does nothing until a backport with listeners turns it on. */
+    static void gameEvent(World world, GameEvent event, BlockPos pos, IBlockState state) {
+        if (!world.isRemote) {
+            GameEvents.emit(world, event, pos, GameEventContext.of(state));
+        }
     }
 
     // --- hatching --------------------------------------------------------------------------------------
@@ -135,6 +148,7 @@ public class BlockTurtleEgg extends Block {
         if (hatch < 2) {
             world.playSound(null, pos, TurtleSounds.EGG_CRACK, SoundCategory.BLOCKS, 0.7F, 0.9F + random.nextFloat() * 0.2F);
             world.setBlockState(pos, state.withProperty(HATCH, hatch + 1), 2);
+            gameEvent(world, GameEvent.BLOCK_CHANGE, pos, state);
         } else {
             hatch(world, pos, state, random);
         }
@@ -147,6 +161,7 @@ public class BlockTurtleEgg extends Block {
         if (world.isRemote) {
             return;
         }
+        gameEvent(world, GameEvent.BLOCK_DESTROY, pos, state);
         for (int j = 0; j < state.getValue(EGGS); j++) {
             world.playEvent(2001, pos, Block.getStateId(state));
             EntityTurtle turtle = new EntityTurtle(world);

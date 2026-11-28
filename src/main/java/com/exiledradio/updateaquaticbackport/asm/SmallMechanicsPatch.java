@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Three one-instruction patches (docs/PATCHES.md P13 to P15), each skipped on its own when its instruction is not
+ * Four small patches (docs/PATCHES.md P13 to P16), each skipped on its own when its instruction is not
  * found exactly once:
  *
  * <ul>
@@ -24,6 +24,8 @@ import java.util.List;
  *       pushes a still cart) becomes {@code MechanicsHooks.steersCart(passenger)}: players only.</li>
  *   <li>P15 {@code BlockLever}: gets a {@code randomDisplayTick} calling {@code mechanics/client/LeverParticles}
  *       (client only; the method runs only on a client, so a server never loads that class).</li>
+ *   <li>P16 {@code ItemMap.updateMapData}: its one {@code Chunk.getHeightValue(int, int)} becomes
+ *       {@code MechanicsHooks.mapHeight(chunk, x, z)}: maps show the highest block.</li>
  * </ul>
  */
 public final class SmallMechanicsPatch implements IClassTransformer {
@@ -43,6 +45,9 @@ public final class SmallMechanicsPatch implements IClassTransformer {
         }
         if ("net.minecraft.block.BlockLever".equals(transformedName)) {
             return lever(bytes);
+        }
+        if ("net.minecraft.item.ItemMap".equals(transformedName)) {
+            return map(bytes);
         }
         return bytes;
     }
@@ -114,6 +119,29 @@ public final class SmallMechanicsPatch implements IClassTransformer {
         method.instructions.add(new InsnNode(Opcodes.RETURN));
         node.methods.add(method);
         Patches.LOGGER.info("Patch LeverParticles applied: BlockLever.randomDisplayTick added");
+        return Patches.write(node);
+    }
+
+    private static byte[] map(byte[] bytes) {
+        ClassNode node = Patches.read(bytes);
+        MethodNode method = Patches.method(node, "updateMapData", "func_77872_a",
+                "(Lnet/minecraft/world/World;Lnet/minecraft/entity/Entity;Lnet/minecraft/world/storage/MapData;)V");
+        List<MethodInsnNode> found = new ArrayList<>();
+        if (method != null && !LeafDecayPatch.callsHook(method, "mapHeight")) {
+            for (AbstractInsnNode insn : method.instructions.toArray()) {
+                if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL && ((MethodInsnNode) insn).owner.equals("net/minecraft/world/chunk/Chunk")
+                        && Patches.named(((MethodInsnNode) insn).name, "getHeightValue", "func_76611_b") && ((MethodInsnNode) insn).desc.equals("(II)I")) {
+                    found.add((MethodInsnNode) insn);
+                }
+            }
+        }
+        if (found.size() != 1) {
+            Patches.LOGGER.warn("Patch MapHeight skipped: expected one getHeightValue in updateMapData, found {}", found.size());
+            return bytes;
+        }
+        method.instructions.set(found.get(0), new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "mapHeight",
+                "(Lnet/minecraft/world/chunk/Chunk;II)I", false));
+        Patches.LOGGER.info("Patch MapHeight applied to ItemMap.updateMapData");
         return Patches.write(node);
     }
 }
