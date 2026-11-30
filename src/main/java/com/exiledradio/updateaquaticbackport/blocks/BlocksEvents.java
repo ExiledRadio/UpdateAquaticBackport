@@ -16,7 +16,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumHand;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
@@ -28,7 +27,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import java.util.List;
 
 /**
- * The stream's smaller event handlers: attacking with the debug stick, washing shulker boxes, wood
+ * The stream's smaller event handlers: washing shulker boxes, wood
  * dropping itself, and wood as fuel.
  */
 @Mod.EventBusSubscriber(modid = UpdateAquaticBackport.MOD_ID)
@@ -38,24 +37,6 @@ public final class BlocksEvents {
     public static final int WOOD_BURN_TIME = 300;
 
     private BlocksEvents() {
-    }
-
-    /**
-     * Attacking a block with the debug stick selects a property: 1.14's
-     * {@code canPlayerBreakBlockWhileHolding}, which 1.12.2 lacks. Cancelled on both sides, so the block is
-     * never broken (or broken and put back on the client).
-     */
-    @SubscribeEvent
-    public static void leftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
-        ItemStack held = event.getEntityPlayer().getHeldItemMainhand();
-        if (event.getHand() != EnumHand.MAIN_HAND || !(held.getItem() instanceof ItemDebugStick)) {
-            return;
-        }
-        event.setCanceled(true);
-        if (!event.getWorld().isRemote) {
-            ((ItemDebugStick) held.getItem()).handleClick(event.getEntityPlayer(), event.getWorld().getBlockState(event.getPos()),
-                    event.getWorld(), event.getPos(), false, held);
-        }
     }
 
     /**

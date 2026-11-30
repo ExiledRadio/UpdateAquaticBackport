@@ -6,7 +6,6 @@ import com.exiledradio.updateaquaticbackport.blocks.BlockPrismarineStairs;
 import com.exiledradio.updateaquaticbackport.blocks.BlockUndyedShulkerBox;
 import com.exiledradio.updateaquaticbackport.blocks.BlocksContent;
 import com.exiledradio.updateaquaticbackport.blocks.BlocksEvents;
-import com.exiledradio.updateaquaticbackport.blocks.ItemDebugStick;
 import com.exiledradio.updateaquaticbackport.blocks.ItemWood;
 import com.exiledradio.updateaquaticbackport.blocks.TileEntityUndyedShulkerBox;
 
@@ -59,7 +58,7 @@ import java.util.List;
 
 /**
  * Stream X: prismarine stairs and slabs, carving and the carved pumpkin, golems, the looser placement
- * rules, wood, packed ice, the debug stick, the undyed shulker box and cauldron washing.
+ * rules, wood, packed ice, the undyed shulker box and cauldron washing.
  */
 public final class BlocksSelfTest implements SelfTest {
 
@@ -80,7 +79,6 @@ public final class BlocksSelfTest implements SelfTest {
         golems(c, player);
         placement(c, player);
         wood(c, player);
-        debugStick(c, player);
         shulkerBox(c, player);
         mobsAndDispensers(c);
         PumpkinFollowupsTest.run(c);
@@ -103,7 +101,6 @@ public final class BlocksSelfTest implements SelfTest {
         c.eq(3, BlocksContent.slabs().size(), "3 prismarine slabs");
         c.eq(3, BlocksContent.doubleSlabs().size(), "3 double slabs");
         c.eq(6, BlocksContent.woods().size(), "6 wood items");
-        c.ok(BlocksContent.debugStick() != null && BlocksContent.debugStick().getCreativeTab() == null, "debug stick, in no tab");
         for (Block b : ours()) {
             for (IBlockState s : b.getBlockState().getValidStates()) {
                 if (b instanceof BlockPrismarineStairs && s.getValue(net.minecraft.block.BlockStairs.SHAPE)
@@ -387,53 +384,6 @@ public final class BlocksSelfTest implements SelfTest {
         player.setHeldItem(EnumHand.MAIN_HAND, new ItemStack(Items.IRON_AXE));
         player.interactionManager.tryHarvestBlock(floor.east(4).up());
         c.eq(1, Drops.count(world, floor.east(4).up(), Item.getItemFromBlock(Blocks.LOG)), "an ordinary log still drops a log");
-    }
-
-    private static void debugStick(Check c, EntityPlayerMP player) {
-        WorldServer world = c.world;
-        BlockPos p = c.area().add(4, 0, 4);
-        Block carved = BlocksContent.carvedPumpkin();
-        world.setBlockState(p, carved.getDefaultState().withProperty(BlockHorizontal.FACING, EnumFacing.NORTH), 3);
-        ItemStack stick = new ItemStack(BlocksContent.debugStick());
-        String id = String.valueOf(carved.getRegistryName());
-
-        // Not allowed: nothing happens.
-        player.interactionManager.setGameType(GameType.CREATIVE);
-        click(player, world, stick, p, EnumFacing.UP);
-        c.eq(EnumFacing.NORTH, world.getBlockState(p).getValue(BlockHorizontal.FACING), "a player who may not use command blocks changes nothing");
-
-        world.getMinecraftServer().getPlayerList().addOp(player.getGameProfile());
-        try {
-            player.setHeldItem(EnumHand.MAIN_HAND, stick);
-            player.interactionManager.onBlockClicked(p, EnumFacing.UP);
-            c.eq(carved, world.getBlockState(p).getBlock(), "attacking with the stick breaks nothing, even in creative");
-            NBTTagCompound tag = stick.getSubCompound("DebugProperty");
-            c.ok(tag != null && "facing".equals(tag.getString(id)), "attacking selects the property: " + tag);
-            click(player, world, stick, p, EnumFacing.UP);
-            c.eq(EnumFacing.SOUTH, world.getBlockState(p).getValue(BlockHorizontal.FACING), "using it cycles north -> south");
-            player.setSneaking(true);
-            click(player, world, stick, p, EnumFacing.UP);
-            player.setSneaking(false);
-            c.eq(EnumFacing.NORTH, world.getBlockState(p).getValue(BlockHorizontal.FACING), "sneaking cycles back");
-
-            // A log: two properties (axis, variant); two attacks select the second.
-            BlockPos log = p.east(3);
-            world.setBlockState(log, Blocks.LOG.getDefaultState(), 3);
-            player.setHeldItem(EnumHand.MAIN_HAND, stick);
-            player.interactionManager.onBlockClicked(log, EnumFacing.UP);
-            player.interactionManager.onBlockClicked(log, EnumFacing.UP);
-            c.eq("variant", stick.getSubCompound("DebugProperty").getString("minecraft:log"), "two attacks select the second property");
-            click(player, world, stick, log, EnumFacing.UP);
-            c.eq(BlockPlanks.EnumType.SPRUCE, world.getBlockState(log).getValue(BlockOldLog.VARIANT), "and using it steps that one: oak -> spruce");
-            c.ok("facing".equals(stick.getSubCompound("DebugProperty").getString(id)), "each block type keeps its own selection");
-        } finally {
-            world.getMinecraftServer().getPlayerList().removeOp(player.getGameProfile());
-            player.interactionManager.setGameType(GameType.SURVIVAL);
-        }
-        c.ok(ItemDebugStick.storedProperties(Blocks.OAK_FENCE.getDefaultState()).isEmpty(),
-                "a fence's connections are not stored, so the stick offers none");
-        c.ok(ItemDebugStick.storedProperties(Blocks.LEVER.getDefaultState()).size() == 2,
-                "a lever's two properties are both stored");
     }
 
     private static void shulkerBox(Check c, EntityPlayerMP player) {

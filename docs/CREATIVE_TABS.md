@@ -138,4 +138,4 @@ Update Aquatic Backport has no creative tab of its own. Each block and item is i
 
 ## Not in the creative menu
 
-As in vanilla 1.19.2, which keeps them out of every tab (they are still in the game): `debug_stick`.
+The debug stick moved to Backport Core in 1.3.1 (`backportcore:debug_stick`).

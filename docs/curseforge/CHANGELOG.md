@@ -2,6 +2,7 @@
 
 *   Fixed: two rows of air bubbles after surfacing, while air refills, with a 1.21.2 or later look. Backport Core's 1.21.2 bubbles now cover the refill too, and with a HUD mod that draws its own air bar (Classic Bars, Better UX, or RPG-Hud in any style but vanilla) only that mod's bar shows.
 *   The refill bubbles follow Backport Core's new **Air Bubbles After Surfacing** switch (Look & Feel page). Off: the bubbles show only under water, as 1.12.2.
+*   **The debug stick moved to Backport Core** 1.5.1 (`backportcore:debug_stick`), so every backport has it. Debug sticks in existing worlds carry over.
 
 Needs Backport Core 1.5.1 or newer.
 
