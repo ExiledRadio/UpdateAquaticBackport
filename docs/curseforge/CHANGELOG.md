@@ -1,3 +1,9 @@
+# 1.3.1
+
+*   **The debug stick moved to Backport Core** 1.5.1 (`backportcore:debug_stick`), so every backport has it. Debug sticks in existing worlds carry over.
+
+Needs Backport Core 1.5.1 or newer.
+
 # 1.3.0
 
 1.13 changes found missing in a check against xisumavoid's update videos. The new ones are settings in the Mechanics category (all on).

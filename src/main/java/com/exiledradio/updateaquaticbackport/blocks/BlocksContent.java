@@ -59,7 +59,7 @@ import java.util.Map;
  *       in by package {@code asm}).</li>
  *   <li>Wood ({@link ItemWood}): 4 logs make 3, as vanilla's hidden all-bark log; 4 planks, charcoal,
  *       fuel and {@code logWood} like a log.</li>
- *   <li>Packed ice from 9 ice; the debug stick ({@link ItemDebugStick}); the undyed shulker box
+ *   <li>Packed ice from 9 ice; the undyed shulker box
  *       ({@link BlockUndyedShulkerBox}), washed out of a dyed one in a cauldron ({@link BlocksEvents}).</li>
  * </ul>
  * Off ({@code blocks.enabled}), nothing is registered and every handler in this package does nothing.
@@ -84,7 +84,6 @@ public final class BlocksContent {
     private static BlockCarvedPumpkin carvedPumpkin;
     private static BlockUndyedShulkerBox shulkerBox;
     private static ItemShulkerBox shulkerBoxItem;
-    private static ItemDebugStick debugStick;
     private static SoundEvent carveSound;
 
     private BlocksContent() {
@@ -107,11 +106,6 @@ public final class BlocksContent {
     @Nullable
     public static ItemShulkerBox shulkerBoxItem() {
         return shulkerBoxItem;
-    }
-
-    @Nullable
-    public static ItemDebugStick debugStick() {
-        return debugStick;
     }
 
     public static SoundEvent carveSound() {
@@ -191,8 +185,6 @@ public final class BlocksContent {
             // 1.13's logs tag holds the wood blocks too.
             OreDictionary.registerOre("logWood", wood);
         }
-        debugStick = Content.item(registry, "debug_stick", new ItemDebugStick());
-        debugStick.setCreativeTab(null);
 
         dispensers(carved);
     }

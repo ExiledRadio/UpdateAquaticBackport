@@ -15,7 +15,7 @@ entities, no packets (ids 60-64 unused).
 *   **Wood**: four logs make three wood, a block with bark on every side. It makes four planks, smelts into
     charcoal and burns like a log. Logs are now named "Oak Log" and so on; "Oak Wood" is the bark block.
 *   **Packed ice** from nine ice.
-*   **Debug stick** (`/give @p updateaquaticbackport:debug_stick`): in creative, for operators, attack a block
+*   **Debug stick** (moved to Backport Core in UA 1.3.1 - `backportcore:debug_stick`, Core 1.5.1): in creative, for operators, attack a block
     to pick one of its properties and use the stick on it to change that property.
 *   **Shulker box**: two shulker shells and a chest now make an undyed shulker box. Dye it any color as
     before, or use a dyed shulker box on a cauldron with water to wash the color out (contents kept).

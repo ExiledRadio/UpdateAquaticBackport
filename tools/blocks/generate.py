@@ -95,11 +95,6 @@ for wood in WOODS:
     # 1.13 renamed the logs ("Oak Wood" is now the bark block): vanilla's keys, 1.13's names.
     lang.append("tile.log.%s.name=%s" % (OLD_LOG_KEYS[wood], assets.name("block.minecraft.%s_log" % wood)))
 
-assets.write_json("models/item/debug_stick.json", {"parent": "item/handheld", "textures": {"layer0": "items/stick"}})
-lang.append("item.%s.debug_stick.name=%s" % (M, assets.name("item.minecraft.debug_stick")))
-for suffix in ("empty", "select", "update"):
-    lang.append("item.%s.debug_stick.%s=%s" % (M, suffix, assets.name("item.minecraft.debug_stick." + suffix)))
-
 # Config: our own words.
 lang.append("config.%s.blocks.placementRules=Looser Placement" % M)
 lang.append("config.%s.blocks.placementRules.tooltip=1.13's looser placement: pumpkins, jack o'lanterns and fence gates "

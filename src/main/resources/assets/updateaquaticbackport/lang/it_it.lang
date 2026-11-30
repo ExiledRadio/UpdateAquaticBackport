@@ -339,10 +339,6 @@ config.updateaquaticbackport.blocks.placementRules=Posizionamento più permissiv
 item.updateaquaticbackport.acacia_wood.name=Legno di acacia
 item.updateaquaticbackport.birch_wood.name=Legno di betulla
 item.updateaquaticbackport.dark_oak_wood.name=Legno di quercia scura
-item.updateaquaticbackport.debug_stick.empty=%s non ha proprietà
-item.updateaquaticbackport.debug_stick.name=Bastone di collaudo
-item.updateaquaticbackport.debug_stick.select=%s = %s
-item.updateaquaticbackport.debug_stick.update=%s → %s
 item.updateaquaticbackport.jungle_wood.name=Legno di mogano
 item.updateaquaticbackport.oak_wood.name=Legno di quercia
 item.updateaquaticbackport.spruce_wood.name=Legno di abete
