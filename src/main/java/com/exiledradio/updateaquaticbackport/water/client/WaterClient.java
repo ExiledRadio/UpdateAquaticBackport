@@ -478,7 +478,10 @@ public final class WaterClient {
 
     @SubscribeEvent
     public static void airBar(RenderGameOverlayEvent.Post event) {
-        if (event.getType() != RenderGameOverlayEvent.ElementType.AIR || !airOn()) {
+        // Backport Core draws the whole bar, refill included, while it shows 1.21.2's bubbles: no second row over it.
+        if (event.getType() != RenderGameOverlayEvent.ElementType.AIR || !airOn()
+                || com.exiledradio.backportcore.hud.HudCompat.coreDrawsAir()
+                || !com.exiledradio.backportcore.CoreConfig.lookAndFeel.airAfterSurfacing) {
             return;
         }
         Minecraft mc = Minecraft.getMinecraft();
