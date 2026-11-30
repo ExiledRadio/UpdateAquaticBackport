@@ -34,12 +34,29 @@ import java.util.Random;
  *   <li>Silk Touch on a snow layer drops the layer itself, one per layer (17w48a; current Java);</li>
  *   <li>a 2 x 2 spruce grown from saplings turns the ground around it to podzol (1.13; 1.14.4's
  *       {@code MegaPineTree.place} ends with {@code generateSaplings}, which 1.12.2 runs only in world generation).</li>
+ *   <li>infested blocks break instantly and wear no tool (1.13's {@code SilverfishBlock}: strength 0, resistance 0.75).
+ *       1.17 made them take half their host block's time, which Caves &amp; Cliffs Backport does: with 1.17 or later
+ *       installed they are left alone.</li>
  * </ul>
  */
 @Mod.EventBusSubscriber(modid = UpdateAquaticBackport.MOD_ID)
 public final class BlockChanges {
 
     private BlockChanges() {
+    }
+
+    /** Init, once every backport has said its version: infested blocks' 1.13 hardness. */
+    public static void init() {
+        if (infestedInstant()) {
+            // setHardness keeps the resistance (3.75, 0.75 to explosions), as 1.13's strength(0.0F, 0.75F) has it.
+            Blocks.MONSTER_EGG.setHardness(0.0F);
+        }
+    }
+
+    /** @return true when infested blocks get 1.13's hardness: the setting on and nothing from 1.17 on installed */
+    public static boolean infestedInstant() {
+        return ModConfig.mechanics.infestedBlocks
+                && !com.exiledradio.backportcore.presentation.Presentation.installedNewest().isAtLeast("1.17");
     }
 
     /** Pre-init, before any chunk counts its randomly ticking blocks. */

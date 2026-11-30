@@ -443,6 +443,11 @@ public final class ModConfig {
         @Config.LangKey("config.updateaquaticbackport.mechanics.silkTouchSnow")
         public boolean silkTouchSnow = true;
 
+        @Config.RequiresMcRestart
+        @Config.Comment("Infested blocks break instantly and use up no tool durability. Left as they are with a 1.17 or later backport installed, which changes them again.")
+        @Config.LangKey("config.updateaquaticbackport.mechanics.infestedBlocks")
+        public boolean infestedBlocks = true;
+
         @Config.Comment("A 2x2 spruce grown from saplings turns the ground around it to podzol.")
         @Config.LangKey("config.updateaquaticbackport.mechanics.sprucePodzol")
         public boolean sprucePodzol = true;

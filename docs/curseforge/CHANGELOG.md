@@ -12,6 +12,7 @@
 *   **Mobs riding minecarts no longer steer them.** Only players push a cart by walking forward.
 *   **Levers that are on give off a small redstone particle** now and then.
 *   **Silk Touch on snow layers** drops one snow layer for each layer.
+*   **Infested blocks break instantly** and wear no tool. Left as they are with a 1.17 or later backport.
 *   **A 2x2 spruce grown from saplings** turns the ground around it to podzol.
 *   **Damaged fishing rods and bows** craft carrots on a stick and dispensers, and **purpur pillars** craft purpur slabs and stairs (1.13.1).
 *   **"How Did We Get Here?"** also needs Slow Falling, Conduit Power and Dolphin's Grace (through Backport Core).

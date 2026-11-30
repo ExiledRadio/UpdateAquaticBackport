@@ -75,6 +75,7 @@ public final class UpdateAquaticBackport {
         com.exiledradio.updateaquaticbackport.common.WaterSpawning.init();
         com.exiledradio.updateaquaticbackport.trident.TridentContent.init();
         com.exiledradio.updateaquaticbackport.structure.StructureContent.init();
+        com.exiledradio.updateaquaticbackport.mechanics.BlockChanges.init();
     }
 
     @Mod.EventHandler

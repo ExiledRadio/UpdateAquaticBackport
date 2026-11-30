@@ -78,6 +78,7 @@ public final class ParitySelfTest implements SelfTest {
         lever(c);
         snow(c);
         spruce(c);
+        infested(c);
         recipes(c);
         allEffects(c);
         commands(c);
@@ -442,6 +443,24 @@ public final class ParitySelfTest implements SelfTest {
             ModConfig.mechanics.sprucePodzol = true;
         }
         c.ok(off, "setting off: 1.12.2's sapling spruce leaves the grass");
+    }
+
+    // ------------------------------------------------------------------------------------------- infested blocks
+
+    /** 1.13: strength 0 (breaks at once, no tool wear), resistance 0.75; 1.17 or later installed leaves 1.12.2's. */
+    private void infested(Check c) {
+        c.section("infested blocks");
+        BlockPos at = c.area().add(3, 0, 3);
+        c.world.setBlockState(at, Blocks.MONSTER_EGG.getDefaultState(), 2);
+        float hardness = Blocks.MONSTER_EGG.getDefaultState().getBlockHardness(c.world, at);
+        float resistance = Blocks.MONSTER_EGG.getExplosionResistance(null);
+        if (com.exiledradio.updateaquaticbackport.mechanics.BlockChanges.infestedInstant()) {
+            c.ok(hardness == 0.0F, "hardness 0, so they break at once: " + hardness);
+        } else {
+            c.ok(hardness == 0.75F, "1.17 or later installed: 1.12.2's 0.75 is left: " + hardness);
+        }
+        c.ok(Math.abs(resistance - 0.75F) < 1.0E-6F, "explosion resistance 0.75: " + resistance);
+        c.world.setBlockToAir(at);
     }
 
     // ------------------------------------------------------------------------------------------- recipes
