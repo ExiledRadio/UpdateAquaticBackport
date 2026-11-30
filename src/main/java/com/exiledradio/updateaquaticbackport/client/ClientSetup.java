@@ -55,10 +55,12 @@ public final class ClientSetup {
                 // `runClient -Pselftest=clientcmd`: command suggestions and the furnace book in a world.
                 // `runClient -Pselftest=clientmech`: floor item frames and shaped outlines, with screenshots.
                 // `runClient -Pselftest=clientbanner`: banner markers on a held map and in a frame, with screenshots.
+                // `runClient -Pselftest=clientkeys`: the chat box driven by real key events for two minutes.
                 String test = selftest.contains("clientwater") ? "ClientWaterTest"
                         : selftest.contains("clientcmd") ? "ClientCommandsFurnaceTest"
                         : selftest.contains("clientmech") ? "ClientMechanicsTest"
-                        : selftest.contains("clientbanner") ? "ClientBannerMapTest" : "ClientLookFeelTest";
+                        : selftest.contains("clientbanner") ? "ClientBannerMapTest"
+                        : selftest.contains("clientkeys") ? "ClientChatKeysTest" : "ClientLookFeelTest";
                 Class.forName("com.exiledradio.updateaquaticbackport.selftest." + test).getMethod("register").invoke(null);
             } catch (ReflectiveOperationException e) {
                 UpdateAquaticBackport.LOGGER.error("CLIENT SELFTEST DONE pass=0 fail=1: the test classes are not in this build", e);
