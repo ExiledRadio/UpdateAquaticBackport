@@ -1,3 +1,9 @@
+# 1.3.2
+
+*   Schools of cod, salmon and tropical fish spread out a little more: as in 1.13, a fish swims to within a block of its school's leader instead of into it.
+
+Needs Backport Core 1.5.1 or newer.
+
 # 1.3.1
 
 *   Fixed: two rows of air bubbles after surfacing, while air refills, with a 1.21.2 or later look. Backport Core's 1.21.2 bubbles now cover the refill too, and with a HUD mod that draws its own air bar (Classic Bars, Better UX, or RPG-Hud in any style but vanilla) only that mod's bar shows.

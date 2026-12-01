@@ -234,6 +234,44 @@ public final class FishSelfTest implements SelfTest {
             cod.setDead();
         }
 
+        // 5b. a full school spreads out: 1.13 paths a follower to within 1 block of its leader, not into
+        // its block, so the followers don't all pile onto one spot.
+        school.clear();
+        for (int i = 0; i < 8; i++) {
+            EntityCod cod = new EntityCod(world);
+            cod.setLocationAndAngles(mid.getX() + 0.5 + (i % 4) * 1.5, mid.getY() + 0.2, mid.getZ() + 0.5 + (i / 4) * 1.5, 0, 0);
+            world.spawnEntity(cod);
+            school.add(cod);
+            if (i > 0) {
+                cod.follow(school.get(0));
+            }
+        }
+        int pairs = 0, stacked = 0;
+        double sum = 0.0D;
+        for (int t = 0; t < 400; t++) {
+            for (EntityCod cod : school) {
+                this.tick(world, cod);
+            }
+            if (t >= 100 && t % 5 == 0) {
+                for (int i = 0; i < school.size(); i++) {
+                    for (int j = i + 1; j < school.size(); j++) {
+                        double d = school.get(i).getDistance(school.get(j));
+                        pairs++;
+                        sum += d;
+                        stacked += d < 0.3D ? 1 : 0;
+                    }
+                }
+            }
+        }
+        double mean = pairs == 0 ? 0.0D : sum / pairs;
+        String spacing = "mean " + String.format("%.2f", mean) + " blocks apart, " + stacked + "/" + pairs
+                + " pairs closer than 0.3";
+        com.exiledradio.updateaquaticbackport.UpdateAquaticBackport.LOGGER.info("SELFTEST school spacing: {}", spacing);
+        c.ok(pairs > 0 && stacked * 20 < pairs, "a school of 8 cod stays spread out: " + spacing);
+        for (EntityCod cod : school) {
+            cod.setDead();
+        }
+
         // 6. natural group spawning ----------------------------------------------------------------------
         EntityCod far = new EntityCod(world);
         far.setLocationAndAngles(mid.getX() + 0.5, mid.getY(), mid.getZ() + 0.5, 0, 0);

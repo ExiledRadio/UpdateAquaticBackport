@@ -1,6 +1,9 @@
 package com.exiledradio.updateaquaticbackport.fish;
 
 import net.minecraft.entity.IEntityLivingData;
+import net.minecraft.pathfinding.Path;
+import net.minecraft.pathfinding.PathPoint;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 
@@ -77,10 +80,37 @@ public abstract class EntityAbstractGroupFish extends EntityAbstractFish {
         return this.leader != null && this.getDistanceSq(this.leader) <= 121.0D;
     }
 
+    /**
+     * 1.13's {@code pathToLeader}: a path to the leader with reach range 1, so it ends at the first block
+     * within 1 (Manhattan) of the leader's block, and a follower already that close stays put. 1.12.2's
+     * {@code tryMoveToEntityLiving} paths into the leader's own block, which piled whole schools into one spot.
+     */
     public void moveToLeader() {
-        if (this.hasLeader()) {
-            this.getNavigator().tryMoveToEntityLiving(this.leader, 1.0D);
+        if (!this.hasLeader()) {
+            return;
         }
+        BlockPos target = new BlockPos(this.leader);
+        if (manhattan(new BlockPos(this), target) <= 1) {
+            this.getNavigator().clearPath();
+            return;
+        }
+        Path path = this.getNavigator().getPathToEntityLiving(this.leader);
+        if (path == null) {
+            return;
+        }
+        for (int i = 0; i < path.getCurrentPathLength(); i++) {
+            PathPoint point = path.getPathPointFromIndex(i);
+            if (Math.abs(point.x - target.getX()) + Math.abs(point.y - target.getY())
+                    + Math.abs(point.z - target.getZ()) <= 1) {
+                path.setCurrentPathLength(i + 1);
+                break;
+            }
+        }
+        this.getNavigator().setPath(path, 1.0D);
+    }
+
+    private static int manhattan(BlockPos a, BlockPos b) {
+        return Math.abs(a.getX() - b.getX()) + Math.abs(a.getY() - b.getY()) + Math.abs(a.getZ() - b.getZ());
     }
 
     /** Makes followers of the leaderless fish in this list, up to the school size. */
