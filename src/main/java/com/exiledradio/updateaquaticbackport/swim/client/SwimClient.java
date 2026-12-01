@@ -28,9 +28,9 @@ import java.lang.reflect.Field;
  * Swimming and crawling on the player's own client, where 1.12.2 moves the player.
  *
  * <ul>
- *   <li><b>Input</b> ({@code InputUpdateEvent}, right after vanilla reads the keys): crawling moves at
- *       sneaking speed (x 0.3) and swimming does not, whether or not sneak is held; 1.14 slows by pose,
- *       1.12.2 by the sneak key.</li>
+ *   <li><b>Input</b> ({@code InputUpdateEvent}, right after vanilla reads the keys): swimming is not slowed
+ *       by sneak; 1.14 slows by pose, 1.12.2 by the sneak key. Crawling's sneaking speed is Backport Core's,
+ *       as crawling is.</li>
  *   <li><b>Sprinting</b> (Backport Core's patch P2, after vanilla's own sprint checks and before the player
  *       moves): decided again by 1.14.4's {@code ClientPlayerEntity.livingTick}, from the state the tick
  *       started with. A sprint can start in water with the eyes under, by double tap or the sprint key; any
@@ -87,13 +87,9 @@ public final class SwimClient {
             return;
         }
         MovementInput input = event.getMovementInput();
-        if (Poses.get(player) == Pose.SWIMMING) {
-            if (!player.isInWater()) {
-                if (!input.sneak) {
-                    input.moveStrafe = (float) ((double) input.moveStrafe * SNEAK_SPEED);
-                    input.moveForward = (float) ((double) input.moveForward * SNEAK_SPEED);
-                }
-            } else if (input.sneak) {
+        // Crawling's sneaking speed is Backport Core's (PoseClient.inputUpdate); a swimmer is not slowed by sneak.
+        if (Poses.get(player) == Pose.SWIMMING && player.isInWater()) {
+            if (input.sneak) {
                 input.moveStrafe = (float) ((double) input.moveStrafe / SNEAK_SPEED);
                 input.moveForward = (float) ((double) input.moveForward / SNEAK_SPEED);
             }

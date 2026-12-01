@@ -1,5 +1,6 @@
 package com.exiledradio.updateaquaticbackport.swim;
 
+import com.exiledradio.backportcore.pose.PoseRules;
 import com.exiledradio.backportcore.pose.Poses;
 import com.exiledradio.updateaquaticbackport.ModConfig;
 import com.exiledradio.updateaquaticbackport.UpdateAquaticBackport;
@@ -18,6 +19,10 @@ import net.minecraftforge.fml.common.gameevent.PlayerEvent;
  * Swimming and crawling (1.13's swimming, 1.14's crawling): the rules, handed to Backport Core's pose engine,
  * which owns the pose, the hitbox, the eyes, sending poses to other players and drawing them.
  *
+ * <p>Crawling itself is Backport Core's rule ({@code PoseRules.enableCrawling}), shared with Village & Pillage
+ * Backport: it is on while either mod's switch is on. This mod's switch is {@code swimming.crawling}, and only
+ * counts with {@code swimming.enabled} on.
+ *
  * <p>Config {@code swimming}: {@code enabled} and {@code crawling}, both live. A server's own values win on
  * its clients while they are connected (sent at login, packet 75), because the server checks movement
  * against the box these rules give.
@@ -34,6 +39,8 @@ public final class SwimContent {
     /** From the mod's pre-init. */
     public static void preInit(boolean client) {
         Poses.register(new SwimRules());
+        // 1.14's crawling is Core's rule, shared with Village & Pillage Backport: on while either mod has it on.
+        PoseRules.enableCrawling(UpdateAquaticBackport.MOD_ID, SwimContent::crawlingOn);
         Poses.registerMovement(new SwimMovement());
         MinecraftForge.EVENT_BUS.register(new Events());
         if (client) {
@@ -47,7 +54,10 @@ public final class SwimContent {
         return server != null ? server : ModConfig.swimming.enabled;
     }
 
-    /** @return true while players crawl where they cannot stand (needs swimming on) */
+    /**
+     * @return true while this mod wants players to crawl where they cannot stand (needs swimming on). Crawling is
+     * on while this or another backport's switch is on ({@code backportcore.pose.Crawling.on()}).
+     */
     public static boolean crawlingOn() {
         Boolean server = serverCrawling;
         return swimmingOn() && (server != null ? server : ModConfig.swimming.crawling);

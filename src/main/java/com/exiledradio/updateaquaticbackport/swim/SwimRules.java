@@ -12,7 +12,8 @@ import java.util.Collections;
 import java.util.Set;
 
 /**
- * When a player swims, for Backport Core's pose engine: 1.13's swimming state, and 1.14's crawling.
+ * When a player swims, for Backport Core's pose engine: 1.13's swimming state. Crawling is Core's own rule
+ * ({@code PoseRules.enableCrawling}), which {@link SwimContent} switches on.
  *
  * <p>Swimming (1.14.4's {@code Entity.updateSwimming} and {@code PlayerEntity.isSwimming}): a player who is
  * sprinting with their eyes under water starts swimming, and keeps swimming while sprinting anywhere in
@@ -53,11 +54,6 @@ public final class SwimRules implements PoseRules {
     @Override
     public boolean isSpinAttacking(EntityPlayer player) {
         return TridentContent.trident() != null && Riptide.isSpinning(player);
-    }
-
-    @Override
-    public boolean crawls() {
-        return SwimContent.crawlingOn();
     }
 
     /** @return 1.13's swimming state for this player on this side */
