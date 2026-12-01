@@ -356,6 +356,8 @@ subtitles.updateaquaticbackport.block.pumpkin.carve=Tijeras tallando
 # --- water ---
 config.updateaquaticbackport.water.biomeColors=Colores del agua según el bioma
 config.updateaquaticbackport.water.biomeColors.tooltip=La textura del agua de la 1.13 y sus colores según el bioma: azul en la mayoría de los lugares, más oscura en los biomas fríos, morada en los congelados, gris verdosa clara en los pantanos y verde azulada en los océanos cálidos.
+config.updateaquaticbackport.water.colorOverrides=Colores del agua personalizados
+config.updateaquaticbackport.water.colorOverrides.tooltip=Colores propios del agua y de la niebla bajo el agua, antes que los integrados: bioma=agua o bioma=agua,niebla, en hexadecimal, p. ej. biomesoplenty:bayou=0x4C6559,0x232317. modid:* abarca todos los biomas de un mod. Requiere Colores del agua según el bioma activado. Las entradas erróneas se omiten y se registran.
 config.updateaquaticbackport.water.underwaterFog=Niebla bajo el agua
 config.updateaquaticbackport.water.underwaterFog.tooltip=La visión bajo el agua de la 1.13: niebla del color del agua del bioma, más oscura cuanto más profundo, y más clara cuanto más tiempo sigues sumergido.
 config.updateaquaticbackport.water.ambience=Ambiente submarino

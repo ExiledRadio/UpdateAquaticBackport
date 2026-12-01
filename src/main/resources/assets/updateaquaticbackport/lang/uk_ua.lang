@@ -356,6 +356,8 @@ subtitles.updateaquaticbackport.block.pumpkin.carve=Ножиці вирізаю�
 # --- water ---
 config.updateaquaticbackport.water.biomeColors=Колір води залежно від біому
 config.updateaquaticbackport.water.biomeColors.tooltip=Текстура води з 1.13 та її кольори залежно від біому: синя в більшості місць, темніша в холодних біомах, фіолетова в замерзлих, світла сіро-зелена в болотах, бірюзова в теплих океанах.
+config.updateaquaticbackport.water.colorOverrides=Власні кольори води
+config.updateaquaticbackport.water.colorOverrides.tooltip=Власні кольори води та підводного туману, важливіші за вбудовані: біом=вода або біом=вода,туман, у шістнадцятковому вигляді, наприклад biomesoplenty:bayou=0x4C6559,0x232317. modid:* охоплює всі біоми мода. Потрібен увімкнений «Колір води залежно від біому». Хибні записи пропускаються й записуються в журнал.
 config.updateaquaticbackport.water.underwaterFog=Туман під водою
 config.updateaquaticbackport.water.underwaterFog.tooltip=Вигляд під водою з 1.13: туман кольору води біому, темніший на глибині й прозоріший, що довше ви лишаєтеся під водою.
 config.updateaquaticbackport.water.ambience=Підводна атмосфера

@@ -86,6 +86,8 @@ config.updateaquaticbackport.blocks.placementRules.tooltip=Более свобо
 config.updateaquaticbackport.blocks.placementRules=Более свободная установка
 config.updateaquaticbackport.water.biomeColors=Цвет воды по биомам
 config.updateaquaticbackport.water.biomeColors.tooltip=Текстура воды из 1.13 и её цвета по биомам: синяя в большинстве мест, темнее в холодных биомах, фиолетовая в замёрзших, светлая серо-зелёная в болотах, бирюзовая в тёплых океанах.
+config.updateaquaticbackport.water.colorOverrides=Свои цвета воды
+config.updateaquaticbackport.water.colorOverrides.tooltip=Свои цвета воды и подводного тумана, важнее встроенных: биом=вода или биом=вода,туман, в шестнадцатеричном виде, например biomesoplenty:bayou=0x4C6559,0x232317. modid:* охватывает все биомы мода. Нужен включённый «Цвет воды по биомам». Неверные записи пропускаются и записываются в журнал.
 config.updateaquaticbackport.water.underwaterFog=Туман под водой
 config.updateaquaticbackport.water.underwaterFog.tooltip=Вид под водой из 1.13: туман цвета воды биома, темнее на глубине и прозрачнее, чем дольше вы остаётесь под водой.
 config.updateaquaticbackport.water.ambience=Подводная атмосфера

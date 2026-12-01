@@ -86,6 +86,8 @@ config.updateaquaticbackport.blocks.placementRules.tooltip=Luźniejsze zasady st
 config.updateaquaticbackport.blocks.placementRules=Luźniejsze stawianie
 config.updateaquaticbackport.water.biomeColors=Kolory wody zależne od biomu
 config.updateaquaticbackport.water.biomeColors.tooltip=Tekstura wody z 1.13 i jej kolory zależne od biomu: niebieska w większości miejsc, ciemniejsza w zimnych biomach, fioletowa w zamarzniętych, jasna szarozielona na bagnach, turkusowa w ciepłych oceanach.
+config.updateaquaticbackport.water.colorOverrides=Własne kolory wody
+config.updateaquaticbackport.water.colorOverrides.tooltip=Własne kolory wody i mgły pod wodą, przed wbudowanymi: biom=woda lub biom=woda,mgła, szesnastkowo, np. biomesoplenty:bayou=0x4C6559,0x232317. modid:* obejmuje wszystkie biomy moda. Wymaga włączonych Kolorów wody zależnych od biomu. Błędne wpisy są pomijane i zapisywane w logu.
 config.updateaquaticbackport.water.underwaterFog=Mgła pod wodą
 config.updateaquaticbackport.water.underwaterFog.tooltip=Widok pod wodą z 1.13: mgła w kolorze wody biomu, ciemniejsza im głębiej i tym przejrzystsza, im dłużej pozostajesz pod wodą.
 config.updateaquaticbackport.water.ambience=Odgłosy pod wodą

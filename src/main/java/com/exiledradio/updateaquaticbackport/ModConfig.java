@@ -322,6 +322,14 @@ public final class ModConfig {
         public boolean biomeColors = true;
 
         @Setting.Client
+        @Setting.ListOf(Setting.Kind.BIOME)
+        @Config.Comment({"Water and underwater fog colors of your own, ahead of the built-in ones: biome=water or biome=water,fog,",
+                "in hex, e.g. biomesoplenty:bayou=0x4C6559,0x232317. modid:* covers every biome of a mod. Needs Biome",
+                "Water Colors on. Bad entries are skipped and logged."})
+        @Config.LangKey("config.updateaquaticbackport.water.colorOverrides")
+        public String[] colorOverrides = {};
+
+        @Setting.Client
         @Config.Comment({"1.13's view under water: fog in the biome's water color, darker deeper down, and clearer",
                 "the longer you stay under."})
         @Config.LangKey("config.updateaquaticbackport.water.underwaterFog")

@@ -10,9 +10,19 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
+import com.exiledradio.updateaquaticbackport.ModConfig;
+
+import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
+
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.IdentityHashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 1.13's water colors and underwater fog colors, by biome.
@@ -35,6 +45,14 @@ import java.util.Map;
  *       over the new default blue, channel by channel. A biome that left the tint white gets the default.
  *       Its fog is the default fog.</li>
  * </ul>
+ *
+ * <h2>Overrides</h2>
+ * Pack makers can set any biome's colors, and those come first: the {@code water.colorOverrides} config list
+ * ({@code biome=water[,fog]}, e.g. {@code biomesoplenty:bayou=0x4C6559,0x232317}), and {@link #override} for code
+ * and CraftTweaker ({@code mods.backport.WaterColors}). {@code modid:*} covers every biome of a mod, and a biome's
+ * own entry wins over its mod's. Code and scripts win over the config. An entry without a fog keeps the fog the
+ * biome would have had. A bad config entry is logged once and skipped. After the overrides come the 1.14 table,
+ * then the derived color.
  *
  * <p>The event runs on both sides, so the colors can be checked on a dedicated server; only the client
  * draws them.
@@ -101,6 +119,10 @@ public final class WaterColors {
      * @return 1.13's water color for a biome
      */
     public static int water(Biome biome, int tint) {
+        int[] set = overridden(biome);
+        if (set != null && set[0] >= 0) {
+            return set[0];
+        }
         int[] known = known(biome);
         if (known != null) {
             return known[0];
@@ -114,6 +136,10 @@ public final class WaterColors {
 
     /** @return 1.13's underwater fog color for a biome */
     public static int fog(Biome biome) {
+        int[] set = overridden(biome);
+        if (set != null && set[1] >= 0) {
+            return set[1];
+        }
         int[] known = known(biome);
         return known != null ? known[1] : DEFAULT_FOG;
     }
@@ -153,5 +179,196 @@ public final class WaterColors {
             vanilla = m;
         }
         return vanilla;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Overrides
+    // ---------------------------------------------------------------------------------------------
+
+    /** No color: the next source decides. */
+    private static final int NONE = -1;
+    private static final int[] NOT_SET = {NONE, NONE};
+
+    /** Set by code and scripts ({@link #override}), by "modid:name" or "modid:*". */
+    private static final Map<String, int[]> SET_BY_CODE = new ConcurrentHashMap<String, int[]>();
+
+    /** The config list as last read, and the array it was read from (Forge's config sync puts in a new one). */
+    private static volatile Map<String, int[]> fromConfig = Collections.emptyMap();
+    private static volatile String[] readFrom;
+
+    /** Each biome's override, worked out once; cleared when the overrides change. */
+    private static final Map<Biome, int[]> RESOLVED = new ConcurrentHashMap<Biome, int[]>();
+
+    /** Bad config entries already logged, so each is logged once. */
+    private static final Set<String> LOGGED = Collections.synchronizedSet(new HashSet<String>());
+
+    /**
+     * Sets a biome's water and underwater fog colors, ahead of the {@code water.colorOverrides} config list, the
+     * 1.14 table and the derived color. Either side, any time; the client shows a new water color once the chunks
+     * are drawn again.
+     *
+     * @param biome a biome id ({@code "biomesoplenty:bayou"}), or {@code "modid:*"} for every biome of a mod
+     * @param water the water color as {@code 0xRRGGBB}, or -1 to leave it to the next source
+     * @param fog the underwater fog color as {@code 0xRRGGBB}, or -1 to leave it to the next source
+     * @throws IllegalArgumentException if the id or a color is not one
+     */
+    public static void override(String biome, int water, int fog) {
+        String key = key(biome);
+        if (key == null) {
+            throw new IllegalArgumentException("Not a biome id or modid:*: " + biome);
+        }
+        if (water < NONE || water > 0xFFFFFF || fog < NONE || fog > 0xFFFFFF) {
+            throw new IllegalArgumentException("Colors are 0x000000 to 0xFFFFFF, or -1: " + biome);
+        }
+        if (water == NONE && fog == NONE) {
+            SET_BY_CODE.remove(key);
+        } else {
+            SET_BY_CODE.put(key, new int[] {water, fog});
+        }
+        RESOLVED.clear();
+    }
+
+    /** {@link #override(String, int, int)} for a registered biome. */
+    public static void override(Biome biome, int water, int fog) {
+        ResourceLocation id = biome.getRegistryName();
+        if (id == null) {
+            throw new IllegalArgumentException("The biome has no registry name: " + biome);
+        }
+        override(id.toString(), water, fog);
+    }
+
+    /** Takes back every override made by code and scripts; the config list stays. */
+    public static void clearOverrides() {
+        SET_BY_CODE.clear();
+        RESOLVED.clear();
+    }
+
+    /** @return the override for a biome, {water, fog} with -1 where unset, or null for none */
+    private static int[] overridden(Biome biome) {
+        String[] list = ModConfig.water.colorOverrides;
+        if (list != readFrom) {
+            readConfig(list);
+        }
+        if (SET_BY_CODE.isEmpty() && fromConfig.isEmpty()) {
+            return null;
+        }
+        int[] r = RESOLVED.get(biome);
+        if (r == null) {
+            r = resolve(biome);
+            RESOLVED.put(biome, r);
+        }
+        return r == NOT_SET ? null : r;
+    }
+
+    private static int[] resolve(Biome biome) {
+        ResourceLocation id = biome.getRegistryName();
+        if (id == null) {
+            return NOT_SET;
+        }
+        String own = id.toString().toLowerCase(Locale.ROOT);
+        String mod = id.getNamespace().toLowerCase(Locale.ROOT) + ":*";
+        // The biome's own entry before its mod's, code before config. An entry that sets one color leaves the other
+        // to the next.
+        int[] out = {NONE, NONE};
+        for (int[] e : new int[][] {SET_BY_CODE.get(own), fromConfig.get(own), SET_BY_CODE.get(mod), fromConfig.get(mod)}) {
+            if (e != null) {
+                for (int i = 0; i < 2; i++) {
+                    if (out[i] == NONE) {
+                        out[i] = e[i];
+                    }
+                }
+            }
+        }
+        return out[0] == NONE && out[1] == NONE ? NOT_SET : out;
+    }
+
+    private static synchronized void readConfig(String[] list) {
+        if (list == readFrom) {
+            return;
+        }
+        Map<String, int[]> m = new HashMap<String, int[]>();
+        if (list != null) {
+            for (String raw : list) {
+                if (raw == null || raw.trim().isEmpty()) {
+                    continue;
+                }
+                String problem = parse(raw.trim(), m);
+                if (problem != null && LOGGED.add(raw)) {
+                    UpdateAquaticBackport.LOGGER.warn("water.colorOverrides: skipped \"{}\": {}", raw, problem);
+                }
+            }
+        }
+        fromConfig = m;
+        readFrom = list;
+        RESOLVED.clear();
+    }
+
+    /**
+     * Reads one {@code biome=water[,fog]} entry into the map.
+     *
+     * @return null when it was read, else what is wrong with it
+     */
+    public static String parse(String entry, Map<String, int[]> into) {
+        int eq = entry.indexOf('=');
+        if (eq < 0) {
+            return "expected biome=water or biome=water,fog";
+        }
+        String key = key(entry.substring(0, eq));
+        if (key == null) {
+            return "\"" + entry.substring(0, eq).trim() + "\" is not a biome id or modid:*";
+        }
+        String[] colors = entry.substring(eq + 1).split(",", -1);
+        if (colors.length > 2) {
+            return "expected at most two colors, water and fog";
+        }
+        int water = color(colors[0]);
+        int fog = colors.length > 1 ? color(colors[1]) : NONE;
+        if (water == Integer.MIN_VALUE || fog == Integer.MIN_VALUE) {
+            return "colors are hex: 0xRRGGBB or #RRGGBB";
+        }
+        if (water == NONE && fog == NONE) {
+            return "no color given";
+        }
+        String mod = key.substring(0, key.indexOf(':'));
+        if (!key.endsWith(":*") && ("minecraft".equals(mod) || Loader.isModLoaded(mod))
+                && !ForgeRegistries.BIOMES.containsKey(new ResourceLocation(key))) {
+            return "no biome " + key;
+        }
+        into.put(key, new int[] {water, fog});
+        return null;
+    }
+
+    /** @return "modid:name" or "modid:*", lower case, or null if it is neither */
+    private static String key(String biome) {
+        if (biome == null) {
+            return null;
+        }
+        String s = biome.trim().toLowerCase(Locale.ROOT);
+        int colon = s.indexOf(':');
+        if (colon <= 0 || colon == s.length() - 1 || s.indexOf(':', colon + 1) >= 0) {
+            return null;
+        }
+        String path = s.substring(colon + 1);
+        if (!"*".equals(path) && !path.matches("[a-z0-9_./-]+")) {
+            return null;
+        }
+        return s.substring(0, colon).matches("[a-z0-9_.-]+") ? s : null;
+    }
+
+    /** @return the color, NONE for an empty one, or Integer.MIN_VALUE if it is not a color */
+    private static int color(String text) {
+        String s = text.trim();
+        if (s.isEmpty()) {
+            return NONE;
+        }
+        if (s.startsWith("0x") || s.startsWith("0X")) {
+            s = s.substring(2);
+        } else if (s.startsWith("#")) {
+            s = s.substring(1);
+        }
+        if (s.isEmpty() || s.length() > 6 || !s.matches("[0-9a-fA-F]+")) {
+            return Integer.MIN_VALUE;
+        }
+        return Integer.parseInt(s, 16);
     }
 }

@@ -45,7 +45,7 @@ import java.util.List;
  * which pack serves {@code minecraft:textures/blocks/water_still.png}, that the stitched water sprites (the
  * atlas's and the ones the fluid renderer and the water block model use) are 1.13's gray ones, and the biome
  * water colors; then it makes a flat water world for each of plains, swamp and warm ocean, checks the tint
- * the client gives the water there, and saves a screenshot of each ({@code eclipse/screenshots/ua_water_*.png}).
+ * the client gives the water there (the mushroom island world with a {@code water.colorOverrides} entry), and saves a screenshot of each ({@code eclipse/screenshots/ua_water_*.png}).
  * Biome Blend (1.13's, Backport Core's {@code versions/BiomeBlend}, patch P68): the average over a made-up border at each radius, the option's
  * range, default and label, and a last world whose client chunks get a jagged swamp and warm ocean border, shot from
  * above at 3x3 (1.12.2's) and 5x5 (1.13's default), then a mosaic of quick changes between five water biomes
@@ -59,9 +59,13 @@ public final class ClientWaterTest {
             {"plains", "minecraft:plains", Integer.toHexString(WaterColors.DEFAULT_WATER)},
             {"swamp", "minecraft:swampland", "617b64"},
             {"warm_ocean", UpdateAquaticBackport.MOD_ID + ":warm_ocean", "43d5ee"},
+            // A pack maker's override (water.colorOverrides), set just for this world.
+            {"override", "minecraft:mushroom_island", "a54bd6"},
             // Plains (no ocean decoration); its client chunks get a swamp and warm ocean border (borderWorld).
             {"border", "minecraft:plains", null},
     };
+
+    private static final String OVERRIDE = "minecraft:mushroom_island=0xA54BD6,0x2A0A33";
 
     private static final boolean FLUIDLOGGED = net.minecraftforge.fml.common.Loader.isModLoaded("fluidlogged_api");
 
@@ -417,6 +421,8 @@ public final class ClientWaterTest {
         Biome biome = ForgeRegistries.BIOMES.getValue(new ResourceLocation(w[1]));
         int id = biome == null ? 1 : Biome.getIdForBiome(biome);
         String folder = "uawater_" + w[0];
+        com.exiledradio.updateaquaticbackport.ModConfig.water.colorOverrides = "override".equals(w[0])
+                ? new String[] {OVERRIDE} : new String[0];
         FileUtils.deleteDirectory(new File(mc.gameDir, "saves/" + folder));
         WorldSettings settings = new WorldSettings(1L, GameType.CREATIVE, false, false, WorldType.FLAT);
         settings.setGeneratorOptions("3;minecraft:bedrock,3*minecraft:sand,minecraft:stone,4*minecraft:water;" + id + ";");
@@ -435,5 +441,10 @@ public final class ClientWaterTest {
         ok(w[2].equals(hex(blockTint)), w[0] + ": BlockColors water tint " + hex(blockTint) + ", want " + w[2]);
         int cauldronTint = mc.getBlockColors().colorMultiplier(Blocks.CAULDRON.getDefaultState(), mc.world, pos, 0);
         ok(w[2].equals(hex(cauldronTint)), w[0] + ": cauldron water tint " + hex(cauldronTint) + ", want " + w[2]);
+        if ("override".equals(w[0])) {
+            ok(WaterColors.fog(biome) == 0x2A0A33, "override: the client's underwater fog " + hex(WaterColors.fog(biome)));
+            ok(Biomes.SWAMPLAND.getWaterColor() == 0x617B64, "override: other biomes keep theirs (swamp "
+                    + hex(Biomes.SWAMPLAND.getWaterColor()) + ")");
+        }
     }
 }

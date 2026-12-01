@@ -356,6 +356,8 @@ subtitles.updateaquaticbackport.block.pumpkin.carve=Cisailles qui sculptent
 # --- water ---
 config.updateaquaticbackport.water.biomeColors=Couleurs de l'eau selon le biome
 config.updateaquaticbackport.water.biomeColors.tooltip=La texture de l'eau de la 1.13 et ses couleurs selon le biome : bleue presque partout, plus sombre dans les biomes froids, violette dans les biomes gelés, gris-vert clair dans les marais, bleu-vert dans les océans chauds.
+config.updateaquaticbackport.water.colorOverrides=Couleurs de l'eau personnalisées
+config.updateaquaticbackport.water.colorOverrides.tooltip=Vos propres couleurs de l'eau et du brouillard sous l'eau, avant celles intégrées : biome=eau ou biome=eau,brouillard, en hexadécimal, p. ex. biomesoplenty:bayou=0x4C6559,0x232317. modid:* couvre tous les biomes d'un mod. Nécessite Couleurs de l'eau selon le biome activé. Les entrées invalides sont ignorées et consignées.
 config.updateaquaticbackport.water.underwaterFog=Brouillard sous l'eau
 config.updateaquaticbackport.water.underwaterFog.tooltip=La vue sous l'eau de la 1.13 : un brouillard de la couleur de l'eau du biome, plus sombre en profondeur, et plus clair à mesure que vous restez sous l'eau.
 config.updateaquaticbackport.water.ambience=Ambiance sous-marine

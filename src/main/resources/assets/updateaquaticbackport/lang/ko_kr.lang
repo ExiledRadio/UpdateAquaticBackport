@@ -356,6 +356,8 @@ subtitles.updateaquaticbackport.block.pumpkin.carve=가위로 무언가를 조�
 # --- water ---
 config.updateaquaticbackport.water.biomeColors=생물 군계별 물 색깔
 config.updateaquaticbackport.water.biomeColors.tooltip=1.13의 물 텍스처와 생물 군계별 색깔입니다. 대부분의 장소에서는 파란색, 추운 생물 군계에서는 더 어둡고, 얼어붙은 생물 군계에서는 보라색, 늪에서는 밝은 회녹색, 따뜻한 바다에서는 청록색입니다.
+config.updateaquaticbackport.water.colorOverrides=물 색깔 덮어쓰기
+config.updateaquaticbackport.water.colorOverrides.tooltip=기본 색깔보다 우선하는 사용자 지정 물 색깔과 물속 안개 색깔입니다. 생물 군계=물 또는 생물 군계=물,안개 형식의 16진수로 적습니다. 예: biomesoplenty:bayou=0x4C6559,0x232317. modid:*는 모드의 모든 생물 군계에 적용됩니다. 생물 군계별 물 색깔이 켜져 있어야 합니다. 잘못된 항목은 건너뛰고 기록합니다.
 config.updateaquaticbackport.water.underwaterFog=수중 안개
 config.updateaquaticbackport.water.underwaterFog.tooltip=1.13의 수중 시야입니다. 안개는 생물 군계의 물 색깔을 띠며, 깊을수록 어둡고 물속에 오래 있을수록 맑아집니다.
 config.updateaquaticbackport.water.ambience=수중 환경음

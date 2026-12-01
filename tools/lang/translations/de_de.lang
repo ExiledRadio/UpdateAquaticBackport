@@ -86,6 +86,8 @@ config.updateaquaticbackport.blocks.placementRules.tooltip=Die lockerere Platzie
 config.updateaquaticbackport.blocks.placementRules=Lockerere Platzierung
 config.updateaquaticbackport.water.biomeColors=Wasserfarben je nach Biom
 config.updateaquaticbackport.water.biomeColors.tooltip=Die Wassertextur von 1.13 und ihre Farben je nach Biom: blau an den meisten Orten, dunkler in kalten Biomen, violett in vereisten, hell graugrün in Sümpfen, türkis in warmen Ozeanen.
+config.updateaquaticbackport.water.colorOverrides=Eigene Wasserfarben
+config.updateaquaticbackport.water.colorOverrides.tooltip=Eigene Wasser- und Unterwassernebelfarben, vor den eingebauten: Biom=Wasser oder Biom=Wasser,Nebel, hexadezimal, z. B. biomesoplenty:bayou=0x4C6559,0x232317. modid:* gilt für alle Biome einer Mod. Wasserfarben je nach Biom muss an sein. Fehlerhafte Einträge werden übersprungen und protokolliert.
 config.updateaquaticbackport.water.underwaterFog=Nebel unter Wasser
 config.updateaquaticbackport.water.underwaterFog.tooltip=Die Sicht unter Wasser von 1.13: Nebel in der Wasserfarbe des Bioms, dunkler in der Tiefe und klarer, je länger du unter Wasser bleibst.
 config.updateaquaticbackport.water.ambience=Unterwasserkulisse

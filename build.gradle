@@ -43,6 +43,8 @@ repositories {
     }
     // CurseMaven serves CurseForge files by project and file id, so the version is pinned exactly.
     maven { url 'https://cursemaven.com' }
+    // CraftTweaker, compile only (compat/crafttweaker).
+    maven { url 'https://maven.blamejared.com' }
 }
 
 dependencies {
@@ -57,6 +59,9 @@ dependencies {
     // Realistic Terrain Generation Unofficial 1.1.0 (CurseForge 648514, file 4696300): optional, compile only, for
     // compat/RtgOceans (the one class that links against it; RTG 6.1 has the same API there). Never shaded.
     deobfProvided 'curse.maven:rtgu-648514:4696300'
+    // CraftTweaker 4.1.20, the version Backport Core builds against: compile only, for mods.backport.WaterColors
+    // (compat/crafttweaker), which CraftTweaker itself loads when it is installed. Nothing else refers to it.
+    deobfProvided 'CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.718'
 }
 
 // The mod carries a small coremod of its own (package asm, one transformer per patch, docs/PATCHES.md).

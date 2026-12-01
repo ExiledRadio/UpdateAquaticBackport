@@ -86,6 +86,8 @@ config.updateaquaticbackport.blocks.placementRules.tooltip=1.13's looser placeme
 config.updateaquaticbackport.blocks.placementRules=Looser Placement
 config.updateaquaticbackport.water.biomeColors=Biome Water Colors
 config.updateaquaticbackport.water.biomeColors.tooltip=1.13's water texture and its colors by biome: blue in most places, darker in cold biomes, purple in frozen ones, light green-gray in swamps, teal in warm oceans.
+config.updateaquaticbackport.water.colorOverrides=Water Color Overrides
+config.updateaquaticbackport.water.colorOverrides.tooltip=Water and underwater fog colors of your own, ahead of the built-in ones: biome=water or biome=water,fog, in hex, e.g. biomesoplenty:bayou=0x4C6559,0x232317. modid:* covers every biome of a mod. Needs Biome Water Colors on. Bad entries are skipped and logged.
 config.updateaquaticbackport.water.underwaterFog=Underwater Fog
 config.updateaquaticbackport.water.underwaterFog.tooltip=1.13's view under water: fog in the biome's water color, darker deeper down, and clearer the longer you stay under.
 config.updateaquaticbackport.water.ambience=Underwater Ambience

@@ -86,6 +86,8 @@ config.updateaquaticbackport.blocks.placementRules.tooltip=De ruimere plaatsings
 config.updateaquaticbackport.blocks.placementRules=Ruimere plaatsing
 config.updateaquaticbackport.water.biomeColors=Waterkleuren per klimaat
 config.updateaquaticbackport.water.biomeColors.tooltip=De watertextuur van 1.13 en de kleuren per klimaat: blauw op de meeste plekken, donkerder in koude klimaten, paars in bevroren klimaten, licht grijsgroen in moerassen, blauwgroen in warme oceanen.
+config.updateaquaticbackport.water.colorOverrides=Eigen waterkleuren
+config.updateaquaticbackport.water.colorOverrides.tooltip=Eigen kleuren voor water en mist onder water, vóór de ingebouwde: klimaat=water of klimaat=water,mist, hexadecimaal, bijv. biomesoplenty:bayou=0x4C6559,0x232317. modid:* geldt voor elk klimaat van een mod. Waterkleuren per klimaat moet aan staan. Foute regels worden overgeslagen en gelogd.
 config.updateaquaticbackport.water.underwaterFog=Mist onder water
 config.updateaquaticbackport.water.underwaterFog.tooltip=Het zicht onder water van 1.13: mist in de waterkleur van het klimaat, donkerder hoe dieper, en helderder hoe langer je onder water blijft.
 config.updateaquaticbackport.water.ambience=Onderwatersfeer

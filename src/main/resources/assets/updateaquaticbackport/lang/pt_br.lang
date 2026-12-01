@@ -356,6 +356,8 @@ subtitles.updateaquaticbackport.block.pumpkin.carve=Tesoura entalha
 # --- water ---
 config.updateaquaticbackport.water.biomeColors=Cores da água por bioma
 config.updateaquaticbackport.water.biomeColors.tooltip=A textura da água da 1.13 e suas cores por bioma: azul na maioria dos lugares, mais escura em biomas frios, roxa nos congelados, verde-acinzentada clara nos pântanos e azul-esverdeada nos oceanos quentes.
+config.updateaquaticbackport.water.colorOverrides=Cores da água personalizadas
+config.updateaquaticbackport.water.colorOverrides.tooltip=Cores próprias da água e da neblina subaquática, antes das embutidas: bioma=água ou bioma=água,neblina, em hexadecimal, ex.: biomesoplenty:bayou=0x4C6559,0x232317. modid:* abrange todos os biomas de um mod. Requer Cores da água por bioma ativado. Entradas inválidas são ignoradas e registradas.
 config.updateaquaticbackport.water.underwaterFog=Neblina debaixo d'água
 config.updateaquaticbackport.water.underwaterFog.tooltip=A visão debaixo d'água da 1.13: neblina na cor da água do bioma, mais escura quanto mais fundo, e mais clara quanto mais tempo você fica submerso.
 config.updateaquaticbackport.water.ambience=Ambiente subaquático

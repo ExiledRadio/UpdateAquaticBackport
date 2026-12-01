@@ -86,6 +86,8 @@ config.updateaquaticbackport.blocks.placementRules.tooltip=1.13'ün daha esnek y
 config.updateaquaticbackport.blocks.placementRules=Daha Esnek Yerleştirme
 config.updateaquaticbackport.water.biomeColors=Biyoma Göre Su Renkleri
 config.updateaquaticbackport.water.biomeColors.tooltip=1.13'ün su dokusu ve biyoma göre renkleri: çoğu yerde mavi, soğuk biyomlarda daha koyu, donmuş biyomlarda mor, bataklıklarda açık yeşilimsi gri, sıcak okyanuslarda turkuaz.
+config.updateaquaticbackport.water.colorOverrides=Özel su renkleri
+config.updateaquaticbackport.water.colorOverrides.tooltip=Yerleşik renklerden önce gelen kendi su ve su altı sis renkleriniz: biyom=su veya biyom=su,sis, onaltılık, ör. biomesoplenty:bayou=0x4C6559,0x232317. modid:* bir modun tüm biyomlarını kapsar. Biyoma Göre Su Renkleri açık olmalıdır. Hatalı girdiler atlanır ve günlüğe yazılır.
 config.updateaquaticbackport.water.underwaterFog=Su Altı Sisi
 config.updateaquaticbackport.water.underwaterFog.tooltip=1.13'ün su altı görüşü: biyomun su renginde sis, derine indikçe daha koyu ve su altında kaldıkça daha berrak.
 config.updateaquaticbackport.water.ambience=Su Altı Ortam Sesi

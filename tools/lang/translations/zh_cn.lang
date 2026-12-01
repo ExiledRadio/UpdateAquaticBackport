@@ -86,6 +86,8 @@ config.updateaquaticbackport.blocks.placementRules.tooltip=1.13更宽松的放�
 config.updateaquaticbackport.blocks.placementRules=更宽松的放置
 config.updateaquaticbackport.water.biomeColors=生物群系水体颜色
 config.updateaquaticbackport.water.biomeColors.tooltip=1.13的水体纹理及按生物群系区分的颜色：大部分地方为蓝色，寒冷生物群系中更深，冰冻生物群系中为紫色，沼泽中为浅灰绿色，暖水海洋中为青绿色。
+config.updateaquaticbackport.water.colorOverrides=自定义水颜色
+config.updateaquaticbackport.water.colorOverrides.tooltip=优先于内置颜色的自定义水颜色和水下雾颜色：生物群系=水 或 生物群系=水,雾，使用十六进制，例如 biomesoplenty:bayou=0x4C6559,0x232317。modid:* 表示该模组的所有生物群系。需要开启“生物群系水体颜色”。无效条目会被跳过并记录到日志。
 config.updateaquaticbackport.water.underwaterFog=水下雾
 config.updateaquaticbackport.water.underwaterFog.tooltip=1.13的水下视野：雾为生物群系的水体颜色，越深越暗，在水下停留越久越清晰。
 config.updateaquaticbackport.water.ambience=水下环境音

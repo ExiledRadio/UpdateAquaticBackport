@@ -356,6 +356,8 @@ subtitles.updateaquaticbackport.block.pumpkin.carve=Cesoie intagliano
 # --- water ---
 config.updateaquaticbackport.water.biomeColors=Colori dell'acqua per bioma
 config.updateaquaticbackport.water.biomeColors.tooltip=La texture dell'acqua della 1.13 e i suoi colori per bioma: blu nella maggior parte dei luoghi, più scura nei biomi freddi, viola in quelli ghiacciati, grigioverde chiaro nelle paludi, verde acqua negli oceani caldi.
+config.updateaquaticbackport.water.colorOverrides=Colori dell'acqua personalizzati
+config.updateaquaticbackport.water.colorOverrides.tooltip=Colori propri dell'acqua e della nebbia subacquea, prima di quelli predefiniti: bioma=acqua o bioma=acqua,nebbia, in esadecimale, ad es. biomesoplenty:bayou=0x4C6559,0x232317. modid:* copre tutti i biomi di una mod. Richiede Colori dell'acqua per bioma attivo. Le voci errate vengono saltate e registrate.
 config.updateaquaticbackport.water.underwaterFog=Nebbia sott'acqua
 config.updateaquaticbackport.water.underwaterFog.tooltip=La visuale sott'acqua della 1.13: nebbia del colore dell'acqua del bioma, più scura in profondità e più limpida quanto più a lungo resti sott'acqua.
 config.updateaquaticbackport.water.ambience=Ambiente sottomarino

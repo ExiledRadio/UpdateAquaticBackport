@@ -86,6 +86,8 @@ config.updateaquaticbackport.blocks.placementRules.tooltip=1.13の緩和され�
 config.updateaquaticbackport.blocks.placementRules=設置ルールの緩和
 config.updateaquaticbackport.water.biomeColors=バイオームごとの水の色
 config.updateaquaticbackport.water.biomeColors.tooltip=1.13の水のテクスチャとバイオームごとの色です。ほとんどの場所では青、寒冷なバイオームではより暗く、凍ったバイオームでは紫、沼地では明るい灰緑色、暖かい海では青緑色になります。
+config.updateaquaticbackport.water.colorOverrides=水の色の上書き
+config.updateaquaticbackport.water.colorOverrides.tooltip=組み込みの色より優先される、独自の水と水中の霧の色です。バイオーム=水 または バイオーム=水,霧 を16進数で指定します。例: biomesoplenty:bayou=0x4C6559,0x232317。modid:* はそのMODのすべてのバイオームに適用されます。「バイオームごとの水の色」がオンである必要があります。不正な項目はスキップされ、ログに記録されます。
 config.updateaquaticbackport.water.underwaterFog=水中の霧
 config.updateaquaticbackport.water.underwaterFog.tooltip=1.13の水中の見え方です。霧はバイオームの水の色になり、深いほど暗く、水中に長くいるほど晴れていきます。
 config.updateaquaticbackport.water.ambience=水中の環境音

@@ -1,6 +1,7 @@
 package com.exiledradio.updateaquaticbackport.water.client;
 
 import com.exiledradio.backportcore.presentation.client.FogPipeline;
+import com.exiledradio.updateaquaticbackport.ModConfig;
 import com.exiledradio.updateaquaticbackport.UpdateAquaticBackport;
 import com.exiledradio.updateaquaticbackport.water.FloatingItems;
 import com.exiledradio.updateaquaticbackport.water.GradualAir;
@@ -79,7 +80,27 @@ public final class WaterClient {
     private static int waterFogColor = -1;
     private static long waterFogUpdateTime = -1L;
 
+    /** The color overrides the chunks on screen were drawn with. */
+    private static String[] drawnOverrides = ModConfig.water.colorOverrides.clone();
+
     private WaterClient() {
+    }
+
+    /**
+     * Draws the chunks again when the color overrides change in game, so the water shows its new color at once.
+     * Low priority: after {@code ModConfig}'s handler has read the new values.
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onConfigChanged(net.minecraftforge.fml.client.event.ConfigChangedEvent.OnConfigChangedEvent event) {
+        if (!UpdateAquaticBackport.MOD_ID.equals(event.getModID())
+                || java.util.Arrays.equals(drawnOverrides, ModConfig.water.colorOverrides)) {
+            return;
+        }
+        drawnOverrides = ModConfig.water.colorOverrides.clone();
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.world != null && WaterColors.active()) {
+            mc.renderGlobal.loadRenderers();
+        }
     }
 
     // ---------------------------------------------------------------------------------- switches
