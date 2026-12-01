@@ -12,7 +12,7 @@ All of 1.13 Update Aquatic, on Minecraft 1.12.2. It needs Backport Core on the c
 
 > 💬 [Join the Discord](https://discord.gg/kxQvMDJBTN) for bug reports and questions.
 
-![A coral reef in a warm ocean with tropical fish, a pufferfish and dolphins](https://media.forgecdn.net/attachments/2180/608/ua-coral-reef-dolphins-jpg.jpg)
+![Ocean mobs around coral mounds on a warm reef](https://media.forgecdn.net/attachments/2315/391/ua-coral-reef-hero-jpg.jpg)
 
 ## Oceans
 
@@ -34,7 +34,11 @@ Turtles nest on the beach they hatched on. Feed two of them seagrass and one lay
 
 ![Turtles and their eggs on a beach at sunset](https://media.forgecdn.net/attachments/2180/612/ua-turtle-beach-sunset-jpg.jpg)
 
+![Turtle eggs hatching on a beach](https://media.forgecdn.net/attachments/2315/392/ua-turtle-eggs-hatching-jpg.jpg)
+
 Dolphins leap out of the water, toss dropped items around and chase your boat. Swim beside one for extra speed. Feed one raw fish and it leads you to a shipwreck or a ruin.
+
+![Dolphins leaping beside a boat](https://media.forgecdn.net/attachments/2315/393/ua-dolphins-boat-jpg.jpg)
 
 ## The drowned and phantoms
 
@@ -42,11 +46,11 @@ Drowned walk the sea floor and come ashore at night. Some carry a trident, and t
 
 The trident stabs and throws. It takes Loyalty, Riptide, Impaling and Channeling.
 
-![Trident and item display](https://media.forgecdn.net/attachments/2182/158/ua-beach-house-interior-jpg.jpg)
+![A player launched by a Riptide trident in the rain](https://media.forgecdn.net/attachments/2315/395/ua-riptide-rain-jpg.jpg)
 
 Skip three nights of sleep and phantoms come for you. Their membrane repairs elytra and brews Slow Falling.
 
-![Drowned wading ashore under circling phantoms](https://media.forgecdn.net/attachments/2180/609/ua-drowned-trident-phantoms-jpg.jpg)
+![Drowned coming ashore at dusk under phantoms](https://media.forgecdn.net/attachments/2315/396/ua-drowned-phantoms-dusk-jpg.jpg)
 
 ## Shipwrecks, ruins and treasure
 
@@ -54,13 +58,13 @@ Shipwrecks lie on the sea floor and on beaches. Ocean ruins hold loot chests and
 
 Eight nautilus shells around a heart of the sea make a conduit. Frame it in prismarine under water and it gives you air, night vision and faster mining. With a full frame it attacks hostile mobs nearby.
 
-![A conduit in its frame beside an ocean ruin](https://media.forgecdn.net/attachments/2180/610/ua-ocean-ruins-sea-lanterns-jpg.jpg)
+![An active conduit in its prismarine frame](https://media.forgecdn.net/attachments/2315/397/ua-conduit-active-jpg.jpg)
 
 ## Swimming
 
 Sprint under water to swim. You lie flat and fit through gaps one block tall. Where there is no room to stand, you crawl.
 
-![A player swimming through a gap in a ruin](https://media.forgecdn.net/attachments/2180/684/ua-swimming-jpg.jpg)
+![A player swimming along a coral reef](https://media.forgecdn.net/attachments/2315/398/ua-swimming-jpg.jpg)
 
 Soul sand under water makes a bubble column that carries you up. A magma block makes a whirlpool that pulls you down, and it sinks boats.
 
@@ -70,11 +74,11 @@ Soul sand under water makes a bubble column that carries you up. A magma block m
 
 Coral comes in five kinds as blocks, plants and fans, and it dies out of water. Sea pickles glow under water. Kelp dries into a quick snack, and a block of dried kelp burns as fuel.
 
-![Coral presented in order](https://media.forgecdn.net/attachments/2182/170/ua-coral-aquarium-clear-jpg.jpg)
+![A tide pool with live coral in the water and dead coral on the rim](https://media.forgecdn.net/attachments/2315/399/ua-tide-pool-jpg.jpg)
 
 Shears carve a face into a pumpkin, since pumpkins now grow without one. Axes strip logs. You also get prismarine stairs and slabs, bark blocks, trapdoors, buttons and pressure plates in every wood, blue ice, the undyed shulker box and the Potion of the Turtle Master.
 
-![Coral, prismarine, stripped logs and carved pumpkins in a seaside build](https://media.forgecdn.net/attachments/2180/658/ua-new-blocks-beach-house-jpg.jpg)
+![A seaside cottage built from the new blocks](https://media.forgecdn.net/attachments/2315/400/ua-seaside-cottage-jpg.jpg)
 
 Zombies and skeletons sink and walk along the bottom. Squid squirt ink when hurt. Skeleton horses can be ridden under water. Dropped items float.
 
