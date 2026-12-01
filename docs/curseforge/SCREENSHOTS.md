@@ -6,27 +6,27 @@ table and swap the file name in `DESCRIPTION.md` for it, as Village & Pillage's 
 Scenes are in the `Backport Showcase` instance. The 2026-12 revamp (R2-R5 in
 `Releases/screenshot-scenes/REVAMP_PLAN.md`) replaced most of them. Its scenes were built on the
 `G:\VBPTest\showcase-uabb` rig, in `AquaticBeesShowcase`, a copy of the instance's seed 171 world, so the
-coordinates below are the instance's. The framing drafts are in `Releases/screenshot-scenes/uabb-review/`.
+coordinates below are the instance's. The finals are in `Releases/screenshot-scenes/uabb-review/finals/`, named as below: shot with Complementary Reimagined r5.7.1 (default settings) under OptiFine HD U G5, from a client with the instance's mods joined to the rig, so the instance itself was not used.
 
 | File | Where it sits | Replaces | Scene | Taken | URL |
 | --- | --- | --- | --- | --- | --- |
-| `ua-coral-reef-hero.jpg` | header | `ua-coral-reef-dolphins` | Hero reef | draft | |
+| `ua-coral-reef-hero.jpg` | header | `ua-coral-reef-dolphins` | Hero reef | yes | |
 | `ua-frozen-ocean-icebergs.jpg` | Oceans | | 23 (`SCENES.md`) | no | |
 | `ua-shipwreck-kelp-forest.jpg` | Oceans | | 8 (`SCENES.md`) | yes | |
 | `ua-turtle-beach-sunset.jpg` | Sea life | | 9 (`SCENES.md`) | yes | |
-| `ua-turtle-eggs-hatching.jpg` | Sea life | new | Turtle hatch | draft | |
-| `ua-dolphins-boat.jpg` | Sea life | new | Dolphins | draft | |
-| `ua-dolphins-leaping.gif` | Sea life | new | Dolphins GIF | draft | |
-| `ua-riptide-rain.jpg` | The drowned and phantoms | `ua-beach-house-interior` | Riptide | draft | |
-| `ua-riptide-rain.gif` | The drowned and phantoms | new | Riptide | draft | |
-| `ua-drowned-phantoms-dusk.jpg` | The drowned and phantoms | `ua-drowned-trident-phantoms` | Drowned at dusk | draft | |
-| `ua-conduit-active.jpg` | Shipwrecks, ruins and treasure | `ua-ocean-ruins-sea-lanterns` | Conduit | draft | |
-| `ua-conduit-switching-on.gif` | Shipwrecks, ruins and treasure | new | Conduit GIF | draft | |
-| `ua-swimming.jpg` | Swimming | `ua-swimming` | Swimming | draft | |
-| `ua-bubble-column-lift.gif` | Swimming | `ua-kelp-forest-bubble-columns` | Bubble columns | draft | |
-| `ua-whirlpool-boat.gif` | Swimming | new | Bubble columns | draft | |
-| `ua-tide-pool.jpg` | Everything else | `ua-coral-aquarium-clear` | Seaside | draft | |
-| `ua-seaside-cottage.jpg` | Everything else | `ua-new-blocks-beach-house` | Seaside | draft | |
+| `ua-turtle-eggs-hatching.jpg` | Sea life | new | Turtle hatch | yes | |
+| `ua-dolphins-boat.jpg` | Sea life | new | Dolphins | yes | |
+| `ua-dolphins-leaping.gif` | Sea life | new | Dolphins GIF | yes | |
+| `ua-riptide-rain.jpg` | The drowned and phantoms | `ua-beach-house-interior` | Riptide | yes | |
+| `ua-riptide-rain.gif` | The drowned and phantoms | new | Riptide | yes | |
+| `ua-drowned-phantoms-dusk.jpg` | The drowned and phantoms | `ua-drowned-trident-phantoms` | Drowned at dusk | yes | |
+| `ua-conduit-active.jpg` | Shipwrecks, ruins and treasure | `ua-ocean-ruins-sea-lanterns` | Conduit | yes | |
+| `ua-conduit-switching-on.gif` | Shipwrecks, ruins and treasure | new | Conduit GIF | yes | |
+| `ua-swimming.jpg` | Swimming | `ua-swimming` | Swimming | yes | |
+| `ua-bubble-column-lift.gif` | Swimming | `ua-kelp-forest-bubble-columns` | Bubble columns | yes | |
+| `ua-whirlpool-boat.gif` | Swimming | new | Bubble columns | yes | |
+| `ua-tide-pool.jpg` | Everything else | `ua-coral-aquarium-clear` | Seaside | yes | |
+| `ua-seaside-cottage.jpg` | Everything else | `ua-new-blocks-beach-house` | Seaside | yes | |
 | `ua-settings.png` | Everything else | | none, see below | no | |
 
 All URLs are prefixed with `https://media.forgecdn.net/attachments/`. Delete each replaced image from the Images tab
