@@ -1,5 +1,6 @@
 package com.exiledradio.updateaquaticbackport.common;
 
+import com.exiledradio.backportcore.compat.Composting;
 import com.exiledradio.backportcore.creative.CreativePlacement;
 import com.exiledradio.updateaquaticbackport.UpdateAquaticBackport;
 
@@ -29,6 +30,13 @@ import java.util.Map;
  * and the self-test need.
  */
 public final class Content {
+
+    /**
+     * Items this mod makes compostable, for Village &amp; Pillage's composter: asked for while items register, handed
+     * over from init (Backport Core's {@code compat.Composting}, Core 1.6.0).
+     */
+    public static final Composting COMPOST =
+            new Composting(UpdateAquaticBackport.LOGGER);
 
     /** item -> (metadata -> model name under this mod's {@code models/item/}), in registration order */
     private static final Map<Item, Map<Integer, String>> ITEM_MODELS = new LinkedHashMap<Item, Map<Integer, String>>();

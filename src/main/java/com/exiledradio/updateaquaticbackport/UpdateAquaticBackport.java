@@ -1,5 +1,6 @@
 package com.exiledradio.updateaquaticbackport;
 
+import com.exiledradio.updateaquaticbackport.common.Content;
 import com.exiledradio.updateaquaticbackport.network.NetworkHandler;
 
 import net.minecraftforge.fml.common.Mod;
@@ -32,7 +33,7 @@ import org.apache.logging.log4j.Logger;
         acceptedMinecraftVersions = "[1.12.2]",
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/updateaquaticbackport.json",
-        dependencies = "required-after:backportcore@[1.5.1,)"
+        dependencies = "required-after:backportcore@[1.6.0,)"
 )
 public final class UpdateAquaticBackport {
 
@@ -73,7 +74,7 @@ public final class UpdateAquaticBackport {
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        com.exiledradio.updateaquaticbackport.common.Compat.init();
+        Content.COMPOST.handOver();
         com.exiledradio.updateaquaticbackport.common.WaterSpawning.init();
         com.exiledradio.updateaquaticbackport.trident.TridentContent.init();
         com.exiledradio.updateaquaticbackport.structure.StructureContent.init();
