@@ -68,8 +68,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=Tube Coral Fan
 tile.updateaquaticbackport.tube_coral_wall_fan.name=Tube Coral Wall Fan
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=Enabled
-config.updateaquaticbackport.woodset.enabled.tooltip=Add these blocks when no other installed mod provides them. Off, nothing is registered, and a world that has them loses them.
 config.updateaquaticbackport.woodset.axeStripping=Axe Stripping
 config.updateaquaticbackport.woodset.axeStripping.tooltip=Right-clicking a log with any axe strips it.
 config.updateaquaticbackport.kelp.enabled=Enabled
@@ -452,38 +450,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Clicking an 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=Sea Pickle
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=Axe strips
-tile.updateaquaticbackport.acacia_button.name=Acacia Button
-tile.updateaquaticbackport.acacia_pressure_plate.name=Acacia Pressure Plate
-tile.updateaquaticbackport.acacia_trapdoor.name=Acacia Trapdoor
-tile.updateaquaticbackport.birch_button.name=Birch Button
-tile.updateaquaticbackport.birch_pressure_plate.name=Birch Pressure Plate
-tile.updateaquaticbackport.birch_trapdoor.name=Birch Trapdoor
-tile.updateaquaticbackport.blue_ice.name=Blue Ice
-tile.updateaquaticbackport.dark_oak_button.name=Dark Oak Button
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=Dark Oak Pressure Plate
-tile.updateaquaticbackport.dark_oak_trapdoor.name=Dark Oak Trapdoor
-tile.updateaquaticbackport.jungle_button.name=Jungle Button
-tile.updateaquaticbackport.jungle_pressure_plate.name=Jungle Pressure Plate
-tile.updateaquaticbackport.jungle_trapdoor.name=Jungle Trapdoor
-tile.updateaquaticbackport.spruce_button.name=Spruce Button
-tile.updateaquaticbackport.spruce_pressure_plate.name=Spruce Pressure Plate
-tile.updateaquaticbackport.spruce_trapdoor.name=Spruce Trapdoor
-tile.updateaquaticbackport.stripped_acacia_log.name=Stripped Acacia Log
-tile.updateaquaticbackport.stripped_acacia_wood.name=Stripped Acacia Wood
-tile.updateaquaticbackport.stripped_birch_log.name=Stripped Birch Log
-tile.updateaquaticbackport.stripped_birch_wood.name=Stripped Birch Wood
-tile.updateaquaticbackport.stripped_dark_oak_log.name=Stripped Dark Oak Log
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=Stripped Dark Oak Wood
-tile.updateaquaticbackport.stripped_jungle_log.name=Stripped Jungle Log
-tile.updateaquaticbackport.stripped_jungle_wood.name=Stripped Jungle Wood
-tile.updateaquaticbackport.stripped_oak_log.name=Stripped Oak Log
-tile.updateaquaticbackport.stripped_oak_wood.name=Stripped Oak Wood
-tile.updateaquaticbackport.stripped_spruce_log.name=Stripped Spruce Log
-tile.updateaquaticbackport.stripped_spruce_wood.name=Stripped Spruce Wood

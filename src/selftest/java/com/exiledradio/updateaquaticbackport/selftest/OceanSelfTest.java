@@ -365,7 +365,7 @@ public final class OceanSelfTest implements SelfTest {
     private static void features(Check c) {
         WorldServer world = c.world;
         int sea = world.getSeaLevel();
-        Block blueIce = Owners.block(Owners.VILLAGE_AND_PILLAGE, "blue_ice");
+        Block blueIce = com.exiledradio.backportcore.ownership.BlockOwnership.block("blue_ice");
         c.ok(blueIce != null, "blue ice available (this mod's copy, or the owner's)");
 
         int above = 0, below = 0, snow = 0, blue = 0;
@@ -518,7 +518,7 @@ public final class OceanSelfTest implements SelfTest {
         }
         int sea = world.getSeaLevel();
         int columns = 0, sand = 0, gravel = 0, surfaceIce = 0, surfaceWater = 0, packed = 0, blue = 0, deepFloor = 0;
-        Block blueIce = Owners.block(Owners.VILLAGE_AND_PILLAGE, "blue_ice");
+        Block blueIce = com.exiledradio.backportcore.ownership.BlockOwnership.block("blue_ice");
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
                 int x0 = (cx + dx) << 4;

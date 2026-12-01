@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=Gorgone de corail tubulaire
 tile.updateaquaticbackport.tube_coral_wall_fan.name=Gorgone de corail tubulaire murale
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=Activé
-config.updateaquaticbackport.woodset.enabled.tooltip=Ajoute ces blocs quand aucun autre mod installé ne les fournit. Désactivé, rien n'est enregistré, et un monde qui en contient déjà les perd.
 config.updateaquaticbackport.woodset.axeStripping=Écorçage à la hache
 config.updateaquaticbackport.woodset.axeStripping.tooltip=Faire un clic droit sur une bûche avec n'importe quelle hache l'écorce.
 config.updateaquaticbackport.kelp.enabled=Activé
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Cliquer sur 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=Cornichon de mer
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=Hache qui écorce
-tile.updateaquaticbackport.acacia_button.name=Bouton en acacia
-tile.updateaquaticbackport.acacia_pressure_plate.name=Plaque de pression en acacia
-tile.updateaquaticbackport.acacia_trapdoor.name=Trappe en acacia
-tile.updateaquaticbackport.birch_button.name=Bouton en bouleau
-tile.updateaquaticbackport.birch_pressure_plate.name=Plaque de pression en bouleau
-tile.updateaquaticbackport.birch_trapdoor.name=Trappe en bouleau
-tile.updateaquaticbackport.blue_ice.name=Glace bleue
-tile.updateaquaticbackport.dark_oak_button.name=Bouton en chêne noir
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=Plaque de pression en chêne noir
-tile.updateaquaticbackport.dark_oak_trapdoor.name=Trappe en chêne noir
-tile.updateaquaticbackport.jungle_button.name=Bouton en acajou
-tile.updateaquaticbackport.jungle_pressure_plate.name=Plaque de pression en acajou
-tile.updateaquaticbackport.jungle_trapdoor.name=Trappe en acajou
-tile.updateaquaticbackport.spruce_button.name=Bouton en sapin
-tile.updateaquaticbackport.spruce_pressure_plate.name=Plaque de pression en sapin
-tile.updateaquaticbackport.spruce_trapdoor.name=Trappe en sapin
-tile.updateaquaticbackport.stripped_acacia_log.name=Bûche d'acacia écorcée
-tile.updateaquaticbackport.stripped_acacia_wood.name=Bois d'acacia écorcé
-tile.updateaquaticbackport.stripped_birch_log.name=Bûche de bouleau écorcée
-tile.updateaquaticbackport.stripped_birch_wood.name=Bois de bouleau écorcé
-tile.updateaquaticbackport.stripped_dark_oak_log.name=Bûche de chêne noir écorcée
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=Bois de chêne noir écorcé
-tile.updateaquaticbackport.stripped_jungle_log.name=Bûche d'acajou écorcée
-tile.updateaquaticbackport.stripped_jungle_wood.name=Bois d'acajou écorcé
-tile.updateaquaticbackport.stripped_oak_log.name=Bûche de chêne écorcée
-tile.updateaquaticbackport.stripped_oak_wood.name=Bois de chêne écorcé
-tile.updateaquaticbackport.stripped_spruce_log.name=Bûche de sapin écorcée
-tile.updateaquaticbackport.stripped_spruce_wood.name=Bois de sapin écorcé

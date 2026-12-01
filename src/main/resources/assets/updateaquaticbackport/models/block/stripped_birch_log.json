@@ -1,7 +1,0 @@
-{
-  "parent": "block/cube_column",
-  "textures": {
-    "end": "updateaquaticbackport:blocks/stripped_birch_log_top",
-    "side": "updateaquaticbackport:blocks/stripped_birch_log"
-  }
-}

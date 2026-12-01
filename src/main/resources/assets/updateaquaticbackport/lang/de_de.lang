@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=Orgelkorallenfächer
 tile.updateaquaticbackport.tube_coral_wall_fan.name=Orgelkorallenwandfächer
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=Aktiviert
-config.updateaquaticbackport.woodset.enabled.tooltip=Fügt diese Blöcke hinzu, wenn keine andere installierte Mod sie bereitstellt. Ausgeschaltet wird nichts registriert, und eine Welt, die sie enthält, verliert sie.
 config.updateaquaticbackport.woodset.axeStripping=Entrinden mit der Axt
 config.updateaquaticbackport.woodset.axeStripping.tooltip=Ein Rechtsklick mit einer beliebigen Axt auf einen Stamm entrindet ihn.
 config.updateaquaticbackport.kelp.enabled=Aktiviert
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Ein Klick au
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=Meeresgurke
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=Axt schabt
-tile.updateaquaticbackport.acacia_button.name=Akazienholzknopf
-tile.updateaquaticbackport.acacia_pressure_plate.name=Akazienholzdruckplatte
-tile.updateaquaticbackport.acacia_trapdoor.name=Akazienholzfalltür
-tile.updateaquaticbackport.birch_button.name=Birkenholzknopf
-tile.updateaquaticbackport.birch_pressure_plate.name=Birkenholzdruckplatte
-tile.updateaquaticbackport.birch_trapdoor.name=Birkenholzfalltür
-tile.updateaquaticbackport.blue_ice.name=Blaueis
-tile.updateaquaticbackport.dark_oak_button.name=Schwarzeichenholzknopf
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=Schwarzeichenholzdruckplatte
-tile.updateaquaticbackport.dark_oak_trapdoor.name=Schwarzeichenholzfalltür
-tile.updateaquaticbackport.jungle_button.name=Tropenholzknopf
-tile.updateaquaticbackport.jungle_pressure_plate.name=Tropenholzdruckplatte
-tile.updateaquaticbackport.jungle_trapdoor.name=Tropenholzfalltür
-tile.updateaquaticbackport.spruce_button.name=Fichtenholzknopf
-tile.updateaquaticbackport.spruce_pressure_plate.name=Fichtenholzdruckplatte
-tile.updateaquaticbackport.spruce_trapdoor.name=Fichtenholzfalltür
-tile.updateaquaticbackport.stripped_acacia_log.name=Entrindeter Akazienstamm
-tile.updateaquaticbackport.stripped_acacia_wood.name=Entrindetes Akazienholz
-tile.updateaquaticbackport.stripped_birch_log.name=Entrindeter Birkenstamm
-tile.updateaquaticbackport.stripped_birch_wood.name=Entrindetes Birkenholz
-tile.updateaquaticbackport.stripped_dark_oak_log.name=Entrindeter Schwarzeichenstamm
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=Entrindetes Schwarzeichenholz
-tile.updateaquaticbackport.stripped_jungle_log.name=Entrindeter Tropenbaumstamm
-tile.updateaquaticbackport.stripped_jungle_wood.name=Entrindetes Tropenholz
-tile.updateaquaticbackport.stripped_oak_log.name=Entrindeter Eichenstamm
-tile.updateaquaticbackport.stripped_oak_wood.name=Entrindetes Eichenholz
-tile.updateaquaticbackport.stripped_spruce_log.name=Entrindeter Fichtenstamm
-tile.updateaquaticbackport.stripped_spruce_wood.name=Entrindetes Fichtenholz

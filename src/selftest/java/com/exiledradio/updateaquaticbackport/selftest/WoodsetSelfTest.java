@@ -1,13 +1,12 @@
 package com.exiledradio.updateaquaticbackport.selftest;
 
+import com.exiledradio.backportcore.ownership.CopyRemapping;
+import com.exiledradio.backportcore.shared.AxeStripping;
+import com.exiledradio.backportcore.shared.BlockSeaPickle;
+import com.exiledradio.backportcore.shared.SharedBlocks;
+import com.exiledradio.backportcore.shared.Wood;
 import com.exiledradio.updateaquaticbackport.ModConfig;
-import com.exiledradio.updateaquaticbackport.common.Content;
 import com.exiledradio.updateaquaticbackport.common.Owners;
-import com.exiledradio.updateaquaticbackport.woodset.AxeStripping;
-import com.exiledradio.updateaquaticbackport.pickle.BlockSeaPickle;
-import com.exiledradio.updateaquaticbackport.pickle.SeaPickleContent;
-import com.exiledradio.updateaquaticbackport.woodset.Wood;
-import com.exiledradio.updateaquaticbackport.woodset.WoodsetContent;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockButton;
@@ -47,10 +46,11 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * The copies of the owner's blocks: registration, every state, crafting, smelting, stripping, redstone and
- * blue ice, and the remap of a world that had the owner. Ported from the owner's own test so both are held
- * to the same checks. Also this mod's own sea pickle, which began as one of these copies: registered in
- * every game, and taking over Village &amp; Pillage's from older worlds.
+ * Stripped logs and wood, the five woods' trapdoors, buttons and pressure plates, blue ice and sea pickles, which this
+ * mod had until 1.3.1 and Backport Core has since 1.5.1 (its shared blocks): registration, every state, crafting,
+ * smelting, stripping (with this mod's {@code woodset.axeStripping} switch), redstone, blue ice and sea pickles, and
+ * the renames of a world saved with this mod's or Village &amp; Pillage's. The same checks as before, now on Core's
+ * blocks, in this mod's game.
  */
 public final class WoodsetSelfTest implements SelfTest {
 
@@ -60,21 +60,17 @@ public final class WoodsetSelfTest implements SelfTest {
     }
 
     private static Block block(String name) {
-        return ForgeRegistries.BLOCKS.getValue(Content.id(name));
+        return ForgeRegistries.BLOCKS.getValue(new ResourceLocation("backportcore", name));
     }
 
     private static Item item(String name) {
-        return ForgeRegistries.ITEMS.getValue(Content.id(name));
+        return ForgeRegistries.ITEMS.getValue(new ResourceLocation("backportcore", name));
     }
 
     @Override
     public void run(Check c) throws Exception {
         WorldServer world = c.world;
-        if (Owners.present(Owners.VILLAGE_AND_PILLAGE)) {
-            ownerPresent(c);
-            return;
-        }
-        c.ok(WoodsetContent.enabled(), "copies are registered when the owner is absent");
+        c.ok(SharedBlocks.registers("stripped_oak_log") && SharedBlocks.registers("sea_pickle"), "Backport Core registers them");
 
         // 1. registration -----------------------------------------------------------------------
         List<String> names = new ArrayList<String>();
@@ -92,15 +88,14 @@ public final class WoodsetSelfTest implements SelfTest {
         names.add("blue_ice");
         for (String n : names) {
             Block b = block(n);
-            c.ok(b != null && Content.id(n).equals(b.getRegistryName()), "block " + n);
+            c.ok(b != null && new ResourceLocation("backportcore", n).equals(b.getRegistryName()), "block " + n);
             c.ok(item(n) instanceof ItemBlock && Item.getItemFromBlock(b) == item(n), "item " + n);
             c.ok(b != null && b.getCreativeTab() != null
                     && b.getCreativeTab() == com.exiledradio.backportcore.creative.VanillaOrder.tab("minecraft:" + n),
                     "vanilla creative tab " + n);
         }
-        c.eq(28, WoodsetContent.blocks().size(), "block count");
-        c.ok(!WoodsetContent.blocks().contains(block("sea_pickle")), "the sea pickle is not a woodset copy");
-        for (Block b : WoodsetContent.blocks()) {
+        c.eq(29, SharedBlocks.blocks().size(), "block count, with the sea pickle");
+        for (Block b : SharedBlocks.blocks()) {
             for (IBlockState s : b.getBlockState().getValidStates()) {
                 c.ok(b.getStateFromMeta(b.getMetaFromState(s)) == s, "meta round trip " + s);
             }
@@ -267,82 +262,52 @@ public final class WoodsetSelfTest implements SelfTest {
         c.ok(world.isAirBlock(p), "pickle pops without support");
         c.eq(4, countDrops(world, p, pickleItem), "pickle drops 4");
 
-        // 9. a world that had the owner's blocks, opened without it ------------------------------
+        // 9. a world saved with this mod's or Village & Pillage's ----------------------------------
         @SuppressWarnings("unchecked")
         IForgeRegistry<Block> blocks = (IForgeRegistry<Block>) (Object) ForgeRegistries.BLOCKS;
-        RegistryEvent.MissingMappings.Mapping<Block> m = new RegistryEvent.MissingMappings.Mapping<Block>(blocks, blocks,
-                new ResourceLocation(Owners.VILLAGE_AND_PILLAGE, "stripped_spruce_log"), 4000);
+        List<RegistryEvent.MissingMappings.Mapping<Block>> old = new ArrayList<RegistryEvent.MissingMappings.Mapping<Block>>();
+        int id = 4000;
+        for (String mod : new String[] {Owners.VILLAGE_AND_PILLAGE, "updateaquaticbackport"}) {
+            for (String n : new String[] {"stripped_spruce_log", "acacia_button", "blue_ice", "sea_pickle"}) {
+                old.add(new RegistryEvent.MissingMappings.Mapping<Block>(blocks, blocks, new ResourceLocation(mod, n), id++));
+            }
+        }
         RegistryEvent.MissingMappings.Mapping<Block> other = new RegistryEvent.MissingMappings.Mapping<Block>(blocks, blocks,
-                new ResourceLocation(Owners.VILLAGE_AND_PILLAGE, "lectern"), 4001);
-        WoodsetContent.remapOwner(new RegistryEvent.MissingMappings<Block>(new ResourceLocation("minecraft", "blocks"), blocks,
-                java.util.Arrays.asList(m, other)));
-        c.eq(RegistryEvent.MissingMappings.Action.REMAP, m.getAction(), "owner's stripped log remapped");
-        c.ok(m.getTarget() == block("stripped_spruce_log"), "remapped onto ours");
-        c.ok(other.getAction() != RegistryEvent.MissingMappings.Action.REMAP, "owner's other blocks left alone");
+                new ResourceLocation(Owners.VILLAGE_AND_PILLAGE, "lectern"), id++);
+        List<RegistryEvent.MissingMappings.Mapping<Block>> all = new ArrayList<RegistryEvent.MissingMappings.Mapping<Block>>(old);
+        all.add(other);
+        new CopyRemapping().blocks(new RegistryEvent.MissingMappings<Block>(new ResourceLocation("minecraft", "blocks"), blocks, all));
+        for (RegistryEvent.MissingMappings.Mapping<Block> m : old) {
+            c.ok(m.getAction() == RegistryEvent.MissingMappings.Action.REMAP && m.getTarget() == block(m.key.getPath()),
+                    m.key + " becomes Core's");
+        }
+        c.ok(other.getAction() != RegistryEvent.MissingMappings.Action.REMAP, "Village & Pillage's other blocks left alone");
     }
 
     /**
-     * The sea pickle is this mod's own: registered whatever else is installed, in vanilla's creative tab
-     * and place, smelting to lime dye, and the name older Village &amp; Pillage worlds use points at it.
+     * The sea pickle, Backport Core's since 1.5.1: registered whatever else is installed, in vanilla's creative tab and
+     * place, smelting to lime dye, and the names older worlds use (this mod's, Village &amp; Pillage's) point at it.
      */
     private static void seaPickleRegistered(Check c) {
         Block pickle = block("sea_pickle");
-        c.ok(pickle instanceof BlockSeaPickle && pickle == SeaPickleContent.seaPickle(), "our sea pickle is registered: " + pickle);
+        c.ok(pickle instanceof BlockSeaPickle && pickle == SharedBlocks.seaPickle(), "Core's sea pickle is registered: " + pickle);
         c.ok(item("sea_pickle") instanceof ItemBlock && Item.getItemFromBlock(pickle) == item("sea_pickle"), "item sea_pickle");
         c.ok(pickle.getCreativeTab() != null
                 && pickle.getCreativeTab() == com.exiledradio.backportcore.creative.VanillaOrder.tab("minecraft:sea_pickle"),
                 "sea pickle in vanilla's creative tab: " + pickle.getCreativeTab());
-        c.eq("updateaquaticbackport", com.exiledradio.backportcore.ownership.BlockOwnership.owner("sea_pickle"),
-                "Backport Core gives sea pickles to Update Aquatic");
-        c.ok(com.exiledradio.backportcore.ownership.BlockOwnership.block("sea_pickle") == pickle, "the ownership table finds ours");
+        c.eq("backportcore", com.exiledradio.backportcore.ownership.BlockOwnership.owner("sea_pickle"),
+                "Backport Core owns sea pickles");
+        c.ok(com.exiledradio.backportcore.ownership.BlockOwnership.block("sea_pickle") == pickle, "the ownership table finds Core's");
+        c.ok(ForgeRegistries.BLOCKS.getValue(new ResourceLocation("updateaquaticbackport", "sea_pickle")) == Blocks.AIR,
+                "this mod registers no sea pickle of its own");
         for (IBlockState s : pickle.getBlockState().getValidStates()) {
             c.ok(pickle.getStateFromMeta(pickle.getMetaFromState(s)) == s, "meta round trip " + s);
         }
         c.ok(Crafting.same(FurnaceRecipes.instance().getSmeltingResult(new ItemStack(pickle)), new ItemStack(Items.DYE, 1, 10)), "pickle -> lime dye");
-
-        // A world saved with Village & Pillage 2.3.0 to 2.5.0, opened where nothing registers its pickle.
-        @SuppressWarnings("unchecked")
-        IForgeRegistry<Block> blocks = (IForgeRegistry<Block>) (Object) ForgeRegistries.BLOCKS;
-        RegistryEvent.MissingMappings.Mapping<Block> m = new RegistryEvent.MissingMappings.Mapping<Block>(blocks, blocks,
-                new ResourceLocation(Owners.VILLAGE_AND_PILLAGE, "sea_pickle"), 4002);
-        SeaPickleContent.remapOld(new RegistryEvent.MissingMappings<Block>(new ResourceLocation("minecraft", "blocks"), blocks,
-                java.util.Arrays.asList(m)));
-        c.eq(RegistryEvent.MissingMappings.Action.REMAP, m.getAction(), "Village & Pillage's old sea pickle remapped");
-        c.ok(m.getTarget() == pickle, "onto ours");
-        @SuppressWarnings("unchecked")
-        IForgeRegistry<Item> items = (IForgeRegistry<Item>) (Object) ForgeRegistries.ITEMS;
-        RegistryEvent.MissingMappings.Mapping<Item> mi = new RegistryEvent.MissingMappings.Mapping<Item>(items, items,
-                new ResourceLocation(Owners.VILLAGE_AND_PILLAGE, "sea_pickle"), 4003);
-        SeaPickleContent.remapOldItems(new RegistryEvent.MissingMappings<Item>(new ResourceLocation("minecraft", "items"), items,
-                java.util.Arrays.asList(mi)));
-        c.ok(mi.getAction() == RegistryEvent.MissingMappings.Action.REMAP && mi.getTarget() == item("sea_pickle"),
-                "and its item onto our item");
-    }
-
-    /** With the owner installed: no copies, every lookup is the owner's, and stripping makes the owner's. */
-    private static void ownerPresent(Check c) {
-        c.ok(!WoodsetContent.enabled(), "no copies with the owner installed");
-        c.eq(0, WoodsetContent.blocks().size(), "nothing registered");
-        seaPickleRegistered(c);
-        c.ok(ForgeRegistries.BLOCKS.getValue(new ResourceLocation(Owners.VILLAGE_AND_PILLAGE, "sea_pickle")) == Blocks.AIR
-                || ForgeRegistries.BLOCKS.getValue(new ResourceLocation(Owners.VILLAGE_AND_PILLAGE, "sea_pickle")) == block("sea_pickle"),
-                "the owner registers no sea pickle of its own");
-        for (String n : new String[] {"stripped_oak_log", "spruce_trapdoor", "dark_oak_button", "blue_ice"}) {
-            c.ok(Owners.ourBlock(n) == null, "no copy of " + n);
-            Block owner = Owners.block(Owners.VILLAGE_AND_PILLAGE, n);
-            c.ok(owner != null && Owners.VILLAGE_AND_PILLAGE.equals(owner.getRegistryName().getNamespace()), "lookup gives the owner's " + n);
+        for (String mod : new String[] {Owners.VILLAGE_AND_PILLAGE, "updateaquaticbackport"}) {
+            c.ok(CopyRemapping.target(ForgeRegistries.ITEMS, new ResourceLocation(mod, "sea_pickle"), "backportcore") == item("sea_pickle"),
+                    mod + "'s sea pickle item becomes Core's");
         }
-        BlockPos at = c.area().up();
-        WorldServer world = c.world;
-        world.setBlockState(at, Blocks.LOG.getDefaultState());
-        EntityPlayerMP player = Players.real(world, "woodsetowner");
-        player.interactionManager.setGameType(GameType.SURVIVAL);
-        ItemStack axe = new ItemStack(Items.IRON_AXE);
-        player.setHeldItem(EnumHand.MAIN_HAND, axe);
-        click(player, world, axe, at);
-        IBlockState got = world.getBlockState(at);
-        c.eq(new ResourceLocation(Owners.VILLAGE_AND_PILLAGE, "stripped_oak_log"), got.getBlock().getRegistryName(), "the owner strips logs");
-        c.eq(1, axe.getItemDamage(), "stripped once, not twice");
     }
 
     private static void click(EntityPlayerMP player, WorldServer world, ItemStack stack, BlockPos at) {

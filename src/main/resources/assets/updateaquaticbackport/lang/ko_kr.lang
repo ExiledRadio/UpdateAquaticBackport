@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=부채형 관 산호
 tile.updateaquaticbackport.tube_coral_wall_fan.name=부채형 관 산호 벽
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=활성화
-config.updateaquaticbackport.woodset.enabled.tooltip=설치된 다른 모드가 이 블록들을 제공하지 않을 때 추가합니다. 끄면 아무것도 등록되지 않으며, 이 블록이 있는 세계에서는 블록이 사라집니다.
 config.updateaquaticbackport.woodset.axeStripping=도끼로 껍질 벗기기
 config.updateaquaticbackport.woodset.axeStripping.tooltip=아무 도끼로나 원목을 우클릭하면 껍질이 벗겨집니다.
 config.updateaquaticbackport.kelp.enabled=활성화
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=크리에이
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=불우렁쉥이
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=도끼로 긁어냄
-tile.updateaquaticbackport.acacia_button.name=아카시아나무 버튼
-tile.updateaquaticbackport.acacia_pressure_plate.name=아카시아나무 압력판
-tile.updateaquaticbackport.acacia_trapdoor.name=아카시아나무 다락문
-tile.updateaquaticbackport.birch_button.name=자작나무 버튼
-tile.updateaquaticbackport.birch_pressure_plate.name=자작나무 압력판
-tile.updateaquaticbackport.birch_trapdoor.name=자작나무 다락문
-tile.updateaquaticbackport.blue_ice.name=푸른얼음
-tile.updateaquaticbackport.dark_oak_button.name=짙은 참나무 버튼
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=짙은 참나무 압력판
-tile.updateaquaticbackport.dark_oak_trapdoor.name=짙은 참나무 다락문
-tile.updateaquaticbackport.jungle_button.name=정글나무 버튼
-tile.updateaquaticbackport.jungle_pressure_plate.name=정글나무 압력판
-tile.updateaquaticbackport.jungle_trapdoor.name=정글나무 다락문
-tile.updateaquaticbackport.spruce_button.name=가문비나무 버튼
-tile.updateaquaticbackport.spruce_pressure_plate.name=가문비나무 압력판
-tile.updateaquaticbackport.spruce_trapdoor.name=가문비나무 다락문
-tile.updateaquaticbackport.stripped_acacia_log.name=껍질 벗긴 아카시아나무 원목
-tile.updateaquaticbackport.stripped_acacia_wood.name=껍질 벗긴 아카시아나무
-tile.updateaquaticbackport.stripped_birch_log.name=껍질 벗긴 자작나무 원목
-tile.updateaquaticbackport.stripped_birch_wood.name=껍질 벗긴 자작나무
-tile.updateaquaticbackport.stripped_dark_oak_log.name=껍질 벗긴 짙은 참나무 원목
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=껍질 벗긴 짙은 참나무
-tile.updateaquaticbackport.stripped_jungle_log.name=껍질 벗긴 정글나무 원목
-tile.updateaquaticbackport.stripped_jungle_wood.name=껍질 벗긴 정글나무
-tile.updateaquaticbackport.stripped_oak_log.name=껍질 벗긴 참나무 원목
-tile.updateaquaticbackport.stripped_oak_wood.name=껍질 벗긴 참나무
-tile.updateaquaticbackport.stripped_spruce_log.name=껍질 벗긴 가문비나무 원목
-tile.updateaquaticbackport.stripped_spruce_wood.name=껍질 벗긴 가문비나무

@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=扇狀管珊瑚
 tile.updateaquaticbackport.tube_coral_wall_fan.name=牆上的扇狀管珊瑚
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=啟用
-config.updateaquaticbackport.woodset.enabled.tooltip=在沒有其他已安裝的模組提供這些方塊時加入它們。停用時不會註冊任何內容，已有這些方塊的世界會失去它們。
 config.updateaquaticbackport.woodset.axeStripping=用斧頭剝皮
 config.updateaquaticbackport.woodset.axeStripping.tooltip=用任何斧頭對原木按右鍵即可將其剝皮。
 config.updateaquaticbackport.kelp.enabled=啟用
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=在創造模
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=海鞘
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=斧頭剝皮
-tile.updateaquaticbackport.acacia_button.name=相思木按鈕
-tile.updateaquaticbackport.acacia_pressure_plate.name=相思木壓力板
-tile.updateaquaticbackport.acacia_trapdoor.name=相思木地板門
-tile.updateaquaticbackport.birch_button.name=樺木按鈕
-tile.updateaquaticbackport.birch_pressure_plate.name=樺木壓力板
-tile.updateaquaticbackport.birch_trapdoor.name=樺木地板門
-tile.updateaquaticbackport.blue_ice.name=藍冰
-tile.updateaquaticbackport.dark_oak_button.name=黑橡木按鈕
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=黑橡木壓力板
-tile.updateaquaticbackport.dark_oak_trapdoor.name=黑橡木地板門
-tile.updateaquaticbackport.jungle_button.name=叢林木按鈕
-tile.updateaquaticbackport.jungle_pressure_plate.name=叢林木壓力板
-tile.updateaquaticbackport.jungle_trapdoor.name=叢林木地板門
-tile.updateaquaticbackport.spruce_button.name=杉木按鈕
-tile.updateaquaticbackport.spruce_pressure_plate.name=杉木壓力板
-tile.updateaquaticbackport.spruce_trapdoor.name=杉木地板門
-tile.updateaquaticbackport.stripped_acacia_log.name=剝皮相思木原木
-tile.updateaquaticbackport.stripped_acacia_wood.name=剝皮相思木塊
-tile.updateaquaticbackport.stripped_birch_log.name=剝皮樺木原木
-tile.updateaquaticbackport.stripped_birch_wood.name=剝皮樺木塊
-tile.updateaquaticbackport.stripped_dark_oak_log.name=剝皮黑橡木原木
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=剝皮黑橡木塊
-tile.updateaquaticbackport.stripped_jungle_log.name=剝皮叢林木原木
-tile.updateaquaticbackport.stripped_jungle_wood.name=剝皮叢林木塊
-tile.updateaquaticbackport.stripped_oak_log.name=剝皮橡木原木
-tile.updateaquaticbackport.stripped_oak_wood.name=剝皮橡木塊
-tile.updateaquaticbackport.stripped_spruce_log.name=剝皮杉木原木
-tile.updateaquaticbackport.stripped_spruce_wood.name=剝皮杉木塊

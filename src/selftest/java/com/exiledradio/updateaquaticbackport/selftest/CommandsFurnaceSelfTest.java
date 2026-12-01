@@ -57,7 +57,7 @@ public final class CommandsFurnaceSelfTest implements SelfTest {
         }
         Item kelp = ForgeRegistries.ITEMS.getValue(new ResourceLocation(ID, "kelp"));
         Item driedKelp = ForgeRegistries.ITEMS.getValue(new ResourceLocation(ID, "dried_kelp"));
-        Item pickle = ForgeRegistries.ITEMS.getValue(new ResourceLocation(ID, "sea_pickle"));
+        Item pickle = ForgeRegistries.ITEMS.getValue(new ResourceLocation("backportcore", "sea_pickle"));
         c.ok(kelp != null && driedKelp != null && pickle != null, "kelp, dried kelp and sea pickles exist");
         if (kelp == null || driedKelp == null || pickle == null) {
             return;
@@ -68,9 +68,9 @@ public final class CommandsFurnaceSelfTest implements SelfTest {
         c.ok(dried != null && dried.input.apply(new ItemStack(kelp)), "dried kelp is in the book, from kelp");
         c.ok(dried != null && dried.tab == 0, "dried kelp is on the Food tab (1.13: it is food)");
         c.ok(lime != null && lime.input.apply(new ItemStack(pickle)), "lime dye from sea pickles is in the book");
-        Item stripped = ForgeRegistries.ITEMS.getValue(new ResourceLocation(ID, "stripped_oak_log"));
+        Item stripped = ForgeRegistries.ITEMS.getValue(new ResourceLocation("backportcore", "stripped_oak_log"));
         c.ok(charcoal != null && stripped != null && charcoal.input.apply(new ItemStack(stripped)) && charcoal.input.apply(new ItemStack(Blocks.LOG)),
-                "one charcoal recipe, from logs and this mod's stripped logs");
+                "one charcoal recipe, from logs and Backport Core's stripped logs");
 
         EntityPlayerMP player = Players.real(c.world, "cmdfurnace");
         player.inventory.addItemStackToInventory(new ItemStack(kelp, 5));

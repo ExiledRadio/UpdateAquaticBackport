@@ -58,6 +58,8 @@ public final class UpdateAquaticBackport {
         com.exiledradio.backportcore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
         NetworkHandler.init();
         com.exiledradio.updateaquaticbackport.lookfeel.LookAndFeel.preInit();
+        // Axe stripping is Backport Core's since 1.3.1 (the stripped logs are its shared blocks); this mod's switch.
+        com.exiledradio.backportcore.shared.SharedBlocks.axeStripping(() -> ModConfig.woodset.axeStripping);
         com.exiledradio.updateaquaticbackport.structure.StructureContent.preInit();
         com.exiledradio.updateaquaticbackport.swim.SwimContent.preInit(event.getSide().isClient());
         com.exiledradio.updateaquaticbackport.mechanics.BlockChanges.preInit();

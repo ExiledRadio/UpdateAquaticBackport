@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=Gorgônia-de-Tubo
 tile.updateaquaticbackport.tube_coral_wall_fan.name=Gorgônia-de-Tubo de Parede
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=Ativado
-config.updateaquaticbackport.woodset.enabled.tooltip=Adiciona estes blocos quando nenhum outro mod instalado os fornece. Desativado, nada é registrado, e um mundo que já os tem os perde.
 config.updateaquaticbackport.woodset.axeStripping=Descascar com Machado
 config.updateaquaticbackport.woodset.axeStripping.tooltip=Clicar com o botão direito num tronco com qualquer Machado o descasca.
 config.updateaquaticbackport.kelp.enabled=Ativado
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Clicar em um
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=Pepino-do-Mar
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=Machado descasca
-tile.updateaquaticbackport.acacia_button.name=Botão de Acácia
-tile.updateaquaticbackport.acacia_pressure_plate.name=Placa de Pressão de Acácia
-tile.updateaquaticbackport.acacia_trapdoor.name=Alçapão de Acácia
-tile.updateaquaticbackport.birch_button.name=Botão de Bétula
-tile.updateaquaticbackport.birch_pressure_plate.name=Placa de Pressão de Bétula
-tile.updateaquaticbackport.birch_trapdoor.name=Alçapão de Bétula
-tile.updateaquaticbackport.blue_ice.name=Gelo Azul
-tile.updateaquaticbackport.dark_oak_button.name=Botão de Carvalho Escuro
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=Placa de Pressão de Carvalho Escuro
-tile.updateaquaticbackport.dark_oak_trapdoor.name=Alçapão de Carvalho Escuro
-tile.updateaquaticbackport.jungle_button.name=Botão da Selva
-tile.updateaquaticbackport.jungle_pressure_plate.name=Placa de Pressão da Selva
-tile.updateaquaticbackport.jungle_trapdoor.name=Alçapão da Selva
-tile.updateaquaticbackport.spruce_button.name=Botão de Abeto
-tile.updateaquaticbackport.spruce_pressure_plate.name=Placa de Pressão de Abeto
-tile.updateaquaticbackport.spruce_trapdoor.name=Alçapão de Abeto
-tile.updateaquaticbackport.stripped_acacia_log.name=Tronco de Acácia Descascado
-tile.updateaquaticbackport.stripped_acacia_wood.name=Madeira de Acácia Descascada
-tile.updateaquaticbackport.stripped_birch_log.name=Tronco de Bétula Descascado
-tile.updateaquaticbackport.stripped_birch_wood.name=Madeira de Bétula Descascada
-tile.updateaquaticbackport.stripped_dark_oak_log.name=Tronco de Carvalho Escuro Descascado
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=Madeira de Carvalho Escuro Descascada
-tile.updateaquaticbackport.stripped_jungle_log.name=Tronco da Selva Descascado
-tile.updateaquaticbackport.stripped_jungle_wood.name=Madeira da Selva Descascada
-tile.updateaquaticbackport.stripped_oak_log.name=Tronco de Carvalho Descascado
-tile.updateaquaticbackport.stripped_oak_wood.name=Madeira de Carvalho Descascada
-tile.updateaquaticbackport.stripped_spruce_log.name=Tronco de Abeto Descascado
-tile.updateaquaticbackport.stripped_spruce_wood.name=Madeira de Abeto Descascada

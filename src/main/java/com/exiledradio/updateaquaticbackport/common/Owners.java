@@ -24,8 +24,8 @@ import javax.annotation.Nullable;
 public final class Owners {
 
     /**
-     * Owns stripped logs and wood, blue ice and the five woods' trapdoors, buttons and plates. Not sea
-     * pickles: they shipped there first, but they are this mod's own (Backport Core's ownership table).
+     * Village &amp; Pillage Backport. Its stripped logs and wood, blue ice and the five woods' trapdoors, buttons and
+     * plates, and the sea pickle, are Backport Core's since 1.3.1 (Core's shared blocks).
      */
     public static final String VILLAGE_AND_PILLAGE = "villagerbackport";
 
