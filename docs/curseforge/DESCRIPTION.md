@@ -110,6 +110,8 @@ Existing worlds work. The new oceans show up in chunks you have not explored yet
 
 **Pillar**: seagrass, kelp and coral count as water, so surface structures stay off the sea floor.
 
+Mods tested with the backports, with versions: [COMPATIBILITY.md](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md). Report others in the Discord.
+
 ## Commands
 
 `/locate structure #minecraft:shipwreck` finds the nearest shipwreck. `#minecraft:ocean_ruin` and `minecraft:buried_treasure` work the same way.
