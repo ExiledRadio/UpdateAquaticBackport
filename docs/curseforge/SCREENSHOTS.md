@@ -69,7 +69,7 @@ Set `/gamerule drowningDamage false` and give water breathing for the underwater
 | Bubble column lift | `/tp @p 306.5 54.1 740.5 0 -15` | 6000 | Soul sand column. Adventure mode, F5 twice. Teleport back to the bottom every 2.4 seconds; three lifts. |
 | Whirlpool boat | `/tp @p 318.5 63 744 180 32` | 6000 | `/setblock 318 53 740 minecraft:sand`, `/summon minecraft:boat 318.5 62.6 740.5 {Type:"spruce"}`, start recording, then `/setblock 318 53 740 minecraft:magma` after 1.5 seconds. |
 | Dolphins leaping | `/tp @p 334.5 62 744 180 8` | 6000 | Boat at `333.5 62.6 738.5`. Summon six dolphins at y 59.5 in the pen with `{Air:60}` to `{Air:200}` so they race up and leap. Record about 20 seconds and cut. |
-| Riptide in the rain | as the Riptide still | 6000 | Rain. One charged throw; the launch takes under 2 seconds. |
+| Riptide in the rain | `/tp @p 341.5 60.0 737.5 90 -40` | 6000 | Rain, Riptide II trident. Camera south of the pen at `337.0 64.2 746.0`, yaw 180, pitch -14, so the launch crosses the frame in front of the land and mountain. Wait for the far chunks before recording. One charged throw, 2 seconds. |
 | Conduit switching on | as the Conduit still | 6000 | Scene built with `gif`. Start recording, then `/setblock 198 60 826 minecraft:sea_lantern` after 2.5 seconds. |
 
 ## Shots without a scene
