@@ -451,3 +451,6 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Клацан
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
+# Strong Turtle Master is Slowness VI; 1.12.2 names potency only up to IV (current Java's names)
+potion.potency.4=V
+potion.potency.5=VI
