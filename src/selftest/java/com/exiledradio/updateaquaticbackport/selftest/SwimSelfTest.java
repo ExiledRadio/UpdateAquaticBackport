@@ -1,6 +1,7 @@
 package com.exiledradio.updateaquaticbackport.selftest;
 
 import com.exiledradio.backportcore.asm.Asm;
+import com.exiledradio.backportcore.pose.Crawling;
 import com.exiledradio.backportcore.pose.Pose;
 import com.exiledradio.backportcore.pose.Poses;
 import com.exiledradio.updateaquaticbackport.ModConfig;
@@ -19,6 +20,7 @@ import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.embedded.EmbeddedChannel;
 
+import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -35,6 +37,7 @@ import net.minecraft.server.management.PlayerInteractionManager;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.GameType;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 
 import java.util.UUID;
@@ -213,8 +216,15 @@ final class SwimSelfTest implements SelfTest {
         c.ok(Poses.get(k) == Pose.SWIMMING, "still crawling at the far end: " + size(k));
         world.getPlayerChunkMap().removePlayer(k);
 
-        // Control: with crawling off a standing player walking into the same gap is pulled back.
+        // Control: with crawling off a standing player walking into the same gap is pulled back. Crawling is on while
+        // any backport has it on, so Village & Pillage Backport's switch goes off too when it is installed.
         ModConfig.swimming.crawling = false;
+        java.lang.reflect.Field vpField = Loader.isModLoaded("villagerbackport") ? vpCrawling() : null;
+        Object vpMech = vpField != null ? vpMechanics() : null;
+        boolean vpWas = vpField != null && vpField.getBoolean(vpMech);
+        if (vpField != null) {
+            vpField.setBoolean(vpMech, false);
+        }
         EntityPlayerMP walker = player(world, "walker");
         at(walker, gap.add(1, 0, 2), 0.5, 0.0, 0.5, 0.0F);
         walker.onUpdateEntity();
@@ -228,10 +238,16 @@ final class SwimSelfTest implements SelfTest {
         c.ok(Poses.get(stuck) != Pose.SWIMMING && stuck.height == 1.8F && stuck.isEntityInsideOpaqueBlock(),
                 "control: crawling off, no crawl in the gap (eyes in the roof): " + size(stuck));
         ModConfig.swimming.crawling = true;
+        if (vpField != null) {
+            vpField.setBoolean(vpMech, vpWas);
+        }
 
         c.fill(gap.add(3, 1, 0), gap.add(14, 1, 4), Blocks.AIR.getDefaultState());
         k.onUpdateEntity();
         c.ok(Poses.get(k) == Pose.STANDING && sized(k, 0.6F, 1.8F, 1.62F), "the roof goes: the crawler stands up: " + size(k));
+
+        // 4b. crawling under a trapdoor, through Backport Core's shared rule ------------------------------
+        trapdoorCrawl(c, world);
 
         // 5. swim motion (1.14.4's numbers, through travel) ----------------------------------------------
         BlockPos deep = Pools.pool(c, 5);
@@ -325,7 +341,9 @@ final class SwimSelfTest implements SelfTest {
         c.ok(Poses.get(s) == Pose.SWIMMING, "swimming again before the switch: " + size(s));
         ModConfig.swimming.enabled = false;
         s.onUpdateEntity();
-        c.ok(!Poses.active() && Poses.get(s) == Pose.STANDING && sized(s, 0.6F, 1.8F, 1.62F), "swimming switched off: vanilla's 1.8 at once: " + size(s));
+        // Another backport's pose rules (V&P's short crouch, its crawling) can keep the engine on.
+        boolean othersPose = Loader.isModLoaded("villagerbackport");
+        c.ok((othersPose || !Poses.active()) && Poses.get(s) == Pose.STANDING && sized(s, 0.6F, 1.8F, 1.62F), "swimming switched off: vanilla's 1.8 at once: " + size(s));
         ModConfig.swimming.enabled = true;
         ByteBuf buf = Unpooled.buffer();
         new PacketSwimRules(true, false).toBytes(buf);
@@ -336,6 +354,84 @@ final class SwimSelfTest implements SelfTest {
         c.ok(!SwimContent.swimmingOn() && !SwimContent.crawlingOn(), "a server's switches win over the client's own");
         SwimContent.clearServerRules();
         c.ok(SwimContent.swimmingOn() && SwimContent.crawlingOn(), "after leaving the server, the client's own switches count");
+    }
+
+    /** Village & Pillage Backport's crawling switch ({@code mechanics.crawling}), when it is installed. */
+    private static java.lang.reflect.Field vpCrawling() throws ReflectiveOperationException {
+        Class<?> config = Class.forName("com.exiledradio.villagerbackport.ModConfig");
+        Object mechanics = config.getField("mechanics").get(null);
+        return mechanics.getClass().getField("crawling");
+    }
+
+    private static Object vpMechanics() throws ReflectiveOperationException {
+        return Class.forName("com.exiledradio.villagerbackport.ModConfig").getField("mechanics").get(null);
+    }
+
+    /** A closed bottom-half trapdoor at head height: 1.0 of room, too little to stand or crouch. */
+    private static void trapdoorCrawl(Check c, WorldServer world) throws ReflectiveOperationException {
+        boolean vp = Loader.isModLoaded("villagerbackport");
+        BlockPos at = c.area();
+        c.fill(at.add(1, 1, 1), at.add(3, 1, 3), Blocks.TRAPDOOR.getDefaultState()
+                .withProperty(BlockTrapDoor.HALF, BlockTrapDoor.DoorHalf.BOTTOM).withProperty(BlockTrapDoor.OPEN, false));
+        c.ok(Crawling.asked("updateaquaticbackport"), "crawling switched on through Backport Core (PoseRules.enableCrawling)");
+        c.ok(Crawling.on("updateaquaticbackport") && Crawling.on(), "swimming.crawling on: this mod wants crawling, so crawling is on");
+        c.ok(!new SwimRules().crawls(), "the swimming rules no longer answer crawls() themselves (Core slows crawlers)");
+        c.ok(Crawling.slowedHere(), "Backport Core slows crawlers to sneaking speed");
+        c.ok(vp == Crawling.asked("villagerbackport"), "Village & Pillage Backport asks for crawling only when installed: " + vp);
+        java.lang.reflect.Field vpField = vp ? vpCrawling() : null;
+        Object vpMech = vp ? vpMechanics() : null;
+        boolean vpBefore = vp && vpField.getBoolean(vpMech);
+        if (vp) {
+            vpField.setBoolean(vpMech, false);
+        }
+
+        EntityPlayerMP p = player(world, "trapdoor");
+        at(p, at.add(2, 0, 2), 0.5, 0.0, 0.5, 0.0F);
+        p.onUpdateEntity();
+        c.ok(Poses.isCrawling(p) && sized(p, 0.6F, 0.6F, 0.4F), (vp ? "UA on, V&P off" : "UA only") + ": under a trapdoor: crawls: " + size(p));
+        float start = p.getHealth();
+        boolean inside = false;
+        for (int i = 0; i < 60; i++) {
+            p.onUpdateEntity();
+            inside |= p.isEntityInsideOpaqueBlock();
+        }
+        c.ok(Poses.isCrawling(p) && !inside && p.getHealth() >= start, "60 ticks under the trapdoor: still crawling, no damage: " + size(p));
+
+        ModConfig.swimming.crawling = false;
+        c.ok(!Crawling.on("updateaquaticbackport"), "swimming.crawling off: this mod no longer wants crawling");
+        if (vp) {
+            c.ok(!Crawling.on(), "both off (UA's swimming.crawling, V&P's mechanics.crawling): crawling off");
+        } else {
+            c.ok(!Crawling.on(), "UA only, swimming.crawling off: crawling off");
+        }
+        EntityPlayerMP q = player(world, "trapdoorOff");
+        at(q, at.add(2, 0, 2), 0.5, 0.0, 0.5, 0.0F);
+        q.onUpdateEntity();
+        c.ok(!Poses.isCrawling(q) && q.height == 1.8F, "crawling off: no crawl under the trapdoor, vanilla's 1.8: " + size(q));
+        p.onUpdateEntity();
+        c.ok(Poses.get(p) != Pose.SWIMMING, "crawling switched off mid-crawl: out of the crawl pose: " + size(p));
+
+        if (vp) {
+            vpField.setBoolean(vpMech, true);
+            EntityPlayerMP r = player(world, "trapdoorVp");
+            at(r, at.add(2, 0, 2), 0.5, 0.0, 0.5, 0.0F);
+            r.onUpdateEntity();
+            c.ok(Crawling.on() && Poses.isCrawling(r), "UA off, V&P on: under a trapdoor: crawls (either mod's switch is enough): " + size(r));
+            ModConfig.swimming.crawling = true;
+            r.onUpdateEntity();
+            c.ok(Crawling.on() && Poses.isCrawling(r), "both on: crawls: " + size(r));
+            vpField.setBoolean(vpMech, vpBefore);
+        }
+
+        // UA's switch only counts with swimming on; Core's crawl rule is separate, so V&P could still crawl.
+        ModConfig.swimming.crawling = true;
+        ModConfig.swimming.enabled = false;
+        c.ok(!Crawling.on("updateaquaticbackport"), "swimming.enabled off: this mod's crawling is off with it");
+        ModConfig.swimming.enabled = true;
+        c.ok(Crawling.on("updateaquaticbackport"), "switches back on: this mod wants crawling again");
+        c.fill(at.add(1, 1, 1), at.add(3, 1, 3), Blocks.AIR.getDefaultState());
+        world.getPlayerChunkMap().removePlayer(p);
+        world.getPlayerChunkMap().removePlayer(q);
     }
 
     /** One tick of vanilla travel from a given motion and look, through Backport Core's water hooks. */
