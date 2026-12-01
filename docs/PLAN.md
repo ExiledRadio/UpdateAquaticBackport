@@ -276,7 +276,7 @@ Every stream touches a few shared files. To keep merges mechanical:
 All soft: `Loader.isModLoaded` and names, never a hard dependency.
 
 - **Composter** (Village & Pillage): kelp, dried kelp, seagrass, dried kelp block, sea pickles
-  (`common/Compat.compost`).
+  (`Content.COMPOST`, Backport Core's `compat.Composting`).
 - **Owner's blocks**: axe stripping and every lookup use the owner's stripped logs, blue ice and sea pickles
   when it is installed (`Owners`).
 - **Things Village & Pillage looks up by name** and finds here without changes: phantoms (`phantom`, cats

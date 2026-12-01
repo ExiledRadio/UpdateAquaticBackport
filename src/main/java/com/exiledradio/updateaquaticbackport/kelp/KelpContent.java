@@ -2,7 +2,6 @@ package com.exiledradio.updateaquaticbackport.kelp;
 
 import com.exiledradio.updateaquaticbackport.ModConfig;
 import com.exiledradio.updateaquaticbackport.UpdateAquaticBackport;
-import com.exiledradio.updateaquaticbackport.common.Compat;
 import com.exiledradio.updateaquaticbackport.common.Content;
 import com.exiledradio.updateaquaticbackport.common.LegacyWater;
 
@@ -146,10 +145,10 @@ public final class KelpContent {
             }
         });
 
-        Compat.compost(0.3F, Item.getItemFromBlock(kelp));
-        Compat.compost(0.3F, Item.getItemFromBlock(seagrass));
-        Compat.compost(0.3F, driedKelp);
-        Compat.compost(0.5F, Item.getItemFromBlock(driedKelpBlock));
+        Content.COMPOST.add(0.3F, Item.getItemFromBlock(kelp));
+        Content.COMPOST.add(0.3F, Item.getItemFromBlock(seagrass));
+        Content.COMPOST.add(0.3F, driedKelp);
+        Content.COMPOST.add(0.5F, Item.getItemFromBlock(driedKelpBlock));
     }
 
     @SubscribeEvent

@@ -1,3 +1,9 @@
+# 1.4.0
+
+*   For mod authors: the composter hand-over now uses Backport Core's shared code instead of a copy of it. Nothing changes in game.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 1.3.2
 
 *   Schools of cod, salmon and tropical fish spread out a little more: as in 1.13, a fish swims to within a block of its school's leader instead of into it.
