@@ -272,6 +272,47 @@ public final class FishSelfTest implements SelfTest {
             cod.setDead();
         }
 
+        // 5c. a still leader (Angelus's report: salmon piled into one spot): followers wait a block away
+        // instead of pushing into it.
+        List<EntitySalmon> salmon = new ArrayList<EntitySalmon>();
+        for (int i = 0; i < 5; i++) {
+            EntitySalmon f = new EntitySalmon(world);
+            f.setLocationAndAngles(mid.getX() + 0.5 + (i % 3) * 2.0, mid.getY() + 0.2, mid.getZ() + 0.5 + (i / 3) * 2.0, 0, 0);
+            world.spawnEntity(f);
+            salmon.add(f);
+            if (i > 0) {
+                f.follow(salmon.get(0));
+            }
+        }
+        salmon.get(0).setNoAI(true);
+        int sPairs = 0, overlapping = 0;
+        double near = 0.0D;
+        for (int t = 0; t < 400; t++) {
+            for (EntitySalmon f : salmon) {
+                this.tick(world, f);
+            }
+            if (t >= 200 && t % 5 == 0) {
+                for (int i = 0; i < salmon.size(); i++) {
+                    for (int j = i + 1; j < salmon.size(); j++) {
+                        if (salmon.get(i).getEntityBoundingBox().shrink(0.1D).intersects(salmon.get(j).getEntityBoundingBox().shrink(0.1D))) {
+                            overlapping++;
+                        }
+                        sPairs++;
+                    }
+                }
+            }
+        }
+        for (int i = 1; i < salmon.size(); i++) {
+            near += salmon.get(i).getDistance(salmon.get(0));
+        }
+        String still = overlapping + "/" + sPairs + " pair samples overlapping, followers end "
+                + String.format("%.2f", near / (salmon.size() - 1)) + " blocks from the leader";
+        com.exiledradio.updateaquaticbackport.UpdateAquaticBackport.LOGGER.info("SELFTEST still-leader salmon: {}", still);
+        c.ok(sPairs > 0 && overlapping * 10 < sPairs, "salmon around a still leader don't pile into each other: " + still);
+        for (EntitySalmon f : salmon) {
+            f.setDead();
+        }
+
         // 6. natural group spawning ----------------------------------------------------------------------
         EntityCod far = new EntityCod(world);
         far.setLocationAndAngles(mid.getX() + 0.5, mid.getY(), mid.getZ() + 0.5, 0, 0);
