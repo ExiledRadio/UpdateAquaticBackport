@@ -130,6 +130,29 @@ Everything a player sees or hears, since there is no headless client:
 *   **The boss fog tint** (wither/dragon fight darkening) is not applied to the water fog: its value is
     private to `EntityRenderer`.
 
+## For pack makers: water color overrides
+
+`water.colorOverrides` (Water Color Overrides, a client setting) gives any biome its own water color and
+underwater fog color: `biome=water` or `biome=water,fog`, in hex (`0x`, `#` or bare). `modid:*` covers every
+biome of a mod. Order, per color: code and CraftTweaker (`mods.backport.WaterColors`, see Backport Core's
+`docs/CRAFTTWEAKER.md`), then this list, then the 1.14 colors and Biomes O' Plenty's, then the color made from
+the biome's own 1.12.2 tint. A biome's own entry beats its mod's `*`. Needs Biome Water Colors on. Bad entries
+are skipped and logged.
+
+![Four biomes with loud water colors, blending at their borders, and the yellow underwater fog](../images/water-color-overrides.png)
+
+Plains yellow, river red, ocean purple, swamp lime; then under water in the plains. Shaders off. The lines used,
+in `config/updateaquaticbackport.cfg` (`general` > `water`):
+
+```
+S:colorOverrides <
+    minecraft:plains=0xF2D21B,0x3D3005
+    minecraft:river=0xD3262B,0x3A0709
+    minecraft:ocean=0x8A2BE2,0x1F0A3D
+    minecraft:swampland=0x5BE33A,0x0E3A08
+ >
+```
+
 ## For the user: floating items
 
 `MIXIN_DECISION.md`'s open point on floating items had no answer when this stream was built. It is built as
