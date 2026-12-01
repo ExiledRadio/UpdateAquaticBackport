@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=Веерный трубчатый
 tile.updateaquaticbackport.tube_coral_wall_fan.name=Горизонтальный веерный трубчатый коралл
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=Включено
-config.updateaquaticbackport.woodset.enabled.tooltip=Добавлять эти блоки, если их не добавляет ни один другой установленный мод. При выключенной настройке ничего не регистрируется, а мир, в котором они есть, их теряет.
 config.updateaquaticbackport.woodset.axeStripping=Обтёсывание топором
 config.updateaquaticbackport.woodset.axeStripping.tooltip=Щелчок правой кнопкой мыши по бревну любым топором обтёсывает его.
 config.updateaquaticbackport.kelp.enabled=Включено
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Щелчок
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=Морской огурец
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=Обтёсывание топором
-tile.updateaquaticbackport.acacia_button.name=Акациевая кнопка
-tile.updateaquaticbackport.acacia_pressure_plate.name=Акациевая нажимная пластина
-tile.updateaquaticbackport.acacia_trapdoor.name=Акациевый люк
-tile.updateaquaticbackport.birch_button.name=Берёзовая кнопка
-tile.updateaquaticbackport.birch_pressure_plate.name=Берёзовая нажимная пластина
-tile.updateaquaticbackport.birch_trapdoor.name=Берёзовый люк
-tile.updateaquaticbackport.blue_ice.name=Синий лёд
-tile.updateaquaticbackport.dark_oak_button.name=Кнопка из тёмного дуба
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=Нажимная пластина из тёмного дуба
-tile.updateaquaticbackport.dark_oak_trapdoor.name=Люк из тёмного дуба
-tile.updateaquaticbackport.jungle_button.name=Кнопка из джунглевого дерева
-tile.updateaquaticbackport.jungle_pressure_plate.name=Нажимная пластина из джунглевого дерева
-tile.updateaquaticbackport.jungle_trapdoor.name=Люк из джунглевого дерева
-tile.updateaquaticbackport.spruce_button.name=Еловая кнопка
-tile.updateaquaticbackport.spruce_pressure_plate.name=Еловая нажимная пластина
-tile.updateaquaticbackport.spruce_trapdoor.name=Еловый люк
-tile.updateaquaticbackport.stripped_acacia_log.name=Обтёсанное акациевое бревно
-tile.updateaquaticbackport.stripped_acacia_wood.name=Обтёсанная акациевая древесина
-tile.updateaquaticbackport.stripped_birch_log.name=Обтёсанное берёзовое бревно
-tile.updateaquaticbackport.stripped_birch_wood.name=Обтёсанная берёзовая древесина
-tile.updateaquaticbackport.stripped_dark_oak_log.name=Обтёсанное бревно тёмного дуба
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=Обтёсанная древесина тёмного дуба
-tile.updateaquaticbackport.stripped_jungle_log.name=Обтёсанное бревно джунглевого дерева
-tile.updateaquaticbackport.stripped_jungle_wood.name=Обтёсанная древесина джунглевого дерева
-tile.updateaquaticbackport.stripped_oak_log.name=Обтёсанное дубовое бревно
-tile.updateaquaticbackport.stripped_oak_wood.name=Обтёсанная дубовая древесина
-tile.updateaquaticbackport.stripped_spruce_log.name=Обтёсанное еловое бревно
-tile.updateaquaticbackport.stripped_spruce_wood.name=Обтёсанная еловая древесина

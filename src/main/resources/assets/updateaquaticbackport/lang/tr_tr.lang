@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=Tüp Yelpaze Mercanı
 tile.updateaquaticbackport.tube_coral_wall_fan.name=Duvarda Tüp Yelpaze Mercanı
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=Etkin
-config.updateaquaticbackport.woodset.enabled.tooltip=Kurulu başka hiçbir mod sağlamadığında bu blokları ekler. Kapalıyken hiçbir şey kaydedilmez ve bunları içeren bir dünya onları kaybeder.
 config.updateaquaticbackport.woodset.axeStripping=Baltayla Soyma
 config.updateaquaticbackport.woodset.axeStripping.tooltip=Herhangi bir baltayla bir kütüğe sağ tıklamak onu soyar.
 config.updateaquaticbackport.kelp.enabled=Etkin
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Yaratıcı e
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=Pirozom
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=Balta soydu
-tile.updateaquaticbackport.acacia_button.name=Akasya Düğme
-tile.updateaquaticbackport.acacia_pressure_plate.name=Akasya Basınç Plakası
-tile.updateaquaticbackport.acacia_trapdoor.name=Akasya Tuzak Kapısı
-tile.updateaquaticbackport.birch_button.name=Huş Düğme
-tile.updateaquaticbackport.birch_pressure_plate.name=Huş Basınç Plakası
-tile.updateaquaticbackport.birch_trapdoor.name=Huş Tuzak Kapısı
-tile.updateaquaticbackport.blue_ice.name=Mavi Buz
-tile.updateaquaticbackport.dark_oak_button.name=Koyu Meşe Düğme
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=Koyu Meşe Basınç Plakası
-tile.updateaquaticbackport.dark_oak_trapdoor.name=Koyu Meşe Tuzak Kapısı
-tile.updateaquaticbackport.jungle_button.name=Orman Ağacı Düğme
-tile.updateaquaticbackport.jungle_pressure_plate.name=Orman Ağacı Basınç Plakası
-tile.updateaquaticbackport.jungle_trapdoor.name=Orman Ağacı Tuzak Kapısı
-tile.updateaquaticbackport.spruce_button.name=Ladin Düğme
-tile.updateaquaticbackport.spruce_pressure_plate.name=Ladin Basınç Plakası
-tile.updateaquaticbackport.spruce_trapdoor.name=Ladin Tuzak Kapısı
-tile.updateaquaticbackport.stripped_acacia_log.name=Soyulmuş Akasya Kütüğü
-tile.updateaquaticbackport.stripped_acacia_wood.name=Soyulmuş Akasya Odunu
-tile.updateaquaticbackport.stripped_birch_log.name=Soyulmuş Huş Kütüğü
-tile.updateaquaticbackport.stripped_birch_wood.name=Soyulmuş Huş Odunu
-tile.updateaquaticbackport.stripped_dark_oak_log.name=Soyulmuş Koyu Meşe Kütüğü
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=Soyulmuş Koyu Meşe Odunu
-tile.updateaquaticbackport.stripped_jungle_log.name=Soyulmuş Orman Ağacı Kütüğü
-tile.updateaquaticbackport.stripped_jungle_wood.name=Soyulmuş Orman Ağacı Odunu
-tile.updateaquaticbackport.stripped_oak_log.name=Soyulmuş Meşe Kütüğü
-tile.updateaquaticbackport.stripped_oak_wood.name=Soyulmuş Meşe Odunu
-tile.updateaquaticbackport.stripped_spruce_log.name=Soyulmuş Ladin Kütüğü
-tile.updateaquaticbackport.stripped_spruce_wood.name=Soyulmuş Ladin Odunu

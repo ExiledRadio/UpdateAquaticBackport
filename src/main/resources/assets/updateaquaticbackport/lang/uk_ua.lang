@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=Віяло з трубчасти�
 tile.updateaquaticbackport.tube_coral_wall_fan.name=Настінне віяло з трубчастих коралів
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=Увімкнено
-config.updateaquaticbackport.woodset.enabled.tooltip=Додавати ці блоки, якщо жоден інший встановлений мод їх не надає. Коли налаштування вимкнене, нічого не реєструється, а світ, у якому вони є, їх утрачає.
 config.updateaquaticbackport.woodset.axeStripping=Обтісування сокирою
 config.updateaquaticbackport.woodset.axeStripping.tooltip=Клацання правою кнопкою миші по колоді будь-якою сокирою обтісує її.
 config.updateaquaticbackport.kelp.enabled=Увімкнено
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Клацан
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=Морський огірок
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=Сокира скрегоче
-tile.updateaquaticbackport.acacia_button.name=Акацієва кнопка
-tile.updateaquaticbackport.acacia_pressure_plate.name=Акацієва натискна плита
-tile.updateaquaticbackport.acacia_trapdoor.name=Акацієвий люк
-tile.updateaquaticbackport.birch_button.name=Березова кнопка
-tile.updateaquaticbackport.birch_pressure_plate.name=Березова натискна плита
-tile.updateaquaticbackport.birch_trapdoor.name=Березовий люк
-tile.updateaquaticbackport.blue_ice.name=Синій лід
-tile.updateaquaticbackport.dark_oak_button.name=Темно-дубова кнопка
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=Темно-дубова натискна плита
-tile.updateaquaticbackport.dark_oak_trapdoor.name=Темно-дубовий люк
-tile.updateaquaticbackport.jungle_button.name=Тропічна кнопка
-tile.updateaquaticbackport.jungle_pressure_plate.name=Тропічна натискна плита
-tile.updateaquaticbackport.jungle_trapdoor.name=Тропічний люк
-tile.updateaquaticbackport.spruce_button.name=Смерекова кнопка
-tile.updateaquaticbackport.spruce_pressure_plate.name=Смерекова натискна плита
-tile.updateaquaticbackport.spruce_trapdoor.name=Смерековий люк
-tile.updateaquaticbackport.stripped_acacia_log.name=Обтесана акацієва колода
-tile.updateaquaticbackport.stripped_acacia_wood.name=Обтесана акацієва деревина
-tile.updateaquaticbackport.stripped_birch_log.name=Обтесана березова колода
-tile.updateaquaticbackport.stripped_birch_wood.name=Обтесана березова деревина
-tile.updateaquaticbackport.stripped_dark_oak_log.name=Обтесана темно-дубова колода
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=Обтесана темно-дубова деревина
-tile.updateaquaticbackport.stripped_jungle_log.name=Обтесана тропічна колода
-tile.updateaquaticbackport.stripped_jungle_wood.name=Обтесана тропічна деревина
-tile.updateaquaticbackport.stripped_oak_log.name=Обтесана дубова колода
-tile.updateaquaticbackport.stripped_oak_wood.name=Обтесана дубова деревина
-tile.updateaquaticbackport.stripped_spruce_log.name=Обтесана смерекова колода
-tile.updateaquaticbackport.stripped_spruce_wood.name=Обтесана смерекова деревина

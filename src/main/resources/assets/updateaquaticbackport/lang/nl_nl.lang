@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=Buiskoraalwaaier
 tile.updateaquaticbackport.tube_coral_wall_fan.name=Buiskoraalwaaier aan muur
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=Ingeschakeld
-config.updateaquaticbackport.woodset.enabled.tooltip=Voeg deze blokken toe als geen andere geïnstalleerde mod ze levert. Uit wordt er niets geregistreerd, en een wereld die ze heeft, raakt ze kwijt.
 config.updateaquaticbackport.woodset.axeStripping=Strippen met een bijl
 config.updateaquaticbackport.woodset.axeStripping.tooltip=Rechtsklikken op een stam met een willekeurige bijl stript hem.
 config.updateaquaticbackport.kelp.enabled=Ingeschakeld
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Klikken op e
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=Zeeaugurk
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=Bijl schraapt
-tile.updateaquaticbackport.acacia_button.name=Acaciahouten knop
-tile.updateaquaticbackport.acacia_pressure_plate.name=Acaciahouten drukplaat
-tile.updateaquaticbackport.acacia_trapdoor.name=Acaciahouten valluik
-tile.updateaquaticbackport.birch_button.name=Berkenhouten knop
-tile.updateaquaticbackport.birch_pressure_plate.name=Berkenhouten drukplaat
-tile.updateaquaticbackport.birch_trapdoor.name=Berkenhouten valluik
-tile.updateaquaticbackport.blue_ice.name=Blauw ijs
-tile.updateaquaticbackport.dark_oak_button.name=Donkere eikenhouten knop
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=Donkere eikenhouten drukplaat
-tile.updateaquaticbackport.dark_oak_trapdoor.name=Donker eikenhouten valluik
-tile.updateaquaticbackport.jungle_button.name=Oerwoudhouten knop
-tile.updateaquaticbackport.jungle_pressure_plate.name=Oerwoudhouten drukplaat
-tile.updateaquaticbackport.jungle_trapdoor.name=Oerwoudhouten valluik
-tile.updateaquaticbackport.spruce_button.name=Sparrenhouten knop
-tile.updateaquaticbackport.spruce_pressure_plate.name=Sparrenhouten drukplaat
-tile.updateaquaticbackport.spruce_trapdoor.name=Sparrenhouten valluik
-tile.updateaquaticbackport.stripped_acacia_log.name=Gestripte acaciastam
-tile.updateaquaticbackport.stripped_acacia_wood.name=Gestript acaciahout
-tile.updateaquaticbackport.stripped_birch_log.name=Gestripte berkenstam
-tile.updateaquaticbackport.stripped_birch_wood.name=Gestript berkenhout
-tile.updateaquaticbackport.stripped_dark_oak_log.name=Gestripte donkere eikenstam
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=Gestript donker eikenhout
-tile.updateaquaticbackport.stripped_jungle_log.name=Gestripte oerwoudstam
-tile.updateaquaticbackport.stripped_jungle_wood.name=Gestript oerwoudhout
-tile.updateaquaticbackport.stripped_oak_log.name=Gestripte eikenstam
-tile.updateaquaticbackport.stripped_oak_wood.name=Gestript eikenhout
-tile.updateaquaticbackport.stripped_spruce_log.name=Gestripte sparrenstam
-tile.updateaquaticbackport.stripped_spruce_wood.name=Gestript sparrenhout

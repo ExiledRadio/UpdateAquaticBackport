@@ -11,7 +11,6 @@ import com.exiledradio.updateaquaticbackport.coral.CoralContent;
 import com.exiledradio.updateaquaticbackport.coral.CoralGenerator;
 import com.exiledradio.updateaquaticbackport.coral.CoralPickles;
 import com.exiledradio.updateaquaticbackport.coral.CoralType;
-import com.exiledradio.updateaquaticbackport.pickle.SeaPickleContent;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -216,9 +215,9 @@ public final class CoralSelfTest implements SelfTest {
             world.setBlockState(q, coralBlock.getDefaultState(), 2);
         }
         BlockPos pickleAt = reef.add(5, 1, 5);
-        // This mod's own sea pickle, registered in every game.
-        Block seaPickle = Owners.ourBlock("sea_pickle");
-        c.ok(seaPickle != null && seaPickle == SeaPickleContent.seaPickle(), "our own sea pickle grows on the coral");
+        // Backport Core's sea pickle (its shared blocks, since 1.3.1), registered in every game.
+        Block seaPickle = com.exiledradio.backportcore.shared.SharedBlocks.seaPickle();
+        c.ok(seaPickle != null, "Backport Core's sea pickle grows on the coral");
         if (seaPickle != null) {
             picklesOnCoral(c, world, player, reef, pickleAt, seaPickle);
         }

@@ -96,7 +96,7 @@ Existing worlds work. The new oceans show up in chunks you have not explored yet
 
 **[Buzzy Bees Backport](https://www.curseforge.com/minecraft/mc-mods/buzzy-bees-backport)**: with `doInsomnia` off, phantoms stop spawning. Drowned spawn eggs make baby drowned.
 
-**[Nether Update Backport](https://www.curseforge.com/minecraft/mc-mods/nether-backport)**: hoes mine dried kelp blocks fast, and this mod's blue ice works in the basalt generator.
+**[Nether Update Backport](https://www.curseforge.com/minecraft/mc-mods/nether-backport)**: hoes mine dried kelp blocks fast.
 
 **[Wild Update Backport](https://www.curseforge.com/minecraft/mc-mods/wild-update-backport)**: tropical fish live in mangrove swamps, and the swamps keep their own water color.
 

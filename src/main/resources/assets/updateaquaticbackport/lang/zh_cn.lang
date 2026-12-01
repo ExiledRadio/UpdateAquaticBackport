@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=管珊瑚扇
 tile.updateaquaticbackport.tube_coral_wall_fan.name=墙上的管珊瑚扇
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=启用
-config.updateaquaticbackport.woodset.enabled.tooltip=在没有其他已安装的模组提供这些方块时添加它们。关闭时不注册任何内容，已有这些方块的世界会失去它们。
 config.updateaquaticbackport.woodset.axeStripping=用斧削皮
 config.updateaquaticbackport.woodset.axeStripping.tooltip=用任意斧右键点击原木即可为其去皮。
 config.updateaquaticbackport.kelp.enabled=启用
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=在创造模
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=海泡菜
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=斧：削皮
-tile.updateaquaticbackport.acacia_button.name=金合欢木按钮
-tile.updateaquaticbackport.acacia_pressure_plate.name=金合欢木压力板
-tile.updateaquaticbackport.acacia_trapdoor.name=金合欢木活板门
-tile.updateaquaticbackport.birch_button.name=白桦木按钮
-tile.updateaquaticbackport.birch_pressure_plate.name=白桦木压力板
-tile.updateaquaticbackport.birch_trapdoor.name=白桦木活板门
-tile.updateaquaticbackport.blue_ice.name=蓝冰
-tile.updateaquaticbackport.dark_oak_button.name=深色橡木按钮
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=深色橡木压力板
-tile.updateaquaticbackport.dark_oak_trapdoor.name=深色橡木活板门
-tile.updateaquaticbackport.jungle_button.name=丛林木按钮
-tile.updateaquaticbackport.jungle_pressure_plate.name=丛林木压力板
-tile.updateaquaticbackport.jungle_trapdoor.name=丛林木活板门
-tile.updateaquaticbackport.spruce_button.name=云杉木按钮
-tile.updateaquaticbackport.spruce_pressure_plate.name=云杉木压力板
-tile.updateaquaticbackport.spruce_trapdoor.name=云杉木活板门
-tile.updateaquaticbackport.stripped_acacia_log.name=去皮金合欢原木
-tile.updateaquaticbackport.stripped_acacia_wood.name=去皮金合欢木
-tile.updateaquaticbackport.stripped_birch_log.name=去皮白桦原木
-tile.updateaquaticbackport.stripped_birch_wood.name=去皮白桦木
-tile.updateaquaticbackport.stripped_dark_oak_log.name=去皮深色橡木原木
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=去皮深色橡木
-tile.updateaquaticbackport.stripped_jungle_log.name=去皮丛林原木
-tile.updateaquaticbackport.stripped_jungle_wood.name=去皮丛林木
-tile.updateaquaticbackport.stripped_oak_log.name=去皮橡木原木
-tile.updateaquaticbackport.stripped_oak_wood.name=去皮橡木
-tile.updateaquaticbackport.stripped_spruce_log.name=去皮云杉原木
-tile.updateaquaticbackport.stripped_spruce_wood.name=去皮云杉木

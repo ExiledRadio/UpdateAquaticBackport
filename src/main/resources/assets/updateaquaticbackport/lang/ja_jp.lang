@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=クダウチワサンゴ
 tile.updateaquaticbackport.tube_coral_wall_fan.name=壁付きのクダウチワサンゴ
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=有効
-config.updateaquaticbackport.woodset.enabled.tooltip=導入されているほかのModがこれらのブロックを追加していない場合に追加します。オフにすると何も登録されず、これらのブロックがあるワールドからは失われます。
 config.updateaquaticbackport.woodset.axeStripping=斧で樹皮を剥ぐ
 config.updateaquaticbackport.woodset.axeStripping.tooltip=どの斧でも、原木を右クリックすると樹皮を剥げます。
 config.updateaquaticbackport.kelp.enabled=有効
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=クリエイ
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=シーピクルス
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=斧で剥がす
-tile.updateaquaticbackport.acacia_button.name=アカシアのボタン
-tile.updateaquaticbackport.acacia_pressure_plate.name=アカシアの感圧板
-tile.updateaquaticbackport.acacia_trapdoor.name=アカシアのトラップドア
-tile.updateaquaticbackport.birch_button.name=シラカバのボタン
-tile.updateaquaticbackport.birch_pressure_plate.name=シラカバの感圧板
-tile.updateaquaticbackport.birch_trapdoor.name=シラカバのトラップドア
-tile.updateaquaticbackport.blue_ice.name=青氷
-tile.updateaquaticbackport.dark_oak_button.name=ダークオークのボタン
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=ダークオークの感圧板
-tile.updateaquaticbackport.dark_oak_trapdoor.name=ダークオークのトラップドア
-tile.updateaquaticbackport.jungle_button.name=ジャングルのボタン
-tile.updateaquaticbackport.jungle_pressure_plate.name=ジャングルの感圧板
-tile.updateaquaticbackport.jungle_trapdoor.name=ジャングルのトラップドア
-tile.updateaquaticbackport.spruce_button.name=トウヒのボタン
-tile.updateaquaticbackport.spruce_pressure_plate.name=トウヒの感圧板
-tile.updateaquaticbackport.spruce_trapdoor.name=トウヒのトラップドア
-tile.updateaquaticbackport.stripped_acacia_log.name=樹皮を剥いだアカシアの原木
-tile.updateaquaticbackport.stripped_acacia_wood.name=樹皮を剥いだアカシアの木
-tile.updateaquaticbackport.stripped_birch_log.name=樹皮を剥いだシラカバの原木
-tile.updateaquaticbackport.stripped_birch_wood.name=樹皮を剥いだシラカバの木
-tile.updateaquaticbackport.stripped_dark_oak_log.name=樹皮を剥いだダークオークの原木
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=樹皮を剥いだダークオークの木
-tile.updateaquaticbackport.stripped_jungle_log.name=樹皮を剥いだジャングルの原木
-tile.updateaquaticbackport.stripped_jungle_wood.name=樹皮を剥いだジャングルの木
-tile.updateaquaticbackport.stripped_oak_log.name=樹皮を剥いだオークの原木
-tile.updateaquaticbackport.stripped_oak_wood.name=樹皮を剥いだオークの木
-tile.updateaquaticbackport.stripped_spruce_log.name=樹皮を剥いだトウヒの原木
-tile.updateaquaticbackport.stripped_spruce_wood.name=樹皮を剥いだトウヒの木

@@ -186,7 +186,7 @@ public final class BiomeFrozenOcean extends BiomeAquaticOcean {
      */
     @Override
     public void decorate(World world, Random rand, BlockPos pos) {
-        Block blueIce = Owners.block(Owners.VILLAGE_AND_PILLAGE, "blue_ice");
+        Block blueIce = com.exiledradio.backportcore.ownership.BlockOwnership.block("blue_ice");
         if (rand.nextFloat() < 1.0F / 16.0F) {
             Icebergs.iceberg(world, rand, pos.add(12 + rand.nextInt(8), 0, 12 + rand.nextInt(8)), PACKED_ICE, blueIce);
         }

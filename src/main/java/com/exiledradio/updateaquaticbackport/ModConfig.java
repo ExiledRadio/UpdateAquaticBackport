@@ -27,7 +27,7 @@ public final class ModConfig {
 
     @Config.LangKey("config.updateaquaticbackport.woodset")
     @Config.Comment("Stripped logs and wood, the five wood trapdoors, buttons and pressure plates, and blue ice.")
-    @Setting.Feature(icon = "updateaquaticbackport:stripped_oak_log")
+    @Setting.Feature(icon = "backportcore:stripped_oak_log")
     public static final Woodset woodset = new Woodset();
 
     @Config.LangKey("config.updateaquaticbackport.kelp")
@@ -77,7 +77,7 @@ public final class ModConfig {
 
     @Config.LangKey("config.updateaquaticbackport.oceans")
     @Config.Comment("1.13's ocean biomes, icebergs, and underwater caves and ravines.")
-    @Setting.Feature(icon = "updateaquaticbackport:blue_ice")
+    @Setting.Feature(icon = "backportcore:blue_ice")
     public static final Oceans oceans = new Oceans();
 
     @Config.LangKey("config.updateaquaticbackport.bubbles")
@@ -115,12 +115,9 @@ public final class ModConfig {
     // ------------------------------------------------------------------------------------------
 
     public static final class Woodset {
-        @Config.RequiresMcRestart
-        @Config.Comment({"Add these blocks when no other installed mod provides them. Off, nothing is registered,",
-                "and a world that has them loses them."})
-        @Config.LangKey("config.updateaquaticbackport.woodset.enabled")
-        public boolean enabled = true;
+        // No "enabled" since 1.3.1: these blocks are Backport Core's (its shared blocks), in every game.
 
+        // Backport Core strips the logs; Village & Pillage has the same switch, and either one off turns it off.
         @Config.Comment("Right-clicking a log with any axe strips it.")
         @Config.LangKey("config.updateaquaticbackport.woodset.axeStripping")
         public boolean axeStripping = true;

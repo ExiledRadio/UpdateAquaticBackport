@@ -1,7 +1,6 @@
 package com.exiledradio.updateaquaticbackport.coral;
 
 import com.exiledradio.updateaquaticbackport.UpdateAquaticBackport;
-import com.exiledradio.updateaquaticbackport.pickle.SeaPickleContent;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.properties.IProperty;
@@ -38,7 +37,7 @@ public final class CoralPickles {
         World world = event.getWorld();
         BlockPos pos = event.getPos();
         IBlockState state = event.getBlock();
-        Block pickle = SeaPickleContent.seaPickle();
+        Block pickle = com.exiledradio.backportcore.shared.SharedBlocks.seaPickle();
         if (pickle == null || state.getBlock() != pickle || !isLit(world, pos, state) || !isLivingCoralBlock(world.getBlockState(pos.down()))) {
             return;
         }

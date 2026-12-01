@@ -69,8 +69,6 @@ tile.updateaquaticbackport.tube_coral_fan.name=Wachlarz koralowca rurkowatego
 tile.updateaquaticbackport.tube_coral_wall_fan.name=Wachlarz naścienny koralowca rurkowatego
 
 # --- config ---
-config.updateaquaticbackport.woodset.enabled=Włączone
-config.updateaquaticbackport.woodset.enabled.tooltip=Dodaje te bloki, gdy żaden inny zainstalowany mod ich nie zapewnia. Po wyłączeniu nic nie jest rejestrowane, a świat, który je zawiera, traci je.
 config.updateaquaticbackport.woodset.axeStripping=Ociosywanie siekierą
 config.updateaquaticbackport.woodset.axeStripping.tooltip=Kliknięcie prawym przyciskiem myszy na pień dowolną siekierą ociosuje go.
 config.updateaquaticbackport.kelp.enabled=Włączone
@@ -453,38 +451,3 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Kliknięcie 
 # --- look and feel ---
 # Stream Lf: 1.13's F3+C and F3+I, and vanilla text 1.13 reworded on 1.12.2's own keys (a diff of the 1.12.2 and
 # 1.13.2 jars; left out: text 1.12.2's screens would show wrong, such as /experience or a '%s' it never fills).
-
-# --- pickle ---
-tile.updateaquaticbackport.sea_pickle.name=Iskrzyłuda
-
-# --- woodset ---
-# Copied from the owning mod by tools/woodset/copy_from_owner.py.
-subtitles.updateaquaticbackport.item.axe.strip=Siekiera zeskrobuje
-tile.updateaquaticbackport.acacia_button.name=Akacjowy przycisk
-tile.updateaquaticbackport.acacia_pressure_plate.name=Akacjowa płytka naciskowa
-tile.updateaquaticbackport.acacia_trapdoor.name=Akacjowa klapa
-tile.updateaquaticbackport.birch_button.name=Brzozowy przycisk
-tile.updateaquaticbackport.birch_pressure_plate.name=Brzozowa płytka naciskowa
-tile.updateaquaticbackport.birch_trapdoor.name=Brzozowa klapa
-tile.updateaquaticbackport.blue_ice.name=Niebieski lód lodowcowy
-tile.updateaquaticbackport.dark_oak_button.name=Ciemnodębowy przycisk
-tile.updateaquaticbackport.dark_oak_pressure_plate.name=Ciemnodębowa płytka naciskowa
-tile.updateaquaticbackport.dark_oak_trapdoor.name=Ciemnodębowa klapa
-tile.updateaquaticbackport.jungle_button.name=Tropikalny przycisk
-tile.updateaquaticbackport.jungle_pressure_plate.name=Tropikalna płytka naciskowa
-tile.updateaquaticbackport.jungle_trapdoor.name=Tropikalna klapa
-tile.updateaquaticbackport.spruce_button.name=Świerkowy przycisk
-tile.updateaquaticbackport.spruce_pressure_plate.name=Świerkowa płytka naciskowa
-tile.updateaquaticbackport.spruce_trapdoor.name=Świerkowa klapa
-tile.updateaquaticbackport.stripped_acacia_log.name=Ociosany akacjowy pień
-tile.updateaquaticbackport.stripped_acacia_wood.name=Ociosane akacjowe drewno
-tile.updateaquaticbackport.stripped_birch_log.name=Ociosany brzozowy pień
-tile.updateaquaticbackport.stripped_birch_wood.name=Ociosane brzozowe drewno
-tile.updateaquaticbackport.stripped_dark_oak_log.name=Ociosany ciemnodębowy pień
-tile.updateaquaticbackport.stripped_dark_oak_wood.name=Ociosane ciemnodębowe drewno
-tile.updateaquaticbackport.stripped_jungle_log.name=Ociosany tropikalny pień
-tile.updateaquaticbackport.stripped_jungle_wood.name=Ociosane tropikalne drewno
-tile.updateaquaticbackport.stripped_oak_log.name=Ociosany dębowy pień
-tile.updateaquaticbackport.stripped_oak_wood.name=Ociosane dębowe drewno
-tile.updateaquaticbackport.stripped_spruce_log.name=Ociosany świerkowy pień
-tile.updateaquaticbackport.stripped_spruce_wood.name=Ociosane świerkowe drewno
