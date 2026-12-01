@@ -1,3 +1,9 @@
+# 1.4.0
+
+*   Baby mob models now use Backport Core's shared model code. Nothing changes in game.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 1.3.2
 
 *   Schools of cod, salmon and tropical fish spread out a little more: as in 1.13, a fish swims to within a block of its school's leader instead of into it.
