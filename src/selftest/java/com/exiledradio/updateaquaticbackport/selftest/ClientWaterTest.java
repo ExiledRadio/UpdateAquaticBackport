@@ -55,7 +55,15 @@ import java.util.List;
 @SideOnly(Side.CLIENT)
 public final class ClientWaterTest {
 
-    private static final String[][] WORLDS = {
+    /** With Biomes O' Plenty loaded, some of its biomes with their built-in colors, before the border world. */
+    private static final String[][] BOP_WORLDS = {
+            {"bop_bayou", "biomesoplenty:bayou", "62af84", "0c211c"},
+            {"bop_mangrove", "biomesoplenty:mangrove", "62af84", "0c211c"},
+            {"bop_lavender_fields", "biomesoplenty:lavender_fields", "3f76e4", "050533"},
+            {"bop_tropical_island", "biomesoplenty:tropical_island", "43d5ee", "041f33"},
+    };
+
+    private static final String[][] WORLDS = worlds(new String[][] {
             {"plains", "minecraft:plains", Integer.toHexString(WaterColors.DEFAULT_WATER)},
             {"swamp", "minecraft:swampland", "617b64"},
             {"warm_ocean", UpdateAquaticBackport.MOD_ID + ":warm_ocean", "43d5ee"},
@@ -63,7 +71,16 @@ public final class ClientWaterTest {
             {"override", "minecraft:mushroom_island", "a54bd6"},
             // Plains (no ocean decoration); its client chunks get a swamp and warm ocean border (borderWorld).
             {"border", "minecraft:plains", null},
-    };
+    });
+
+    private static String[][] worlds(String[][] base) {
+        if (!net.minecraftforge.fml.common.Loader.isModLoaded("biomesoplenty")) {
+            return base;
+        }
+        List<String[]> out = new ArrayList<String[]>(java.util.Arrays.asList(base));
+        out.addAll(out.size() - 1, java.util.Arrays.asList(BOP_WORLDS));
+        return out.toArray(new String[0][]);
+    }
 
     private static final String OVERRIDE = "minecraft:mushroom_island=0xA54BD6,0x2A0A33";
 
@@ -445,6 +462,9 @@ public final class ClientWaterTest {
             ok(WaterColors.fog(biome) == 0x2A0A33, "override: the client's underwater fog " + hex(WaterColors.fog(biome)));
             ok(Biomes.SWAMPLAND.getWaterColor() == 0x617B64, "override: other biomes keep theirs (swamp "
                     + hex(Biomes.SWAMPLAND.getWaterColor()) + ")");
+        }
+        if (w.length > 3) {
+            ok(w[3].equals(hex(WaterColors.fog(biome))), w[0] + ": the client's underwater fog " + hex(WaterColors.fog(biome)) + ", want " + w[3]);
         }
     }
 }

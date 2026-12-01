@@ -21,7 +21,8 @@ import java.util.Set;
  * Pack makers' water and fog colors ({@code water.colorOverrides}, {@code WaterColors.override}): an entry applies
  * through Forge's water color event (the one both sides ask), {@code modid:*} covers a mod's biomes and loses to a
  * biome's own entry, code wins over config, a color left out falls through, bad entries are skipped and logged
- * once, and with nothing set every biome's colors are what they were.
+ * once, and with nothing set every biome's colors are what they were. Biomes O' Plenty's built-in table applies only
+ * with BoP loaded, and every override beats it.
  */
 public final class WaterColorOverridesSelfTest implements SelfTest {
 
@@ -42,6 +43,9 @@ public final class WaterColorOverridesSelfTest implements SelfTest {
             config(c);
             code(c);
             bad(c);
+            ModConfig.water.colorOverrides = new String[0];
+            WaterColors.clearOverrides();
+            bop(c);
             ModConfig.water.colorOverrides = new String[0];
             WaterColors.clearOverrides();
             same(c, before, "with no overrides again");
@@ -180,6 +184,70 @@ public final class WaterColorOverridesSelfTest implements SelfTest {
         ModConfig.water.colorOverrides = list.clone(); // as Forge's config sync does: a new array, same entries
         c.eq(0x0F0F0F, Biomes.RIVER.getWaterColorMultiplier(), "the list read again");
         c.eq(bad.length - 1, logged.size() - loggedBefore, "and each bad entry logged only once");
+    }
+
+    // ---------------------------------------------------------------------------------------- Biomes O' Plenty
+
+    private static final boolean BOP_LOADED = net.minecraftforge.fml.common.Loader.isModLoaded("biomesoplenty");
+
+    /** BoP's table: only with BoP loaded, ahead of the derived color, behind every override. */
+    private static void bop(Check c) throws Exception {
+        Class<?> cls = Class.forName("com.exiledradio.updateaquaticbackport.water.BopWaterColors");
+        java.lang.reflect.Field f = cls.getDeclaredField("TABLE");
+        f.setAccessible(true);
+        Object[][] table = (Object[][]) f.get(null);
+        Map<String, int[]> rows = new HashMap<String, int[]>();
+        for (Object[] r : table) {
+            rows.put((String) r[0], new int[] {(Integer) r[1], (Integer) r[2]});
+        }
+        c.ok(rows.size() >= 40, "BoP table: " + rows.size() + " biomes");
+        c.ok(java.util.Arrays.equals(new int[] {0x62AF84, 0x0C211C}, rows.get("bayou")), "BoP table: bayou is modern BoP's");
+        c.ok(java.util.Arrays.equals(new int[] {0x43D5EE, 0x041F33}, rows.get("tropical_island")), "BoP table: tropical island is modern tropics'");
+        c.ok(java.util.Arrays.equals(new int[] {DEF, FOG}, rows.get("lavender_fields")), "BoP table: lavender fields is modern lavender field's");
+
+        if (!BOP_LOADED) {
+            // Without BoP the table is not asked: a biome under its name keeps the derived color.
+            c.eq(null, WaterColors.bopDefault("bayou"), "no BoP: no table");
+            Biome fakeBayou = fake("biomesoplenty", "bayou", 0x62AF84);
+            int derived = (0x62 * 0x3F / 255) << 16 | (0xAF * 0x76 / 255) << 8 | (0x84 * 0xE4 / 255);
+            c.eq(derived, fakeBayou.getWaterColorMultiplier(), "no BoP: biomesoplenty:bayou keeps the derived color");
+            c.eq(FOG, WaterColors.fog(fakeBayou), "no BoP: and the default fog");
+            return;
+        }
+
+        int found = 0;
+        for (Map.Entry<String, int[]> e : rows.entrySet()) {
+            Biome b = ForgeRegistries.BIOMES.getValue(new ResourceLocation("biomesoplenty", e.getKey()));
+            if (!c.ok(b != null, "BoP: biomesoplenty:" + e.getKey() + " registered")) {
+                continue;
+            }
+            found++;
+            if (b.getWaterColorMultiplier() != e.getValue()[0] || WaterColors.fog(b) != e.getValue()[1]) {
+                c.ok(false, "BoP: " + e.getKey() + " has " + Integer.toHexString(b.getWaterColorMultiplier()) + ","
+                        + Integer.toHexString(WaterColors.fog(b)));
+            }
+        }
+        c.eq(rows.size(), found, "BoP: every table biome registered");
+        Biome bayou = ForgeRegistries.BIOMES.getValue(new ResourceLocation("biomesoplenty:bayou"));
+        c.eq(0x62AF84, bayou.getWaterColorMultiplier(), "BoP: bayou water through the event");
+        c.eq(0x0C211C, WaterColors.fog(bayou), "BoP: bayou fog");
+        c.eq(0x43D5EE, ForgeRegistries.BIOMES.getValue(new ResourceLocation("biomesoplenty:tropical_island")).getWaterColorMultiplier(),
+                "BoP: tropical island water");
+        c.ok(ForgeRegistries.BIOMES.containsKey(new ResourceLocation("biomesoplenty:fen")) && WaterColors.bopDefault("fen") == null,
+                "BoP: fen (no modern counterpart) is not in the table");
+        c.ok(java.util.Arrays.equals(new int[] {0x62AF84, 0x0C211C}, WaterColors.bopDefault("bayou")), "BoP: bopDefault(bayou)");
+
+        ModConfig.water.colorOverrides = new String[] {"biomesoplenty:bayou=0x4C6559"};
+        c.eq(0x4C6559, bayou.getWaterColorMultiplier(), "BoP: a config override beats the table");
+        c.eq(0x0C211C, WaterColors.fog(bayou), "BoP: a fog left out falls to the table's");
+        ModConfig.water.colorOverrides = new String[] {"biomesoplenty:*=0x101010,0x202020"};
+        c.eq(0x101010, bayou.getWaterColorMultiplier(), "BoP: modid:* beats the table");
+        c.eq(0x202020, WaterColors.fog(bayou), "BoP: modid:* fog beats the table");
+        ModConfig.water.colorOverrides = new String[0];
+        WaterColors.override("biomesoplenty:bayou", 0x303030, -1);
+        c.eq(0x303030, bayou.getWaterColorMultiplier(), "BoP: a code override beats the table");
+        WaterColors.clearOverrides();
+        c.eq(0x62AF84, bayou.getWaterColorMultiplier(), "BoP: the table again with no overrides");
     }
 
     // ---------------------------------------------------------------------------------------- helpers
