@@ -5,6 +5,7 @@
 *   Schools of cod, salmon and tropical fish spread out a little more: as in 1.13, a fish swims to within a block of its school's leader instead of into it.
 *   **Water Color Overrides** (Water category): set any biome's water and underwater fog colors, e.g. `biomesoplenty:bayou=0x4C6559,0x232317`. `modid:*` covers every biome of a mod. Also from CraftTweaker (`mods.backport.WaterColors`) and code (`WaterColors.override`).
 *   **Biomes O' Plenty's biomes have their own water colors**, taken from modern BoP: greenish bayou and mangrove water, bright tropical water, purple mystic grove water and more (43 biomes). Water Color Overrides still win.
+*   **Ocean temperatures follow Biomes O' Plenty's climate** in its world type: warm and lukewarm oceans in hot zones, cold and frozen ones in cold zones, for every BoP temperature setting (latitude, small, medium or large zones, random). Before, they were placed by 1.13's own noise, so frozen oceans could sit next to savanna. Only new chunks change; vanilla worlds generate exactly as before.
 *   Fixed: the Strong Potion of the Turtle Master's tooltip read "Slowness potion.potency.5". 1.12.2 only names potency levels up to IV; V and VI now have their names in every language.
 *   Crawling is now shared with Village & Pillage Backport through Backport Core: with both installed, you crawl if either has crawling on. To stop crawling, turn it off in both (here: Crawling, or Swimming).
 *   Baby mob models now use Backport Core's shared model code. Nothing changes in game.

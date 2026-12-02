@@ -34,6 +34,9 @@ import java.util.Random;
  * ocean biomes are left as they are, and count as ocean (not land) for the coast rule. The block-scale map
  * is rebuilt from the result with vanilla's Voronoi zoom so the two always agree; if another mod has
  * replaced that layer with its own, its output is mixed the same way at block scale instead.
+ *
+ * <p>In Biomes O' Plenty's world type the temperature comes from BoP's climate instead of the noise
+ * ({@link BopClimate}), so oceans follow its latitude bands or zones.</p>
  */
 final class OceanLayers {
 
@@ -56,7 +59,11 @@ final class OceanLayers {
             return;
         }
         Ids ids = new Ids();
-        GenLayer temperature = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED), ZOOMS);
+        GenLayer temperature = BopClimate.temperature(layers[0], 0);
+        boolean bop = temperature != null;
+        if (!bop) {
+            temperature = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED), ZOOMS);
+        }
         Mix biomes = new Mix(MIX_SEED, layers[0], temperature, 1, ids);
         biomes.initWorldGenSeed(event.getSeed());
 
@@ -66,7 +73,10 @@ final class OceanLayers {
             replaced[1] = new GenLayerVoronoiZoom(10L, biomes);
         } else {
             // Somebody else's block-scale layer: mix at block scale, two zooms finer and four times wider.
-            GenLayer fine = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED), ZOOMS + 2);
+            GenLayer fine = bop ? BopClimate.temperature(layers[0], 2) : null;
+            if (fine == null) {
+                fine = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED), ZOOMS + 2);
+            }
             replaced[1] = new Mix(MIX_SEED, layers[1], fine, 4, ids);
         }
         replaced[1].initWorldGenSeed(event.getSeed());
