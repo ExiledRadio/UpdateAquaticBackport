@@ -62,6 +62,7 @@ public final class OceanSelfTest implements SelfTest {
             return;
         }
         registration(c);
+        com.exiledradio.updateaquaticbackport.ocean.OceanWeightChecks.run(c);
         oldChunks(c, world);
         Map<Biome, BlockPos> found = biomeMap(c, world);
         hooks(c, world);

@@ -34,6 +34,11 @@ import java.util.Random;
  * ocean biomes are left as they are, and count as ocean (not land) for the coast rule. The block-scale map
  * is rebuilt from the result with vanilla's Voronoi zoom so the two always agree; if another mod has
  * replaced that layer with its own, its output is mixed the same way at block scale instead.
+ *
+ * <h2>Biome weights</h2>
+ * Backport Core's {@code biomes.weights} lines for the seven biomes move the temperature thresholds
+ * ({@link OceanWeights}): shallow cells read one set, deep cells another. With every weight at 1 there is one
+ * temperature map with 1.13's thresholds, exactly as before.
  */
 final class OceanLayers {
 
@@ -56,8 +61,12 @@ final class OceanLayers {
             return;
         }
         Ids ids = new Ids();
-        GenLayer temperature = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED), ZOOMS);
-        Mix biomes = new Mix(MIX_SEED, layers[0], temperature, 1, ids);
+        double[] shallow = OceanWeights.shallow();
+        double[] deep = OceanWeights.deep();
+        boolean one = java.util.Arrays.equals(shallow, deep);
+        GenLayer temperature = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, shallow), ZOOMS);
+        GenLayer deepTemperature = one ? temperature : GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, deep), ZOOMS);
+        Mix biomes = new Mix(MIX_SEED, layers[0], temperature, deepTemperature, 1, ids);
         biomes.initWorldGenSeed(event.getSeed());
 
         GenLayer[] replaced = layers.clone();
@@ -66,8 +75,9 @@ final class OceanLayers {
             replaced[1] = new GenLayerVoronoiZoom(10L, biomes);
         } else {
             // Somebody else's block-scale layer: mix at block scale, two zooms finer and four times wider.
-            GenLayer fine = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED), ZOOMS + 2);
-            replaced[1] = new Mix(MIX_SEED, layers[1], fine, 4, ids);
+            GenLayer fine = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, shallow), ZOOMS + 2);
+            GenLayer deepFine = one ? fine : GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, deep), ZOOMS + 2);
+            replaced[1] = new Mix(MIX_SEED, layers[1], fine, deepFine, 4, ids);
         }
         replaced[1].initWorldGenSeed(event.getSeed());
         if (replaced.length > 2 && layers[2] == layers[0]) {
@@ -140,13 +150,23 @@ final class OceanLayers {
         }
     }
 
-    /** 1.14.4's OceanLayer: the temperature of each 256-block cell, from improved noise seeded by the world seed. */
+    /**
+     * 1.14.4's OceanLayer: the temperature of each 256-block cell, from improved noise seeded by the world seed; under
+     * biome weights other than 1, at {@link OceanWeights}' thresholds.
+     */
     static final class Temperature extends GenLayer {
 
         private ImprovedNoise noise = new ImprovedNoise(new Random(0L));
+        /** Warm, lukewarm, cold and frozen thresholds, or null for 1.13's. */
+        private final double[] thresholds;
 
         Temperature(long seed) {
+            this(seed, null);
+        }
+
+        Temperature(long seed, double[] thresholds) {
             super(seed);
+            this.thresholds = thresholds;
         }
 
         @Override
@@ -160,7 +180,8 @@ final class OceanLayers {
             int[] out = IntCache.getIntCache(areaWidth * areaHeight);
             for (int z = 0; z < areaHeight; z++) {
                 for (int x = 0; x < areaWidth; x++) {
-                    out[x + z * areaWidth] = classify(this.noise.sample((areaX + x) / 8.0D, (areaY + z) / 8.0D, 0.0D));
+                    double t = this.noise.sample((areaX + x) / 8.0D, (areaY + z) / 8.0D, 0.0D);
+                    out[x + z * areaWidth] = this.thresholds == null ? classify(t) : classify(t, this.thresholds);
                 }
             }
             return out;
@@ -178,19 +199,40 @@ final class OceanLayers {
             }
             return t < -0.2D ? COLD : NORMAL;
         }
+
+        /** {@link #classify(double)} at other thresholds: warm, lukewarm, cold, frozen. */
+        static int classify(double t, double[] th) {
+            if (t > th[0]) {
+                return WARM;
+            }
+            if (t > th[1]) {
+                return LUKEWARM;
+            }
+            if (t < th[3]) {
+                return FROZEN;
+            }
+            return t < th[2] ? COLD : NORMAL;
+        }
     }
 
     /** 1.14.4's MixOceansLayer over a finished map; {@code scale} 1 at the 4-block map, 4 at block scale. */
     static final class Mix extends GenLayer {
 
         private final GenLayer temperature;
+        /** The deep cells' temperatures: the same layer as {@link #temperature} unless the biome weights differ. */
+        private final GenLayer deepTemperature;
         private final int scale;
         private final Ids ids;
 
         Mix(long seed, GenLayer biomes, GenLayer temperature, int scale, Ids ids) {
+            this(seed, biomes, temperature, temperature, scale, ids);
+        }
+
+        Mix(long seed, GenLayer biomes, GenLayer temperature, GenLayer deepTemperature, int scale, Ids ids) {
             super(seed);
             this.parent = biomes;
             this.temperature = temperature;
+            this.deepTemperature = deepTemperature;
             this.scale = scale;
             this.ids = ids;
         }
@@ -199,6 +241,9 @@ final class OceanLayers {
         public void initWorldGenSeed(long seed) {
             super.initWorldGenSeed(seed);
             this.temperature.initWorldGenSeed(seed);
+            if (this.deepTemperature != this.temperature) {
+                this.deepTemperature.initWorldGenSeed(seed);
+            }
         }
 
         @Override
@@ -208,6 +253,8 @@ final class OceanLayers {
             int wide = areaWidth + 2 * reach;
             int[] land = this.parent.getInts(areaX - reach, areaY - reach, wide, areaHeight + 2 * reach);
             int[] temps = this.temperature.getInts(areaX, areaY, areaWidth, areaHeight);
+            int[] deepTemps = this.deepTemperature == this.temperature ? temps
+                    : this.deepTemperature.getInts(areaX, areaY, areaWidth, areaHeight);
             int[] out = IntCache.getIntCache(areaWidth * areaHeight);
             for (int z = 0; z < areaHeight; z++) {
                 for (int x = 0; x < areaWidth; x++) {
@@ -217,7 +264,7 @@ final class OceanLayers {
                         out[x + z * areaWidth] = id;
                         continue;
                     }
-                    int t = temps[x + z * areaWidth];
+                    int t = kind == 3 ? deepTemps[x + z * areaWidth] : temps[x + z * areaWidth];
                     boolean nearLand = false;
                     if (t == WARM || t == FROZEN) {
                         for (int dx = -reach; dx <= reach && !nearLand; dx += step) {

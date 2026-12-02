@@ -1,5 +1,6 @@
 package com.exiledradio.updateaquaticbackport;
 
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
 import com.exiledradio.updateaquaticbackport.common.Content;
 import com.exiledradio.updateaquaticbackport.network.NetworkHandler;
 
@@ -42,6 +43,19 @@ public final class UpdateAquaticBackport {
     public static final String VERSION = "@VERSION@";
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
+
+    /**
+     * How often each ocean biome generates: its line in Backport Core's {@code biomes.weights} list (Core 1.6.0), set on
+     * Core's Biome Weights page. Each weight moves the temperature thresholds of 1.13's ocean layer (see OceanWeights).
+     */
+    public static final BiomeWeights BIOME_WEIGHTS = BiomeWeights.of(MOD_ID)
+            .register("warm_ocean", 1.0D, "updateaquaticbackport:brain_coral_block")
+            .register("lukewarm_ocean", 1.0D, "updateaquaticbackport:tropical_fish_bucket")
+            .register("deep_lukewarm_ocean", 1.0D, "updateaquaticbackport:pufferfish_bucket")
+            .register("cold_ocean", 1.0D, "updateaquaticbackport:salmon_bucket")
+            .register("deep_cold_ocean", 1.0D, "updateaquaticbackport:cod_bucket")
+            .register("frozen_ocean", 1.0D, "minecraft:ice")
+            .register("deep_frozen_ocean", 1.0D, "minecraft:packed_ice");
 
     @Mod.Instance(MOD_ID)
     public static UpdateAquaticBackport instance;
