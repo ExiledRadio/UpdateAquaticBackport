@@ -40,7 +40,7 @@ Dolphins leap out of the water, toss dropped items around and chase your boat. S
 
 ![Dolphins leaping beside a boat](https://media.forgecdn.net/attachments/2315/393/ua-dolphins-boat-jpg.jpg)
 
-![Dolphins leaping beside a boat](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/update-aquatic/ua-dolphins-leaping.gif)
+![Dolphins leaping beside a boat](https://media.forgecdn.net/attachments/description/1788248/description_deef9eac-a07c-45bb-8ddb-48f01599067c.gif)
 
 ## The drowned and phantoms
 
@@ -50,7 +50,7 @@ The trident stabs and throws. It takes Loyalty, Riptide, Impaling and Channeling
 
 ![A player launched by a Riptide trident in the rain](https://media.forgecdn.net/attachments/2315/395/ua-riptide-rain-jpg.jpg)
 
-![Riptide launching a player in the rain](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/update-aquatic/ua-riptide-rain.gif)
+![Riptide launching a player in the rain](https://media.forgecdn.net/attachments/description/1788248/description_8b2f0a08-a946-4578-a802-d1ff47527b0e.gif)
 
 Skip three nights of sleep and phantoms come for you. Their membrane repairs elytra and brews Slow Falling.
 
@@ -64,7 +64,7 @@ Eight nautilus shells around a heart of the sea make a conduit. Frame it in pris
 
 ![An active conduit in its prismarine frame](https://media.forgecdn.net/attachments/2315/397/ua-conduit-active-jpg.jpg)
 
-![A conduit switching on](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/update-aquatic/ua-conduit-switching-on.gif)
+![A conduit switching on](https://media.forgecdn.net/attachments/description/1788248/description_781772ae-9952-47d7-a9d5-0c1016d7a24b.gif)
 
 ## Swimming
 
@@ -74,9 +74,9 @@ Sprint under water to swim. You lie flat and fit through gaps one block tall. Wh
 
 Soul sand under water makes a bubble column that carries you up. A magma block makes a whirlpool that pulls you down, and it sinks boats.
 
-![A bubble column carrying a player up](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/update-aquatic/ua-bubble-column-lift.gif)
+![A bubble column carrying a player up](https://media.forgecdn.net/attachments/description/1788248/description_352ced29-4e31-4cc5-8143-7967d6764c80.gif)
 
-![A whirlpool pulling a boat down](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/update-aquatic/ua-whirlpool-boat.gif)
+![A whirlpool pulling a boat down](https://media.forgecdn.net/attachments/description/1788248/description_de86ab4c-fd46-4bc7-8972-961c1abd16c6.gif)
 
 ## Everything else
 
