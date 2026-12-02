@@ -1,7 +1,4 @@
 # 1.4.0
-*   Baby mob models now use Backport Core's shared model code. Nothing changes in game.
-Needs Backport Core 1.6.0 or newer.
-# 1.3.2
 
 *   Less lag generating new chunks: looking for magma and soul sand to start bubble columns skips the parts of a chunk that have none. Worlds generate exactly as before.
 *   `/give` answers with current Java's messages ("Gave 5 [Stone] to Steve"), with one message for `@a`, and "Can't give more than 6400 of [Stone]" past the limit.
@@ -10,6 +7,7 @@ Needs Backport Core 1.6.0 or newer.
 *   **Biomes O' Plenty's biomes have their own water colors**, taken from modern BoP: greenish bayou and mangrove water, bright tropical water, purple mystic grove water and more (43 biomes). Water Color Overrides still win.
 *   Fixed: the Strong Potion of the Turtle Master's tooltip read "Slowness potion.potency.5". 1.12.2 only names potency levels up to IV; V and VI now have their names in every language.
 *   Crawling is now shared with Village & Pillage Backport through Backport Core: with both installed, you crawl if either has crawling on. To stop crawling, turn it off in both (here: Crawling, or Swimming).
+*   Baby mob models now use Backport Core's shared model code. Nothing changes in game.
 *   For mod authors: the composter hand-over now uses Backport Core's shared code instead of a copy of it. Nothing changes in game.
 
 Needs Backport Core 1.6.0 or newer.
