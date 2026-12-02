@@ -38,7 +38,7 @@ final class OceanWeights {
         return thresholds(weight("warm_ocean"), weight("deep_lukewarm_ocean"), weight("deep_cold_ocean"), weight("deep_frozen_ocean"));
     }
 
-    private static double weight(String biome) {
+    static double weight(String biome) {
         return UpdateAquaticBackport.BIOME_WEIGHTS.get(biome);
     }
 
@@ -77,7 +77,7 @@ final class OceanWeights {
     }
 
     /** @return the share of values at or below v, between the quantiles around it */
-    private static double rank(double[] q, double v) {
+    static double rank(double[] q, double v) {
         int m = q.length - 1;
         if (v <= q[0]) {
             return 0.0D;
