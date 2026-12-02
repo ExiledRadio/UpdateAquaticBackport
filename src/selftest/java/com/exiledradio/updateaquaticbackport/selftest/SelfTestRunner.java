@@ -55,6 +55,7 @@ public final class SelfTestRunner {
             new ConduitSelfTest(),
             new BubbleSelfTest(),
             new OceanSelfTest(),
+            new BopOceanSelfTest(),
             new BlocksSelfTest(),
             new WaterSelfTest(),
             new WaterColorOverridesSelfTest(),

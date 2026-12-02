@@ -34,7 +34,7 @@ No other top-level classes. There is no `PatchCheck`, `BiomeWeights`, `ConfigMig
 | `trident` | Trident and its enchantments, drowned | 1.13 |
 | `conduit` | Conduit and Conduit Power | 1.13 |
 | `structure` | Shipwrecks, ocean ruins, buried treasure and its map | 1.13 |
-| `ocean` | Ocean biomes, icebergs, ocean terrain and monuments, underwater carvers | 1.13 |
+| `ocean` | Ocean biomes (temperatures from 1.13's noise, or Biomes O' Plenty's climate in its world type: `BopClimate`), icebergs, ocean terrain and monuments, underwater carvers | 1.13 |
 | `bubble` | Bubble columns, boat rocking | 1.13 |
 | `blocks` | Prismarine stairs and slabs, carved pumpkin, wood blocks, undyed shulker box, placement rules | 1.13 |
 | `mobs` | Mob changes: undead sink, squid ink, polar bears on ice, parrots, skeleton horses | 1.13 |

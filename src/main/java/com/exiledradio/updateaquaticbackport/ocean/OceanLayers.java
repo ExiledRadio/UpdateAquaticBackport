@@ -39,6 +39,10 @@ import java.util.Random;
  * Backport Core's {@code biomes.weights} lines for the seven biomes move the temperature thresholds
  * ({@link OceanWeights}): shallow cells read one set, deep cells another. With every weight at 1 there is one
  * temperature map with 1.13's thresholds, exactly as before.
+ *
+ * <p>In Biomes O' Plenty's world type the temperature comes from BoP's climate instead of the noise
+ * ({@link BopClimate}), so oceans follow its latitude bands or zones. BoP's climate has no
+ * noise thresholds, so the biome weights leave its oceans alone.</p>
  */
 final class OceanLayers {
 
@@ -61,10 +65,15 @@ final class OceanLayers {
             return;
         }
         Ids ids = new Ids();
+        GenLayer temperature = BopClimate.temperature(layers[0], 0);
+        boolean bop = temperature != null;
         double[] shallow = OceanWeights.shallow();
         double[] deep = OceanWeights.deep();
-        boolean one = java.util.Arrays.equals(shallow, deep);
-        GenLayer temperature = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, shallow), ZOOMS);
+        // One temperature map for both depths under BoP's climate or with every weight at 1.
+        boolean one = bop || java.util.Arrays.equals(shallow, deep);
+        if (!bop) {
+            temperature = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, shallow), ZOOMS);
+        }
         GenLayer deepTemperature = one ? temperature : GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, deep), ZOOMS);
         Mix biomes = new Mix(MIX_SEED, layers[0], temperature, deepTemperature, 1, ids);
         biomes.initWorldGenSeed(event.getSeed());
@@ -75,8 +84,13 @@ final class OceanLayers {
             replaced[1] = new GenLayerVoronoiZoom(10L, biomes);
         } else {
             // Somebody else's block-scale layer: mix at block scale, two zooms finer and four times wider.
-            GenLayer fine = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, shallow), ZOOMS + 2);
-            GenLayer deepFine = one ? fine : GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, deep), ZOOMS + 2);
+            GenLayer fine = bop ? BopClimate.temperature(layers[0], 2) : null;
+            boolean bopFine = fine != null;
+            if (!bopFine) {
+                fine = GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, shallow), ZOOMS + 2);
+            }
+            GenLayer deepFine = bopFine || java.util.Arrays.equals(shallow, deep) ? fine
+                    : GenLayerZoom.magnify(ZOOM_SEED, new Temperature(TEMPERATURE_SEED, deep), ZOOMS + 2);
             replaced[1] = new Mix(MIX_SEED, layers[1], fine, deepFine, 4, ids);
         }
         replaced[1].initWorldGenSeed(event.getSeed());
