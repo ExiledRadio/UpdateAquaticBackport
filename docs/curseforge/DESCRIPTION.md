@@ -38,8 +38,6 @@ Turtles nest on the beach they hatched on. Feed two of them seagrass and one lay
 
 Dolphins leap out of the water, toss dropped items around and chase your boat. Swim beside one for extra speed. Feed one raw fish and it leads you to a shipwreck or a ruin.
 
-![Dolphins leaping beside a boat](https://media.forgecdn.net/attachments/2315/393/ua-dolphins-boat-jpg.jpg)
-
 ![Dolphins leaping beside a boat](https://media.forgecdn.net/attachments/description/1788248/description_deef9eac-a07c-45bb-8ddb-48f01599067c.gif)
 
 ## The drowned and phantoms
@@ -47,8 +45,6 @@ Dolphins leap out of the water, toss dropped items around and chase your boat. S
 Drowned walk the sea floor and come ashore at night. Some carry a trident, and that is the only way to get one. A zombie left under water turns into a drowned.
 
 The trident stabs and throws. It takes Loyalty, Riptide, Impaling and Channeling.
-
-![A player launched by a Riptide trident in the rain](https://media.forgecdn.net/attachments/2315/395/ua-riptide-rain-jpg.jpg)
 
 ![Riptide launching a player in the rain](https://media.forgecdn.net/attachments/description/1788248/description_8b2f0a08-a946-4578-a802-d1ff47527b0e.gif)
 
