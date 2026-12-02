@@ -41,7 +41,8 @@ import java.util.Random;
  * Kelp: as 1.14.4's {@code KelpFeature} and {@code TOP_SOLID_HEIGHTMAP_NOISE_BIASED} placement - the
  * number of tries is {@code ceil(noise(x/80, z/80) * ratio)}, so kelp comes in forests with bare floor
  * between; each try grows a column of 1-11 from the ocean floor that stops below the surface. Seagrass:
- * as {@code SeaGrassFeature}, scattered within 8 blocks of the chunk's center. Positions stay inside the
+ * as {@code SeaGrassFeature}, each try at its own spot anywhere in the chunk, as today's game spreads it ({@code count}
+ * then {@code in_square}). (1.14.4's single spread of 8 around one point clustered it on chunk corners.) Positions stay inside the
  * area vanilla decorates (the chunk offset by 8), so nothing generates into an unloaded neighbor.
  *
  * <p>Not in a world whose generator runs today's generation ({@link ModernWorlds}: Caves &amp; Cliffs Backport's 1.18
@@ -112,8 +113,8 @@ public final class KelpGenerator implements IWorldGenerator {
             }
         }
         for (int i = 0; i < seagrass; i++) {
-            int x = center.getX() + 8 + random.nextInt(8) - random.nextInt(8);
-            int z = center.getZ() + 8 + random.nextInt(8) - random.nextInt(8);
+            int x = center.getX() + random.nextInt(16);
+            int z = center.getZ() + random.nextInt(16);
             seagrassAt(world, oceanFloor(world, x, z), random, tall);
         }
     }

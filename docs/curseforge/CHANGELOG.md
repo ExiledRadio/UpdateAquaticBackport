@@ -1,5 +1,6 @@
 # 1.4.0
 
+*   Fixed: seagrass bunched up along chunk edges and corners, leaving a grid on the sea and river floors. It now spreads evenly across each chunk, as in today's game. Only new chunks change.
 *   Less lag generating new chunks: looking for magma and soul sand to start bubble columns skips the parts of a chunk that have none. Worlds generate exactly as before.
 *   `/give` answers with current Java's messages ("Gave 5 [Stone] to Steve"), with one message for `@a`, and "Can't give more than 6400 of [Stone]" past the limit.
 *   Schools of cod, salmon and tropical fish spread out a little more: as in 1.13, a fish swims to within a block of its school's leader instead of into it.
