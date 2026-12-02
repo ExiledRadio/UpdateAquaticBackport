@@ -1,19 +1,18 @@
 # 1.4.0
 
-*   Fixed: seagrass bunched up along chunk edges and corners, leaving a grid on the sea and river floors. It now spreads evenly across each chunk, as in today's game. Only new chunks change.
-*   Fixed: seagrass and kelp showed on maps as light specks across the sea. Maps now count them as water, as today's game does.
-*   Less lag generating new chunks: looking for magma and soul sand to start bubble columns skips the parts of a chunk that have none. Worlds generate exactly as before.
-*   `/give` answers with current Java's messages ("Gave 5 [Stone] to Steve"), with one message for `@a`, and "Can't give more than 6400 of [Stone]" past the limit.
-*   Schools of cod, salmon and tropical fish spread out a little more: as in 1.13, a fish swims to within a block of its school's leader instead of into it.
-*   **Water Color Overrides** (Water category): set any biome's water and underwater fog colors, e.g. `biomesoplenty:bayou=0x4C6559,0x232317`. `modid:*` covers every biome of a mod. Also from CraftTweaker (`mods.backport.WaterColors`) and code (`WaterColors.override`).
-*   **Biomes O' Plenty's biomes have their own water colors**, taken from modern BoP: greenish bayou and mangrove water, bright tropical water, purple mystic grove water and more (43 biomes). Water Color Overrides still win.
-*   **The ocean biomes are in Backport Core's Biome Weights settings** (the settings screen's Family page): warm, lukewarm, deep lukewarm, cold, deep cold, frozen and deep frozen ocean. A weight grows or shrinks that ocean along the temperature map, and normal ocean takes up the difference. At 1 (the default) oceans generate exactly as before.
-*   **Ocean temperatures follow Biomes O' Plenty's climate** in its world type: warm and lukewarm oceans in hot zones, cold and frozen ones in cold zones, for every BoP temperature setting (latitude, small, medium or large zones, random). Before, they were placed by 1.13's own noise, so frozen oceans could sit next to savanna. Only new chunks change; vanilla worlds generate exactly as before.
-*   **The ocean weights work in Biomes O' Plenty's world type too.** A weight grows or shrinks that ocean along BoP's climate, so warm oceans still sit in hot zones and latitude bands stay bands. At 1 (the default) BoP oceans generate exactly as before.
-*   Fixed: the Strong Potion of the Turtle Master's tooltip read "Slowness potion.potency.5". 1.12.2 only names potency levels up to IV; V and VI now have their names in every language.
-*   Crawling is now shared with Village & Pillage Backport through Backport Core: with both installed, you crawl if either has crawling on. To stop crawling, turn it off in both (here: Crawling, or Swimming).
-*   Baby mob models now use Backport Core's shared model code. Nothing changes in game.
-*   For mod authors: the composter hand-over now uses Backport Core's shared code instead of a copy of it. Nothing changes in game.
+*   **Ocean biome weights**: warm, lukewarm, cold, frozen and the deep oceans are in the Biome Weights section at the bottom of Backport Core's Family page, or `biomes.weights` in `config/backportcore.cfg`. Normal ocean takes up the difference. Works in Biomes O' Plenty's world type too.
+*   **Ocean temperatures follow Biomes O' Plenty's climate** in its world type: warm oceans in hot zones, frozen ones in cold zones. Only new chunks change.
+*   **Biomes O' Plenty water colors**: 43 BoP biomes get modern BoP's water and fog colors.
+*   **Water Color Overrides** (Water category): set any biome's water and underwater fog colors, such as `biomesoplenty:bayou=0x4C6559,0x232317`. `modid:*` covers a whole mod. Also from CraftTweaker (`mods.backport.WaterColors`).
+*   `/give` uses current Java's messages and its 100-stack limit message.
+*   Fish in a school stop a block short of their leader, so schools spread out.
+*   Crawling is shared with Village & Pillage Backport: you crawl if either mod has it on.
+*   Fixed: seagrass bunched along chunk edges, leaving a grid on sea floors. Only new chunks change.
+*   Fixed: seagrass, kelp, coral and bubble columns showed on maps as light specks. Maps now count them as water.
+*   Fixed: the Strong Potion of the Turtle Master's tooltip read "Slowness potion.potency.5".
+*   Less lag generating chunks: the bubble column check skips chunk sections with no magma or soul sand.
+*   The jar is now named `Backport-UpdateAquatic-1.4.0.jar`. If you install by hand, delete the old `UpdateAquaticBackport-*.jar` first, or Forge stops with a duplicate mod error.
+*   For mod authors: baby models and the composter hand-over use Backport Core's shared code.
 
 Needs Backport Core 1.6.0 or newer.
 
