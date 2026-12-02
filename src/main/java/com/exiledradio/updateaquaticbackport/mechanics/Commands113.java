@@ -8,6 +8,7 @@ import net.minecraft.command.ICommandSender;
 import net.minecraft.command.WrongUsageException;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -77,9 +78,8 @@ public final class Commands113 {
             if (args.length < 2) {
                 throw new WrongUsageException("commands.give.usage");
             }
-            EntityPlayer player = getPlayer(server, sender, args[0]);
+            List<EntityPlayerMP> players = getPlayers(server, sender, args[0]);
             Item item = getItemByText(sender, args[1]);
-            int count = args.length >= 3 ? parseInt(args[2], 1, limit(item)) : 1;
             int meta = args.length >= 4 ? parseInt(args[3]) : 0;
             NBTTagCompound tag = null;
             if (args.length >= 5) {
@@ -89,13 +89,28 @@ public final class Commands113 {
                     throw new CommandException("commands.give.tagError", e.getMessage());
                 }
             }
-            int given = giveTo(player, item, count, meta, tag);
-            sender.setCommandStat(CommandResultStats.Type.AFFECTED_ITEMS, given);
             ItemStack shown = new ItemStack(item, 1, meta);
             if (tag != null) {
                 shown.setTagCompound(tag.copy());
             }
-            notifyCommandListener(sender, this, "commands.give.success", shown.getTextComponent(), count, player.getName());
+            int count = checkCount(shown, args.length >= 3 ? parseInt(args[2], 1) : 1);
+            int given = 0;
+            for (EntityPlayer player : players) {
+                given += giveTo(player, item, count, meta, tag);
+            }
+            sender.setCommandStat(CommandResultStats.Type.AFFECTED_ITEMS, given);
+            // 26.3's (and 1.13's) one message for every target: "Gave %s %s to %s" or "... to %s players".
+            if (players.size() == 1) {
+                notifyCommandListener(sender, this, "commands.give.success.single", count, shown.getTextComponent(), players.get(0).getDisplayName());
+            } else {
+                notifyCommandListener(sender, this, "commands.give.success.multiple", count, shown.getTextComponent(), players.size());
+            }
+        }
+
+        /** None: 26.3's {@code EntityArgument.players()} gives to every match in one run (one message). */
+        @Override
+        public boolean isUsernameIndex(String[] args, int index) {
+            return false;
         }
 
         /** 1.13's {@code giveItem} for one player: stacks of at most the item's size. @return the items that went in */
@@ -130,6 +145,14 @@ public final class Commands113 {
                 }
             }
             return given;
+        }
+
+        /** 26.3's {@code GiveCommand} limit: "Can't give more than %s of %s". @return the count */
+        public static int checkCount(ItemStack shown, int count) throws CommandException {
+            if (count > limit(shown.getItem())) {
+                throw new CommandException("commands.give.failed.toomanyitems", limit(shown.getItem()), shown.getTextComponent());
+            }
+            return count;
         }
 
         /** Current Java's limit: 100 stacks. */

@@ -1,6 +1,7 @@
 # 1.4.0
 
 *   Less lag generating new chunks: looking for magma and soul sand to start bubble columns skips the parts of a chunk that have none. Worlds generate exactly as before.
+*   `/give` answers with current Java's messages ("Gave 5 [Stone] to Steve"), with one message for `@a`, and "Can't give more than 6400 of [Stone]" past the limit.
 *   Schools of cod, salmon and tropical fish spread out a little more: as in 1.13, a fish swims to within a block of its school's leader instead of into it.
 *   **Water Color Overrides** (Water category): set any biome's water and underwater fog colors, e.g. `biomesoplenty:bayou=0x4C6559,0x232317`. `modid:*` covers every biome of a mod. Also from CraftTweaker (`mods.backport.WaterColors`) and code (`WaterColors.override`).
 *   **Biomes O' Plenty's biomes have their own water colors**, taken from modern BoP: greenish bayou and mangrove water, bright tropical water, purple mystic grove water and more (43 biomes). Water Color Overrides still win.

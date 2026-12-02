@@ -455,3 +455,8 @@ config.updateaquaticbackport.mechanics.creativeSearchSelect.tooltip=Clicking an 
 # Strong Turtle Master is Slowness VI; 1.12.2 names potency only up to IV (current Java's names)
 potion.potency.4=V
 potion.potency.5=VI
+
+# 1.4.0: 26.3's /give messages (mechanics/Commands113.Give).
+commands.give.success.single=Gave %s %s to %s
+commands.give.success.multiple=Gave %s %s to %s players
+commands.give.failed.toomanyitems=Can't give more than %s of %s

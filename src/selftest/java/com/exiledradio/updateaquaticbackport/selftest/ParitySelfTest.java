@@ -564,6 +564,14 @@ public final class ParitySelfTest implements SelfTest {
         }
         c.ok(pearls == 40 && stacks == 3, "/give 40 ender pearls gives 16 + 16 + 8: " + pearls + " in " + stacks);
         c.eq(1600, Commands113.Give.limit(Items.ENDER_PEARL), "up to 100 stacks of ender pearls");
+        String key = "";
+        try {
+            Commands113.Give.checkCount(new ItemStack(Items.ENDER_PEARL), 1601);
+        } catch (net.minecraft.command.CommandException e) {
+            key = e.getMessage();
+        }
+        c.eq("commands.give.failed.toomanyitems", key, "/give 1601 ender pearls: 26.3's \"Can't give more than 1600\"");
+        c.ok(!new Commands113.Give().isUsernameIndex(new String[] {"@a", "minecraft:stone"}, 0), "/give @a runs once, with one message (26.3)");
     }
 
     // ------------------------------------------------------------------------------- turtle egg events
