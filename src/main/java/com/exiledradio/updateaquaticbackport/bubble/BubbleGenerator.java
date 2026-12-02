@@ -57,16 +57,29 @@ public final class BubbleGenerator implements IWorldGenerator {
         for (int i = 0; i < slots.length; i++) {
             slots[i] = WorldHeights.storageIndex(world, minY + (i << 4));
         }
+        // The area covers four chunks. Per chunk, which sections can hold a base at all (their palette has soul
+        // sand or magma): every block of every section was read, 0.6% of the server thread flying into new chunks
+        // (2026-12-01 Spark profile), and the chunk was looked up for each column. Same blocks, same order.
+        Chunk chunk = null;
+        boolean[] mayHold = null;
         for (int x = x0; x < x0 + 16; x++) {
             for (int z = z0; z < z0 + 16; z++) {
-                Chunk chunk = world.getChunk(x >> 4, z >> 4);
+                if (chunk == null || chunk.x != x >> 4 || chunk.z != z >> 4) {
+                    chunk = world.getChunk(x >> 4, z >> 4);
+                    mayHold = new boolean[slots.length];
+                    ExtendedBlockStorage[] sections = chunk.getBlockStorageArray();
+                    for (int si = 0; si < slots.length; si++) {
+                        int s = slots[si];
+                        ExtendedBlockStorage section = s < 0 || s >= sections.length ? null : sections[s];
+                        mayHold[si] = section != Chunk.NULL_BLOCK_STORAGE && !section.isEmpty() && SectionPalettes.mayHoldBase(section);
+                    }
+                }
                 ExtendedBlockStorage[] sections = chunk.getBlockStorageArray();
                 for (int sy = minY, si = 0; sy < maxY; sy += 16, si++) {
-                    int s = slots[si];
-                    ExtendedBlockStorage section = s < 0 || s >= sections.length ? null : sections[s];
-                    if (section == Chunk.NULL_BLOCK_STORAGE || section.isEmpty()) {
+                    if (!mayHold[si]) {
                         continue;
                     }
+                    ExtendedBlockStorage section = sections[slots[si]];
                     for (int y = 0; y < 16; y++) {
                         IBlockState state = section.get(x & 15, y, z & 15);
                         if (!BubbleColumns.isBase(state.getBlock())) {
