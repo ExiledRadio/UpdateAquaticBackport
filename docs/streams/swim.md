@@ -34,7 +34,7 @@ sprint and input rules.
 
 ## How it works
 
-*   **When a player swims** (`SwimRules`, Backport Core's `PoseRules`): 1.14.4's `Entity.updateSwimming` and
+*   **When a player swims** (Backport Core's `pose.Swimming` since Core 1.6.0, switched on by `PoseRules.enableSwimming`; `SwimRules` before): 1.14.4's `Entity.updateSwimming` and
     `PlayerEntity.isSwimming`. A player who is sprinting with their eyes under water starts swimming (eyes
     under: 1.12.2's `isInsideOfMaterial(WATER)`, which Fluidlogged API extends to water held in other
     blocks); a swimmer keeps swimming while sprinting anywhere in water; never flying, riding or spectating.
@@ -48,7 +48,7 @@ sprint and input rules.
     the eyes at 0.4 (sneaking too), set right there, so the next tick's movement, collisions, suffocation
     check and the server's movement check all use that box. Back to standing or sneaking only when that box
     fits, as 1.12.2's own `updateSize` grows a player.
-*   **Swim motion** (`SwimMovement`, Backport Core's `PlayerMovement`, called from inside
+*   **Swim motion** (Backport Core's `pose.SwimMovement` since Core 1.6.0, a `PlayerMovement`, called from inside
     `EntityLivingBase.travel` by its patch P1), 1.14.4's numbers: before moving, a swimmer's vertical motion
     eases toward the look's (`motionY += (lookY - motionY) * k`, k 0.085 looking more than a little down,
     else 0.06) unless they look up at nothing but air above their head without jumping; a sprinter in water
@@ -56,7 +56,7 @@ sprint and input rules.
     dolphin stream, which sets 0.96, as 1.14 does); the pull in water is 0.005 instead of 0.02 and none
     while sprinting; with Slow Falling, while sinking, 0.01 / 16, and a slow sinker settles at -0.003 as in
     1.14.
-*   **Sprint rules** (`client/SwimClient.beforeMove`, through patch P2, after vanilla's sprint checks and
+*   **Sprint rules** (Backport Core's `pose.client.SwimmingClient.beforeMove` since Core 1.6.0, through patch P2, after vanilla's sprint checks and
     before the player moves): the sprint is decided again by 1.14.4's `ClientPlayerEntity.livingTick` from
     the state the tick began with (captured at `InputUpdateEvent`, plus the last tick's input): a sprint can
     start with `onGround || canSwim`; under water any forward input counts (`> 1e-5`, on land `>= 0.8`); the
@@ -66,7 +66,7 @@ sprint and input rules.
     abilities sent again). Sneaking in water adds 1.14.4's `-0.04 x swim speed`. Fluidlogged API stops every
     sprint in water at the start of the flight check (unless one other swimming mod is installed); this
     runs after it, so the 1.14 rules win.
-*   **Input** (`client/SwimClient`, `InputUpdateEvent`): 1.14 slows by pose, 1.12.2 by the sneak key. So
+*   **Input** (Backport Core's `pose.client.SwimmingClient` since Core 1.6.0, `InputUpdateEvent`): 1.14 slows by pose, 1.12.2 by the sneak key. So
     crawling without sneak is slowed x 0.3, and swimming with sneak held is not (the 0.3 is undone).
 *   **The server's switches** (`SwimContent`, packet 75): sent at login and after a config screen change in a
     game this client hosts; a client uses them while connected and its own after it leaves. The server

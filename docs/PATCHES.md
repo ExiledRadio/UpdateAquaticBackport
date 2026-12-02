@@ -281,7 +281,9 @@ on is shared family code in Backport Core 1.1.0, which has its own coremod in it
 (`EntityLivingBase.travel`), the client sprint rules (`EntityPlayerSP.onLivingUpdate`), the biped swim
 stroke (`ModelBiped.setRotationAngles`), the body turn (`RenderPlayer.applyRotations`) and the camera's eye
 height (`EntityRenderer.orientCamera`). They are documented, with their tests, in Backport Core's
-`docs/PATCHES.md`. This mod only registers its rules with that engine.
+`docs/PATCHES.md`. Since Backport Core 1.6.0 the swimming rules themselves are Core's too (`pose.Swimming`, the
+movement in water and the sprint rules); this mod only switches swimming and crawling on with its settings
+(`PoseRules.enableSwimming`, `enableCrawling`) and registers Riptide's spin pose.
 
 ## Not a patch: endermen
 
