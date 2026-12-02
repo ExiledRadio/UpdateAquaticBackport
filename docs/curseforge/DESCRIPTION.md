@@ -62,8 +62,6 @@ Shipwrecks lie on the sea floor and on beaches. Ocean ruins hold loot chests and
 
 Eight nautilus shells around a heart of the sea make a conduit. Frame it in prismarine under water and it gives you air, night vision and faster mining. With a full frame it attacks hostile mobs nearby.
 
-![An active conduit in its prismarine frame](https://media.forgecdn.net/attachments/2315/397/ua-conduit-active-jpg.jpg)
-
 ![A conduit switching on](https://media.forgecdn.net/attachments/description/1788248/description_781772ae-9952-47d7-a9d5-0c1016d7a24b.gif)
 
 ## Swimming
