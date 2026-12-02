@@ -46,7 +46,7 @@ Drowned walk the sea floor and come ashore at night. Some carry a trident, and t
 
 The trident stabs and throws. It takes Loyalty, Riptide, Impaling and Channeling.
 
-![Riptide launching a player in the rain](https://media.forgecdn.net/attachments/description/1788248/description_8b2f0a08-a946-4578-a802-d1ff47527b0e.gif)
+![Riptide launching a player in the rain](https://media.forgecdn.net/attachments/description/1788248/description_87cc0e7c-743b-4c3d-be33-0c6e2152e0d5.gif)
 
 Skip three nights of sleep and phantoms come for you. Their membrane repairs elytra and brews Slow Falling.
 
@@ -68,7 +68,7 @@ Sprint under water to swim. You lie flat and fit through gaps one block tall. Wh
 
 Soul sand under water makes a bubble column that carries you up. A magma block makes a whirlpool that pulls you down, and it sinks boats.
 
-![A bubble column carrying a player up](https://media.forgecdn.net/attachments/description/1788248/description_352ced29-4e31-4cc5-8143-7967d6764c80.gif)
+![A bubble column carrying a player up](https://media.forgecdn.net/attachments/description/1788248/description_220a8781-90fc-4ed0-91ce-5eace8d685fd.gif)
 
 ![A whirlpool pulling a boat down](https://media.forgecdn.net/attachments/description/1788248/description_de86ab4c-fd46-4bc7-8972-961c1abd16c6.gif)
 
