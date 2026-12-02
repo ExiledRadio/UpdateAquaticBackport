@@ -1,5 +1,7 @@
 package com.exiledradio.updateaquaticbackport.selftest;
 
+import com.exiledradio.backportcore.CoreConfig;
+import com.exiledradio.updateaquaticbackport.UpdateAquaticBackport;
 import com.exiledradio.updateaquaticbackport.ocean.BopClimate;
 import com.exiledradio.updateaquaticbackport.ocean.OceanContent;
 
@@ -27,7 +29,8 @@ import javax.imageio.ImageIO;
 
 /**
  * Biomes O' Plenty's world type: ocean temperatures follow BoP's climate for every {@code tempScheme}, and vanilla
- * maps are untouched. Writes before/after maps of a latitude world to {@code selftest/bopocean-*.png}.
+ * maps are untouched; Backport Core's ocean weights scale the shares there too. Writes before/after maps of a latitude
+ * world to {@code selftest/bopocean-*.png}.
  * Needs BoP in the mods folder; without it only the vanilla checks run.
  */
 public final class BopOceanSelfTest implements SelfTest {
@@ -65,6 +68,14 @@ public final class BopOceanSelfTest implements SelfTest {
         c.ok(bop != null, "BoP world type registered");
         for (String scheme : SCHEMES) {
             scheme(c, bop, scheme);
+        }
+        String[] saved = CoreConfig.biomes.weights;
+        try {
+            for (String scheme : new String[] {"latitude", "medium_zones", "small_zones"}) {
+                weights(c, bop, scheme);
+            }
+        } finally {
+            CoreConfig.biomes.weights = saved;
         }
         BopClimate.disabled = true;
         try {
@@ -157,6 +168,115 @@ public final class BopOceanSelfTest implements SelfTest {
             kinds += counts[k] > 0 ? 1 : 0;
         }
         c.ok(kinds >= 4, scheme + ": at least four temperatures present (" + kinds + ")");
+    }
+
+    // ------------------------------------------------------------------------------------------------ biome weights
+
+    /** One world under one weights list: the final map's biome ids and BoP's climate as shallow ocean codes. */
+    private static final class Census {
+        final int[] map;
+        final int[] climate;
+
+        Census(int[] map, int[] climate) {
+            this.map = map;
+            this.climate = climate;
+        }
+
+        int climate(int code) {
+            int n = 0;
+            for (int v : this.climate) {
+                n += v == code ? 1 : 0;
+            }
+            return n;
+        }
+
+        int biome(Biome biome) {
+            int id = Biome.getIdForBiome(biome), n = 0;
+            for (int v : this.map) {
+                n += v == id ? 1 : 0;
+            }
+            return n;
+        }
+    }
+
+    /**
+     * 8192 tiles of 8 x 8 cells of the 1:4 map, scattered over 128k blocks each way, under Core's list (null: none).
+     * Many small tiles: BoP's zones and the smooth offset are thousands of blocks wide, so a few big tiles see too few of
+     * them, and a grid sees only a few phases of the latitude bands.
+     */
+    private static Census census(WorldType bop, String scheme, String... lines) throws Exception {
+        CoreConfig.biomes.weights = lines == null ? new String[0] : lines;
+        GenLayer mix = top(provider(bop, scheme));
+        GenLayer parent = (GenLayer) ReflectionHelper.findField(GenLayer.class, "parent", "field_75909_a").get(mix);
+        GenLayer climate = BopClimate.temperature(parent, 0);
+        climate.initWorldGenSeed(SEED);
+        int size = 8, tiles = 8192, per = size * size;
+        int[] map = new int[tiles * per], codes = new int[map.length];
+        java.util.Random r = new java.util.Random(SEED);
+        for (int t = 0, k = 0; t < tiles; t++, k += per) {
+            int x = r.nextInt(32768) - 16384, z = r.nextInt(32768) - 16384;
+            if ((t & 63) == 0) {
+                IntCache.resetIntCache();
+            }
+            System.arraycopy(mix.getInts(x, z, size, size), 0, map, k, per);
+            System.arraycopy(climate.getInts(x, z, size, size), 0, codes, k, per);
+        }
+        IntCache.resetIntCache();
+        return new Census(map, codes);
+    }
+
+    /**
+     * Core's ocean weights on BoP's world type: 1 changes nothing, 0.5 and 2 halve and double a band's share of BoP's
+     * climate, 0 removes it, and a band only ever grows into the heat beside it.
+     */
+    private void weights(Check c, WorldType bop, String scheme) throws Exception {
+        String m = UpdateAquaticBackport.MOD_ID + ":";
+        Census base = census(bop, scheme, (String[]) null);
+        Census ones = census(bop, scheme, m + "warm_ocean=1", m + "lukewarm_ocean=1", m + "cold_ocean=1", m + "frozen_ocean=1",
+                m + "deep_lukewarm_ocean=1", m + "deep_cold_ocean=1", m + "deep_frozen_ocean=1");
+        c.ok(Arrays.equals(base.map, ones.map), scheme + " weights: every weight 1 leaves the map as it is");
+        UpdateAquaticBackport.LOGGER.info("SELFTEST {} weights: map hash {}", scheme, Arrays.hashCode(base.map));
+        band(c, bop, scheme, base, "warm_ocean", WARM, LUKEWARM, OceanContent.warm());
+        band(c, bop, scheme, base, "frozen_ocean", FROZEN, COLD, OceanContent.frozen());
+    }
+
+    /** One band's weight at 0.5, 2 and 0: its share of BoP's climate and of the map, and where it grows. */
+    private void band(Check c, WorldType bop, String scheme, Census base, String biome, int code, int next, Biome ocean)
+            throws Exception {
+        String line = UpdateAquaticBackport.MOD_ID + ":" + biome + "=";
+        int climate = base.climate(code), oceans = base.biome(ocean);
+        StringBuilder table = new StringBuilder();
+        table.append(String.format("%s %s: climate share 1 -> %.2f%%, %s cells %d", scheme, biome,
+                100.0D * climate / base.climate.length, biome, oceans));
+        for (double w : new double[] {0.5D, 2.0D, 0.0D}) {
+            Census got = census(bop, scheme, line + w);
+            int gc = got.climate(code), go = got.biome(ocean);
+            table.append(String.format("; %s -> climate %.2f%% (x%.2f), %s cells %d (x%.2f)", w,
+                    100.0D * gc / got.climate.length, (double) gc / climate, biome, go, (double) go / Math.max(1, oceans)));
+            int strays = 0;
+            for (int i = 0; i < got.climate.length; i++) {
+                int was = base.climate[i], now = got.climate[i];
+                if (now == code && was != code && (w < 1.0D || was != next)) {
+                    strays++;
+                }
+            }
+            String what = scheme + " " + biome + " " + w;
+            // The zooms break ties at random, so a few cells along a moved edge change either way (most where small
+            // zones put unlike heats side by side).
+            c.ok(strays <= Math.max(50, Math.max(gc, climate) / 20), what + ": it only grows into the band beside it, and not when lowered ("
+                    + strays + " cells elsewhere)");
+            if (w == 0.0D) {
+                c.eq(0, gc, what + ": none in the climate");
+                c.eq(0, go, what + ": none on the map");
+            } else {
+                double low = w < 1.0D ? 0.4D : 1.7D, high = w < 1.0D ? 0.6D : 2.3D;
+                c.ok(climate > 1000 && gc > climate * low && gc < climate * high,
+                        what + ": climate share x" + String.format("%.2f", (double) gc / climate));
+                c.ok(oceans > 500 && go > oceans * (low - 0.15D) && go < oceans * (high + 0.4D),
+                        what + ": map cells x" + String.format("%.2f", (double) go / Math.max(1, oceans)));
+            }
+        }
+        UpdateAquaticBackport.LOGGER.info("SELFTEST {}", table);
     }
 
     private static WorldInfo info(WorldType type, String options) {
