@@ -1,4 +1,7 @@
 # 1.4.0
+*   Baby mob models now use Backport Core's shared model code. Nothing changes in game.
+Needs Backport Core 1.6.0 or newer.
+# 1.3.2
 
 *   Less lag generating new chunks: looking for magma and soul sand to start bubble columns skips the parts of a chunk that have none. Worlds generate exactly as before.
 *   `/give` answers with current Java's messages ("Gave 5 [Stone] to Steve"), with one message for `@a`, and "Can't give more than 6400 of [Stone]" past the limit.

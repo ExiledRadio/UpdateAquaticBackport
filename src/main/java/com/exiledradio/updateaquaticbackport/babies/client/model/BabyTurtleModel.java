@@ -1,5 +1,12 @@
 package com.exiledradio.updateaquaticbackport.babies.client.model;
 
+import com.exiledradio.backportcore.client.model.BabyModel;
+import com.exiledradio.backportcore.client.model.CubeListBuilder;
+import com.exiledradio.backportcore.client.model.LayerDefinition;
+import com.exiledradio.backportcore.client.model.MeshDefinition;
+import com.exiledradio.backportcore.client.model.ModelPart;
+import com.exiledradio.backportcore.client.model.PartDefinition;
+import com.exiledradio.backportcore.client.model.PartPose;
 import com.exiledradio.updateaquaticbackport.turtle.EntityTurtle;
 
 /** 26.3's {@code BabyTurtleModel} with {@code TurtleModel.setupAnim} (laying an egg is 1.13's digging). */
