@@ -135,13 +135,36 @@ public final class SmallMechanicsPatch implements IClassTransformer {
                 }
             }
         }
+        boolean changed = false;
         if (found.size() != 1) {
             Patches.LOGGER.warn("Patch MapHeight skipped: expected one getHeightValue in updateMapData, found {}", found.size());
-            return bytes;
+        } else {
+            method.instructions.set(found.get(0), new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "mapHeight",
+                    "(Lnet/minecraft/world/chunk/Chunk;II)I", false));
+            Patches.LOGGER.info("Patch MapHeight applied to ItemMap.updateMapData");
+            changed = true;
         }
-        method.instructions.set(found.get(0), new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "mapHeight",
-                "(Lnet/minecraft/world/chunk/Chunk;II)I", false));
-        Patches.LOGGER.info("Patch MapHeight applied to ItemMap.updateMapData");
-        return Patches.write(node);
+        // P16b: the water depth count (and the "is it water" test before it) goes through the hook, so seagrass, kelp,
+        // living coral and bubble columns count as water as today's waterlogged blocks do, instead of as a shallow floor.
+        List<MethodInsnNode> liquid = new ArrayList<>();
+        if (method != null && !LeafDecayPatch.callsHook(method, "mapLiquid")) {
+            for (AbstractInsnNode insn : method.instructions.toArray()) {
+                if (insn.getOpcode() == Opcodes.INVOKEVIRTUAL && ((MethodInsnNode) insn).owner.equals("net/minecraft/block/material/Material")
+                        && Patches.named(((MethodInsnNode) insn).name, "isLiquid", "func_76224_d") && ((MethodInsnNode) insn).desc.equals("()Z")) {
+                    liquid.add((MethodInsnNode) insn);
+                }
+            }
+        }
+        if (liquid.isEmpty()) {
+            Patches.LOGGER.warn("Patch MapWaterDepth skipped: no Material.isLiquid in updateMapData");
+        } else {
+            for (MethodInsnNode insn : liquid) {
+                method.instructions.set(insn, new MethodInsnNode(Opcodes.INVOKESTATIC, HOOKS, "mapLiquid",
+                        "(Lnet/minecraft/block/material/Material;)Z", false));
+            }
+            Patches.LOGGER.info("Patch MapWaterDepth applied to ItemMap.updateMapData ({} sites)", liquid.size());
+            changed = true;
+        }
+        return changed ? Patches.write(node) : bytes;
     }
 }

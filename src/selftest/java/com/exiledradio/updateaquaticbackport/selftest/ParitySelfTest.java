@@ -18,6 +18,7 @@ import net.minecraft.block.BlockLever;
 import net.minecraft.block.BlockPlanks;
 import net.minecraft.block.BlockSapling;
 import net.minecraft.block.BlockSnow;
+import com.exiledradio.updateaquaticbackport.kelp.KelpContent;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.command.ICommand;
 import net.minecraft.enchantment.Enchantment;
@@ -735,6 +736,48 @@ public final class ParitySelfTest implements SelfTest {
         } finally {
             ModConfig.mechanics.mapsShowHighestBlock = true;
         }
+        mapWaterDepth(c);
+    }
+
+    /** P16b: a map counts seagrass and kelp as water, so a planted column shades like the open water next to it. */
+    private void mapWaterDepth(Check c) {
+        c.section("maps count underwater plants as water");
+        BlockPos base = c.area().add(8, 0, 8);
+        IBlockState stone = Blocks.STONE.getDefaultState();
+        IBlockState water = Blocks.WATER.getDefaultState();
+        for (int dx = 0; dx < 6; dx++) {
+            for (int dz = 0; dz < 6; dz++) {
+                for (int dy = 1; dy <= 10; dy++) {
+                    boolean wall = dx == 0 || dz == 0 || dx == 5 || dz == 5;
+                    c.world.setBlockState(base.add(dx, dy, dz), wall ? stone : water, 2);
+                }
+            }
+        }
+        BlockPos open = base.add(1, 0, 1);
+        BlockPos kelp = base.add(2, 0, 2);
+        BlockPos grass = base.add(3, 0, 3);
+        for (int dy = 1; dy <= 8; dy++) {
+            c.world.setBlockState(kelp.up(dy), KelpContent.kelpPlant().getDefaultState(), 2);
+        }
+        c.world.setBlockState(grass.up(1), KelpContent.seagrass().getDefaultState(), 2);
+        net.minecraft.world.storage.MapData data = new net.minecraft.world.storage.MapData("ua_selftest_map");
+        data.xCenter = open.getX();
+        data.zCenter = open.getZ();
+        data.scale = 0;
+        data.dimension = c.world.provider.getDimension();
+        data.trackingPosition = false;
+        net.minecraftforge.common.util.FakePlayer viewer = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(
+                (net.minecraft.world.WorldServer) c.world);
+        viewer.setPosition(open.getX() + 0.5, base.getY() + 12, open.getZ() + 0.5);
+        for (int i = 0; i < 32; i++) {
+            ((net.minecraft.item.ItemMap) Items.FILLED_MAP).updateMapData(c.world, viewer, data);
+        }
+        byte openColor = data.colors[64 + 64 * 128];
+        byte kelpColor = data.colors[65 + 65 * 128];
+        byte grassColor = data.colors[66 + 66 * 128];
+        c.ok(openColor != 0, "the map drew the open water: " + openColor);
+        c.eq(openColor, kelpColor, "a kelp column shades as the open water beside it");
+        c.eq(openColor, grassColor, "a seagrass column shades as the open water beside it");
     }
 
     // --------------------------------------------------------------------------------- advancement hover

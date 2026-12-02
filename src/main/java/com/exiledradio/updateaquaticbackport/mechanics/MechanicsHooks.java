@@ -236,4 +236,13 @@ public final class MechanicsHooks {
         }
         return light;
     }
+
+    /**
+     * P16b: what a map counts as water, at the top and in the depth count: liquids, plus Update Aquatic's underwater
+     * blocks (seagrass, kelp, living coral, bubble columns), which today's game treats as waterlogged and so as water.
+     */
+    public static boolean mapLiquid(Material material) {
+        return material.isLiquid() || material == com.exiledradio.updateaquaticbackport.common.BlockUnderwater.OCEAN_PLANT
+                || material == com.exiledradio.updateaquaticbackport.common.BlockUnderwater.SEA_GRASS;
+    }
 }
