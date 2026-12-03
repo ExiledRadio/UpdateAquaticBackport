@@ -1,23 +1,7 @@
 {
   "music.under_water": {
     "category": "music",
-    "sounds": [
-      {
-        "name": "updateaquaticbackport:music/game/water/shuniji",
-        "stream": true,
-        "volume": 0.4
-      },
-      {
-        "name": "updateaquaticbackport:music/game/water/dragon_fish",
-        "stream": true,
-        "volume": 0.4
-      },
-      {
-        "name": "updateaquaticbackport:music/game/water/axolotl",
-        "stream": true,
-        "volume": 0.4
-      }
-    ]
+    "sounds": []
   },
   "block.wet_grass.break": {
     "sounds": [
@@ -95,52 +79,52 @@
   },
   "block.coral_block.break": {
     "sounds": [
-      "updateaquaticbackport:dig/coral1",
-      "updateaquaticbackport:dig/coral2",
-      "updateaquaticbackport:dig/coral3",
-      "updateaquaticbackport:dig/coral4"
+      "backportcore:shared/dig/coral1",
+      "backportcore:shared/dig/coral2",
+      "backportcore:shared/dig/coral3",
+      "backportcore:shared/dig/coral4"
     ],
     "subtitle": "subtitles.block.generic.break"
   },
   "block.coral_block.step": {
     "sounds": [
-      "updateaquaticbackport:step/coral1",
-      "updateaquaticbackport:step/coral2",
-      "updateaquaticbackport:step/coral3",
-      "updateaquaticbackport:step/coral4",
-      "updateaquaticbackport:step/coral5",
-      "updateaquaticbackport:step/coral6"
+      "backportcore:shared/step/coral1",
+      "backportcore:shared/step/coral2",
+      "backportcore:shared/step/coral3",
+      "backportcore:shared/step/coral4",
+      "backportcore:shared/step/coral5",
+      "backportcore:shared/step/coral6"
     ],
     "subtitle": "subtitles.block.generic.footsteps"
   },
   "block.coral_block.place": {
     "sounds": [
-      "updateaquaticbackport:dig/coral1",
-      "updateaquaticbackport:dig/coral2",
-      "updateaquaticbackport:dig/coral3",
-      "updateaquaticbackport:dig/coral4"
+      "backportcore:shared/dig/coral1",
+      "backportcore:shared/dig/coral2",
+      "backportcore:shared/dig/coral3",
+      "backportcore:shared/dig/coral4"
     ],
     "subtitle": "subtitles.block.generic.place"
   },
   "block.coral_block.hit": {
     "sounds": [
-      "updateaquaticbackport:step/coral1",
-      "updateaquaticbackport:step/coral2",
-      "updateaquaticbackport:step/coral3",
-      "updateaquaticbackport:step/coral4",
-      "updateaquaticbackport:step/coral5",
-      "updateaquaticbackport:step/coral6"
+      "backportcore:shared/step/coral1",
+      "backportcore:shared/step/coral2",
+      "backportcore:shared/step/coral3",
+      "backportcore:shared/step/coral4",
+      "backportcore:shared/step/coral5",
+      "backportcore:shared/step/coral6"
     ],
     "subtitle": "subtitles.block.generic.hit"
   },
   "block.coral_block.fall": {
     "sounds": [
-      "updateaquaticbackport:step/coral1",
-      "updateaquaticbackport:step/coral2",
-      "updateaquaticbackport:step/coral3",
-      "updateaquaticbackport:step/coral4",
-      "updateaquaticbackport:step/coral5",
-      "updateaquaticbackport:step/coral6"
+      "backportcore:shared/step/coral1",
+      "backportcore:shared/step/coral2",
+      "backportcore:shared/step/coral3",
+      "backportcore:shared/step/coral4",
+      "backportcore:shared/step/coral5",
+      "backportcore:shared/step/coral6"
     ]
   },
   "entity.cod.ambient": {
@@ -386,9 +370,9 @@
       "updateaquaticbackport:entity/fish/swim2",
       "updateaquaticbackport:entity/fish/swim3",
       "updateaquaticbackport:entity/fish/swim4",
-      "updateaquaticbackport:entity/fish/swim5",
-      "updateaquaticbackport:entity/fish/swim6",
-      "updateaquaticbackport:entity/fish/swim7"
+      "backportcore:shared/entity/fish/swim5",
+      "backportcore:shared/entity/fish/swim6",
+      "backportcore:shared/entity/fish/swim7"
     ]
   },
   "item.bucket.fill_fish": {
@@ -401,9 +385,9 @@
   },
   "item.bucket.empty_fish": {
     "sounds": [
-      "updateaquaticbackport:item/bucket/empty_fish1",
-      "updateaquaticbackport:item/bucket/empty_fish2",
-      "updateaquaticbackport:item/bucket/empty_fish3"
+      "backportcore:shared/item/bucket/empty_fish1",
+      "backportcore:shared/item/bucket/empty_fish2",
+      "backportcore:shared/item/bucket/empty_fish3"
     ],
     "subtitle": "subtitles.item.bucket.empty"
   },
@@ -441,18 +425,18 @@
   },
   "entity.turtle.egg_break": {
     "sounds": [
-      "updateaquaticbackport:mob/turtle/egg/egg_break1",
-      "updateaquaticbackport:mob/turtle/egg/egg_break2"
+      "backportcore:shared/mob/turtle/egg/egg_break1",
+      "backportcore:shared/mob/turtle/egg/egg_break2"
     ],
     "subtitle": "subtitles.updateaquaticbackport.entity.turtle.egg_break"
   },
   "entity.turtle.egg_crack": {
     "sounds": [
-      "updateaquaticbackport:mob/turtle/egg/egg_crack1",
-      "updateaquaticbackport:mob/turtle/egg/egg_crack2",
-      "updateaquaticbackport:mob/turtle/egg/egg_crack3",
-      "updateaquaticbackport:mob/turtle/egg/egg_crack4",
-      "updateaquaticbackport:mob/turtle/egg/egg_crack5"
+      "backportcore:shared/mob/turtle/egg/egg_crack1",
+      "backportcore:shared/mob/turtle/egg/egg_crack2",
+      "backportcore:shared/mob/turtle/egg/egg_crack3",
+      "backportcore:shared/mob/turtle/egg/egg_crack4",
+      "backportcore:shared/mob/turtle/egg/egg_crack5"
     ],
     "subtitle": "subtitles.updateaquaticbackport.entity.turtle.egg_crack"
   },
@@ -661,21 +645,21 @@
   },
   "entity.dolphin.splash": {
     "sounds": [
-      "updateaquaticbackport:mob/dolphin/splash1",
-      "updateaquaticbackport:mob/dolphin/splash2",
-      "updateaquaticbackport:mob/dolphin/splash3"
+      "backportcore:shared/mob/dolphin/splash1",
+      "backportcore:shared/mob/dolphin/splash2",
+      "backportcore:shared/mob/dolphin/splash3"
     ],
     "subtitle": "subtitles.updateaquaticbackport.entity.dolphin.splash"
   },
   "entity.dolphin.swim": {
     "sounds": [
-      "updateaquaticbackport:entity/fish/swim5",
-      "updateaquaticbackport:entity/fish/swim6",
-      "updateaquaticbackport:entity/fish/swim7",
-      "updateaquaticbackport:mob/dolphin/swim1",
-      "updateaquaticbackport:mob/dolphin/swim2",
-      "updateaquaticbackport:mob/dolphin/swim3",
-      "updateaquaticbackport:mob/dolphin/swim4"
+      "backportcore:shared/entity/fish/swim5",
+      "backportcore:shared/entity/fish/swim6",
+      "backportcore:shared/entity/fish/swim7",
+      "backportcore:shared/mob/dolphin/swim1",
+      "backportcore:shared/mob/dolphin/swim2",
+      "backportcore:shared/mob/dolphin/swim3",
+      "backportcore:shared/mob/dolphin/swim4"
     ],
     "subtitle": "subtitles.updateaquaticbackport.entity.dolphin.swim"
   },
