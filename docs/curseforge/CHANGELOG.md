@@ -1,3 +1,9 @@
+# 1.5.0
+
+*   **Music moved to Backport Music**, a separate optional download. Without it this mod works the same, but its music and music discs are silent. The jar is much smaller.
+*   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
+*   Needs Backport Core 1.7.0 or later.
+
 # 1.4.1
 
 *   Swimming now comes from Backport Core 1.6.1, which also gives it to packs without this mod. The **Swimming** setting here works as before and decides while this mod is installed.
