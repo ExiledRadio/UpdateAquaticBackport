@@ -344,6 +344,9 @@ final class SwimSelfTest implements SelfTest {
         c.ok(Swimming.on() && Swimming.on("updateaquaticbackport"), "swimming.enabled on: Core's swimming on");
         boolean coreSwitch = com.exiledradio.backportcore.CoreConfig.movement.swimming;
         com.exiledradio.backportcore.CoreConfig.movement.swimming = true;
+        // Core's own short crouch (Core 1.6.1, on without V&P) would keep the engine on.
+        boolean coreCrouch = com.exiledradio.backportcore.CoreConfig.movement.shortCrouch;
+        com.exiledradio.backportcore.CoreConfig.movement.shortCrouch = false;
         ModConfig.swimming.enabled = false;
         c.ok(!Swimming.on(), "swimming.enabled off: swimming off, though Core's own movement.swimming is on");
         s.onUpdateEntity();
@@ -351,6 +354,7 @@ final class SwimSelfTest implements SelfTest {
         boolean othersPose = Loader.isModLoaded("villagerbackport");
         c.ok((othersPose || !Poses.active()) && Poses.get(s) == Pose.STANDING && sized(s, 0.6F, 1.8F, 1.62F), "swimming switched off: vanilla's 1.8 at once: " + size(s));
         com.exiledradio.backportcore.CoreConfig.movement.swimming = coreSwitch;
+        com.exiledradio.backportcore.CoreConfig.movement.shortCrouch = coreCrouch;
         ModConfig.swimming.enabled = true;
         ByteBuf buf = Unpooled.buffer();
         new PacketSwimRules(true, false).toBytes(buf);
