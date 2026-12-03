@@ -1,3 +1,9 @@
+# 1.4.1
+
+*   Swimming now comes from Backport Core 1.6.1, which also gives it to packs without this mod. The **Swimming** setting here works as before and decides while this mod is installed.
+
+Needs Backport Core 1.6.1 or newer.
+
 # 1.4.0
 
 *   **Ocean biome weights**: warm, lukewarm, cold, frozen and the deep oceans are in the Biome Weights section at the bottom of Backport Core's Family page, or `biomes.weights` in `config/backportcore.cfg`. Normal ocean takes up the difference. Works in Biomes O' Plenty's world type too.

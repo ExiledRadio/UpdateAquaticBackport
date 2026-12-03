@@ -16,8 +16,11 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 
 /**
- * Swimming and crawling (1.13's swimming, 1.14's crawling): the rules, handed to Backport Core's pose engine,
- * which owns the pose, the hitbox, the eyes, sending poses to other players and drawing them.
+ * Swimming and crawling (1.13's swimming, 1.14's crawling): this mod's switches for Backport Core's rules. Core owns
+ * the pose engine (the pose, the hitbox, the eyes, sending poses to other players and drawing them), swimming itself
+ * ({@code PoseRules.enableSwimming}, since Core 1.6.0: the swimming state, the movement in water and the sprint
+ * rules) and crawling. Without this mod, Core's own {@code movement.swimming} decides; with it, this mod's
+ * {@code swimming.enabled} does.
  *
  * <p>Crawling itself is Backport Core's rule ({@code PoseRules.enableCrawling}), shared with Village & Pillage
  * Backport: it is on while either mod's switch is on. This mod's switch is {@code swimming.crawling}, and only
@@ -38,10 +41,13 @@ public final class SwimContent {
 
     /** From the mod's pre-init. */
     public static void preInit(boolean client) {
+        // Riptide's spin pose is this mod's own rule.
         Poses.register(new SwimRules());
+        // 1.13's swimming is Core's rule (Core 1.6.0): once this mod asks, swimming.enabled decides, not Core's own
+        // movement.swimming, and with several backports asking it is on while any one's switch is on.
+        PoseRules.enableSwimming(UpdateAquaticBackport.MOD_ID, SwimContent::swimmingOn);
         // 1.14's crawling is Core's rule, shared with Village & Pillage Backport: on while either mod has it on.
         PoseRules.enableCrawling(UpdateAquaticBackport.MOD_ID, SwimContent::crawlingOn);
-        Poses.registerMovement(new SwimMovement());
         MinecraftForge.EVENT_BUS.register(new Events());
         if (client) {
             com.exiledradio.updateaquaticbackport.swim.client.SwimClient.init();

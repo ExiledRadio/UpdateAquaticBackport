@@ -4,12 +4,12 @@ import com.exiledradio.backportcore.asm.Asm;
 import com.exiledradio.backportcore.pose.Crawling;
 import com.exiledradio.backportcore.pose.Pose;
 import com.exiledradio.backportcore.pose.Poses;
+import com.exiledradio.backportcore.pose.Swimming;
 import com.exiledradio.updateaquaticbackport.ModConfig;
 import com.exiledradio.updateaquaticbackport.dolphin.DolphinContent;
 import com.exiledradio.updateaquaticbackport.phantom.PhantomContent;
 import com.exiledradio.updateaquaticbackport.swim.PacketSwimRules;
 import com.exiledradio.updateaquaticbackport.swim.SwimContent;
-import com.exiledradio.updateaquaticbackport.swim.SwimMovement;
 import com.exiledradio.updateaquaticbackport.swim.SwimRules;
 import com.exiledradio.updateaquaticbackport.trident.Riptide;
 import com.exiledradio.updateaquaticbackport.trident.TridentContent;
@@ -78,7 +78,7 @@ final class SwimSelfTest implements SelfTest {
 
     private static String size(EntityPlayer p) {
         return p.width + " x " + p.height + ", eyes " + p.getEyeHeight() + ", pose " + Poses.get(p)
-                + ", swimming " + SwimRules.swimming(p) + ", in water " + p.isInWater();
+                + ", swimming " + Swimming.isSwimming(p) + ", in water " + p.isInWater();
     }
 
     @Override
@@ -101,11 +101,11 @@ final class SwimSelfTest implements SelfTest {
         EntityPlayerMP s = player(world, "swimmer");
         at(s, mid, 0.5, 1.0, 0.5, 0.0F);
         s.onUpdateEntity();
-        c.ok(s.isInWater() && SwimRules.eyesInWater(s) && !SwimRules.swimming(s), "under water, not sprinting: not swimming: " + size(s));
+        c.ok(s.isInWater() && Swimming.eyesInWater(s) && !Swimming.isSwimming(s), "under water, not sprinting: not swimming: " + size(s));
         c.ok(sized(s, 0.6F, 1.8F, 1.62F), "not swimming: 0.6 x 1.8, eyes 1.62: " + size(s));
         s.setSprinting(true);
         s.onUpdateEntity();
-        c.ok(SwimRules.swimming(s) && Poses.get(s) == Pose.SWIMMING, "sprinting with eyes under water: swimming: " + size(s));
+        c.ok(Swimming.isSwimming(s) && Poses.get(s) == Pose.SWIMMING, "sprinting with eyes under water: swimming: " + size(s));
         c.ok(sized(s, 0.6F, 0.6F, 0.4F), "swimming: 0.6 x 0.6 with eyes at 0.4: " + size(s));
         c.ok(Math.abs(s.getEntityBoundingBox().maxY - s.getEntityBoundingBox().minY - 0.6D) < 1.0E-6D, "swimming box is 0.6 tall");
         c.ok(!Poses.isCrawling(s), "swimming in water is not crawling");
@@ -115,7 +115,7 @@ final class SwimSelfTest implements SelfTest {
         s.setSneaking(false);
         s.setSprinting(false);
         s.onUpdateEntity();
-        c.ok(!SwimRules.swimming(s) && Poses.get(s) == Pose.STANDING && sized(s, 0.6F, 1.8F, 1.62F),
+        c.ok(!Swimming.isSwimming(s) && Poses.get(s) == Pose.STANDING && sized(s, 0.6F, 1.8F, 1.62F),
                 "sprint stops: swimming stops and the player stands (room above): " + size(s));
 
         // eyes above water: no swim; once swimming, shallow water keeps it going
@@ -124,26 +124,26 @@ final class SwimSelfTest implements SelfTest {
         at(w, shallow.add(5, 1, 5), 0.5, 0.0, 0.5, 0.0F);
         w.setSprinting(true);
         w.onUpdateEntity();
-        c.ok(w.isInWater() && !SwimRules.eyesInWater(w) && !SwimRules.swimming(w), "sprinting with eyes above water: no swim: " + size(w));
+        c.ok(w.isInWater() && !Swimming.eyesInWater(w) && !Swimming.isSwimming(w), "sprinting with eyes above water: no swim: " + size(w));
         at(s, mid, 0.5, 1.0, 0.5, 0.0F);
         s.setSprinting(true);
         s.onUpdateEntity();
         c.fill(mid.add(-4, 1, -4), mid.add(5, 3, 5), Blocks.AIR.getDefaultState());
         at(s, mid, 0.5, 0.0, 0.5, 0.0F);
         s.onUpdateEntity();
-        c.ok(SwimRules.swimming(s) && Poses.get(s) == Pose.SWIMMING, "a swim keeps going in water one block deep: " + size(s));
+        c.ok(Swimming.isSwimming(s) && Poses.get(s) == Pose.SWIMMING, "a swim keeps going in water one block deep: " + size(s));
 
         // not while flying, riding or in spectator
         s.capabilities.isFlying = true;
         s.onUpdateEntity();
-        c.ok(!SwimRules.swimming(s), "flying: no swim: " + size(s));
+        c.ok(!Swimming.isSwimming(s), "flying: no swim: " + size(s));
         s.capabilities.isFlying = false;
         EntityPig pig = new EntityPig(world);
         pig.setLocationAndAngles(mid.getX() + 0.5D, mid.getY(), mid.getZ() + 0.5D, 0.0F, 0.0F);
         world.spawnEntity(pig);
         s.startRiding(pig, true);
         s.onUpdateEntity();
-        c.ok(!SwimRules.swimming(s) && Poses.get(s) != Pose.SWIMMING, "riding: no swim: " + size(s));
+        c.ok(!Swimming.isSwimming(s) && Poses.get(s) != Pose.SWIMMING, "riding: no swim: " + size(s));
         s.dismountRidingEntity();
         pig.setDead();
 
@@ -155,7 +155,7 @@ final class SwimSelfTest implements SelfTest {
         c.fill(mid.add(-4, 0, -4), mid.add(5, 0, 5), Blocks.AIR.getDefaultState());
         s.onUpdateEntity();
         s.onUpdateEntity();
-        c.ok(!SwimRules.swimming(s) && Poses.get(s) == Pose.STANDING && sized(s, 0.6F, 1.8F, 1.62F),
+        c.ok(!Swimming.isSwimming(s) && Poses.get(s) == Pose.STANDING && sized(s, 0.6F, 1.8F, 1.62F),
                 "swimming out of the water onto open land: stands: " + size(s));
         // Into a one-block tunnel: the swim ends but there is no room to stand, so the player crawls.
         BlockPos tunnel = Pools.pool(c, 1);
@@ -166,11 +166,11 @@ final class SwimSelfTest implements SelfTest {
         t.onUpdateEntity();
         // Put there standing, the eyes start in the roof; once down they are under water and the swim starts.
         t.onUpdateEntity();
-        c.ok(SwimRules.swimming(t) && Poses.get(t) == Pose.SWIMMING, "swimming in a one-block water tunnel: " + size(t));
+        c.ok(Swimming.isSwimming(t) && Poses.get(t) == Pose.SWIMMING, "swimming in a one-block water tunnel: " + size(t));
         c.fill(tunnel.add(0, 1, 0), tunnel.add(11, 1, 11), Blocks.AIR.getDefaultState());
         t.onUpdateEntity();
         t.onUpdateEntity();
-        c.ok(!SwimRules.swimming(t) && Poses.get(t) == Pose.SWIMMING && Poses.isCrawling(t) && sized(t, 0.6F, 0.6F, 0.4F),
+        c.ok(!Swimming.isSwimming(t) && Poses.get(t) == Pose.SWIMMING && Poses.isCrawling(t) && sized(t, 0.6F, 0.6F, 0.4F),
                 "the tunnel drains: the swim ends and the player crawls, still 0.6 x 0.6: " + size(t));
         t.setSprinting(false);
         c.fill(tunnel.add(0, 2, 0), tunnel.add(11, 2, 11), Blocks.AIR.getDefaultState());
@@ -255,7 +255,7 @@ final class SwimSelfTest implements SelfTest {
         at(m, deep.add(5, 1, 5), 0.5, 1.0, 0.5, 0.0F);
         m.setSprinting(true);
         m.onUpdateEntity();
-        c.ok(SwimRules.swimming(m), "motion: swimming: " + size(m));
+        c.ok(Swimming.isSwimming(m), "motion: swimming: " + size(m));
         // level look: vertical motion eases toward 0 (k 0.06), slowdown 0.9, no pull
         travel(m, 0.0F, 0.1D, 0.05D);
         c.ok(near(m.motionX, 0.1D * 0.9F), "swimming: horizontal slowdown 0.9: " + m.motionX);
@@ -273,7 +273,7 @@ final class SwimSelfTest implements SelfTest {
         at(m, top, 0.5, 0.2, 0.5, -30.0F);
         m.onUpdateEntity();
         at(m, top, 0.5, 0.2, 0.5, -30.0F);
-        c.ok(SwimRules.swimming(m) && SwimRules.eyesInWater(m), "surface: still swimming, eyes just under: " + size(m));
+        c.ok(Swimming.isSwimming(m) && Swimming.eyesInWater(m), "surface: still swimming, eyes just under: " + size(m));
         travel(m, -30.0F, 0.0D, 0.0D);
         c.ok(near(m.motionY, 0.0D), "at the surface looking up, not jumping: no lift: " + m.motionY);
         at(m, top, 0.5, 0.2, 0.5, -30.0F);
@@ -306,7 +306,7 @@ final class SwimSelfTest implements SelfTest {
         v.onUpdateEntity();
         at(v, wade.add(5, 1, 5), 0.5, 0.0, 0.5, 0.0F);
         travel(v, 0.0F, 0.1D, 0.0D);
-        c.ok(!SwimRules.swimming(v) && near(v.motionX, 0.1D * 0.9F) && near(v.motionY, 0.0D), "sprinting in water, not swimming: 0.9 and no pull: "
+        c.ok(!Swimming.isSwimming(v) && near(v.motionX, 0.1D * 0.9F) && near(v.motionY, 0.0D), "sprinting in water, not swimming: 0.9 and no pull: "
                 + v.motionX + " " + v.motionY);
         // Dolphin's Grace: left to the dolphin stream (vanilla's slowdown here, 0.96 there)
         if (DolphinContent.dolphinsGrace() != null) {
@@ -317,7 +317,7 @@ final class SwimSelfTest implements SelfTest {
             m.removePotionEffect(DolphinContent.dolphinsGrace());
             m.setSprinting(false);
         }
-        c.eq(0.9F, SwimMovement.SPRINT_SLOWDOWN, "sprint slowdown constant");
+        c.eq(0.9F, com.exiledradio.backportcore.pose.SwimMovement.SPRINT_SLOWDOWN, "sprint slowdown constant");
 
         // 6. Riptide's spin pose -------------------------------------------------------------------------
         if (TridentContent.trident() != null) {
@@ -339,11 +339,18 @@ final class SwimSelfTest implements SelfTest {
         s.setSprinting(true);
         s.onUpdateEntity();
         c.ok(Poses.get(s) == Pose.SWIMMING, "swimming again before the switch: " + size(s));
+        // Swimming is Backport Core's rule (Core 1.6.0), switched on by this mod: swimming.enabled decides, not Core's own.
+        c.ok(Swimming.asked("updateaquaticbackport") && !Swimming.byCore(), "swimming switched on through Backport Core (PoseRules.enableSwimming)");
+        c.ok(Swimming.on() && Swimming.on("updateaquaticbackport"), "swimming.enabled on: Core's swimming on");
+        boolean coreSwitch = com.exiledradio.backportcore.CoreConfig.movement.swimming;
+        com.exiledradio.backportcore.CoreConfig.movement.swimming = true;
         ModConfig.swimming.enabled = false;
+        c.ok(!Swimming.on(), "swimming.enabled off: swimming off, though Core's own movement.swimming is on");
         s.onUpdateEntity();
         // Another backport's pose rules (V&P's short crouch, its crawling) can keep the engine on.
         boolean othersPose = Loader.isModLoaded("villagerbackport");
         c.ok((othersPose || !Poses.active()) && Poses.get(s) == Pose.STANDING && sized(s, 0.6F, 1.8F, 1.62F), "swimming switched off: vanilla's 1.8 at once: " + size(s));
+        com.exiledradio.backportcore.CoreConfig.movement.swimming = coreSwitch;
         ModConfig.swimming.enabled = true;
         ByteBuf buf = Unpooled.buffer();
         new PacketSwimRules(true, false).toBytes(buf);
