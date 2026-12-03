@@ -200,8 +200,13 @@ public final class ClientBannerMapTest {
                     com.google.common.collect.Ordering<net.minecraft.client.network.NetworkPlayerInfo> order =
                             (com.google.common.collect.Ordering<net.minecraft.client.network.NetworkPlayerInfo>) f.get(null);
                     java.util.List<net.minecraft.client.network.NetworkPlayerInfo> infos = new java.util.ArrayList<>();
+                    // By reflection: naming the constructor makes javac resolve NetworkPlayerInfo's other constructor,
+                    // whose SPacketPlayerListItem.AddPlayerData class file in forgeBin carries parameter annotations
+                    // this JDK 8 javac rejects ("bad RuntimeInvisibleParameterAnnotations attribute").
+                    java.lang.reflect.Constructor<net.minecraft.client.network.NetworkPlayerInfo> make =
+                            net.minecraft.client.network.NetworkPlayerInfo.class.getConstructor(com.mojang.authlib.GameProfile.class);
                     for (String name : new String[] {"bob", "Carl", "Alice"}) {
-                        infos.add(new net.minecraft.client.network.NetworkPlayerInfo(new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), name)));
+                        infos.add(make.newInstance(new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), name)));
                     }
                     StringBuilder out = new StringBuilder();
                     for (net.minecraft.client.network.NetworkPlayerInfo i : order.sortedCopy(infos)) {
