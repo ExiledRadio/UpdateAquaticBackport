@@ -58,7 +58,9 @@ final class SectionPalettes {
             if (palette instanceof BlockStatePaletteHashMap && palette.getClass() == BlockStatePaletteHashMap.class && MAP != null) {
                 @SuppressWarnings("unchecked")
                 IntIdentityHashBiMap<IBlockState> map = (IntIdentityHashBiMap<IBlockState>) MAP.get(palette);
-                for (IBlockState state : map) {
+                // The raw loop variable: this toolchain's IntIdentityHashBiMap is not generic over Iterable.
+                for (Object entry : (Iterable<?>) map) {
+                    IBlockState state = (IBlockState) entry;
                     if (state != null && BubbleColumns.isBase(state.getBlock())) {
                         return true;
                     }
