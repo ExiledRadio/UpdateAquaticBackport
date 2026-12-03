@@ -292,12 +292,22 @@ public abstract class BlockUnderwater extends Block implements Waterloggable, Ps
 
     /**
      * Cut-out, as 1.13's plants; the water around it is Fluidlogged API's to draw. Without Fluidlogged API,
-     * translucent, the water's layer: the surface it draws is translucent, and the plant's cut-out pixels draw
-     * correctly in it too.
+     * translucent, the water's layer, for the surface it draws; {@link #canRenderInLayer} also draws the plant
+     * cut-out (the model is split by layer in {@code ShaderWater}).
      */
     @Override
     @SideOnly(Side.CLIENT)
     public BlockRenderLayer getRenderLayer() {
         return this.pseudoWater ? BlockRenderLayer.TRANSLUCENT : BlockRenderLayer.CUTOUT;
+    }
+
+    /**
+     * Without Fluidlogged API the plant draws cut-out and only its water surface translucent (the model is split by
+     * {@code ShaderWater.splitLayers}), so a shader pack can tell the water from the plant.
+     */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean canRenderInLayer(IBlockState state, BlockRenderLayer layer) {
+        return this.pseudoWater ? com.exiledradio.updateaquaticbackport.water.client.ShaderWater.pseudoWaterLayer(layer) : layer == this.getRenderLayer();
     }
 }

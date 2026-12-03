@@ -220,6 +220,16 @@ public class BlockConduit extends Block implements Waterloggable, PseudoWaterBlo
         return this.pseudoWater ? BlockRenderLayer.TRANSLUCENT : BlockRenderLayer.CUTOUT;
     }
 
+    /**
+     * Without Fluidlogged API the plant draws cut-out and only its water surface translucent (the model is split by
+     * {@code ShaderWater.splitLayers}), so a shader pack can tell the water from the plant.
+     */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public boolean canRenderInLayer(IBlockState state, BlockRenderLayer layer) {
+        return this.pseudoWater ? com.exiledradio.updateaquaticbackport.water.client.ShaderWater.pseudoWaterLayer(layer) : layer == this.getRenderLayer();
+    }
+
     /** 1.14.4: {@code allowsMovement} is false. */
     @Override
     public boolean isPassable(IBlockAccess world, BlockPos pos) {

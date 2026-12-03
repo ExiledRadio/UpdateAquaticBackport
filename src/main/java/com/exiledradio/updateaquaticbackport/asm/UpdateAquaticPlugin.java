@@ -21,6 +21,8 @@ import java.util.Map;
  *   <li>{@link FurnaceXpPatch}: furnaces keep the experience of what they smelt.</li>
  *   <li>{@link SmallMechanicsPatch}: tools break on their last use, mobs do not steer minecarts, levers that are on
  *       give off particles.</li>
+ *   <li>{@link ShaderWaterPatch}: with OptiFine shaders, the water surface drawn without Fluidlogged API carries
+ *       water's block id.</li>
  * The village biome point and the strongholds' and spawn point's biome search (1.0.0's P4 and P5) are
  * Backport Core's patches P9 and P8 since Core 1.1.0, shared by every backport of 1.13 and later; Biome Blend
  * (1.0.1's P6) is Core's P68 since Core 1.4.7.
@@ -51,6 +53,7 @@ public final class UpdateAquaticPlugin implements IFMLLoadingPlugin {
                 ChestPairingPatch.class.getName(),
                 FurnaceXpPatch.class.getName(),
                 SmallMechanicsPatch.class.getName(),
+                ShaderWaterPatch.class.getName(),
         };
     }
 

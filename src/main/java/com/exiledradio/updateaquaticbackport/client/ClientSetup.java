@@ -89,6 +89,12 @@ public final class ClientSetup {
         }
     }
 
+    /** Pseudo-water models: the plant cut-out, the water surface translucent (ShaderWater). */
+    @SubscribeEvent
+    public void pseudoWaterLayers(net.minecraftforge.client.event.ModelBakeEvent event) {
+        com.exiledradio.updateaquaticbackport.water.client.ShaderWater.splitLayers(event);
+    }
+
     @SubscribeEvent
     public void blockColors(ColorHandlerEvent.Block event) {
         List<Block> water = new ArrayList<Block>();
