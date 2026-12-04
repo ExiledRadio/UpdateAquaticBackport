@@ -68,7 +68,11 @@ public final class LookFeelSelfTest implements SelfTest {
         // CORE_REQUESTS 7: prismarine stairs and slabs are 1.13's waterloggable shapes, water sources only.
         net.minecraft.block.Block stairs = net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS.getValue(new ResourceLocation(ID, "prismarine_stairs"));
         c.ok(stairs instanceof com.exiledradio.backportcore.waterlog.Waterloggable, "prismarine stairs are Waterloggable: " + stairs);
-        if (stairs != null) {
+        if (stairs != null && !com.exiledradio.backportcore.waterlog.Waterlogging.isFluidloggedApi()) {
+            c.ok(!com.exiledradio.backportcore.waterlog.Waterlogging.isAvailable()
+                    || com.exiledradio.backportcore.waterlog.Waterlogging.canHoldWater(stairs.getDefaultState(), net.minecraftforge.common.DimensionManager.getWorld(0), new net.minecraft.util.math.BlockPos(0, 64, 0)),
+                    "prismarine stairs take water (Core's own waterlogging)");
+        } else if (stairs != null) {
             net.minecraft.block.state.IBlockState s = stairs.getDefaultState();
             c.ok(com.exiledradio.backportcore.waterlog.fluidlogged.WaterRules.decide(s, git.jbredwards.fluidlogged_api.api.util.FluidState.of(net.minecraftforge.fluids.FluidRegistry.WATER)) == null
                     && com.exiledradio.backportcore.waterlog.fluidlogged.WaterRules.decide(s, git.jbredwards.fluidlogged_api.api.util.FluidState.of(net.minecraftforge.fluids.FluidRegistry.LAVA)) == Boolean.FALSE,
