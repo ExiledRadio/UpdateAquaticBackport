@@ -3,6 +3,7 @@
 *   Music now uses Mojang's current vanilla audio files, about half the size, same tracks.
 *   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
 *   Fixed: with OptiFine shaders and without Fluidlogged API, water holding seagrass, kelp, coral, bubble columns or a conduit showed as flat, opaque blue squares. Their water surface now gets the shader's water look, and the plant draws as a normal plant.
+*   Without Fluidlogged API, seagrass, kelp, coral, sea pickles, bubble columns and the conduit now really hold water, through Backport Core 1.7.0's own waterlogging, instead of being the water themselves. Worlds that used the old stand-in water get their water moved into the blocks as they load.
 *   Needs Backport Core 1.7.0 or later.
 
 # 1.4.1

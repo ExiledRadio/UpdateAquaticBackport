@@ -41,7 +41,7 @@ public final class WaterlogSelfTest implements SelfTest {
     @Override
     public void run(Check c) throws Exception {
         WorldServer world = c.world;
-        c.ok(net.minecraftforge.fml.common.Loader.isModLoaded("fluidlogged_api"), "Fluidlogged API is loaded");
+        c.ok(com.exiledradio.backportcore.waterlog.Waterlogging.isAvailable(), "waterlogging runs (Fluidlogged API, or Backport Core's own without it)");
 
         // 1. water mobs spawn in waterlogged blocks, as 1.14's IN_WATER test allows --------------------------
         BlockPos floor = Pools.pool(c, 4);
