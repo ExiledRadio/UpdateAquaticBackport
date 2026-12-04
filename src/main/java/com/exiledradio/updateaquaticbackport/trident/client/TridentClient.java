@@ -192,9 +192,14 @@ public final class TridentClient {
             GlStateManager.rotate(k * 65.0F, 0.0F, 1.0F, 0.0F);
             GlStateManager.rotate(k * -85.0F, 0.0F, 0.0F, 1.0F);
         }
-        mc.getItemRenderer().renderItemSide(player, stack, right
-                ? ItemCameraTransforms.TransformType.FIRST_PERSON_RIGHT_HAND
-                : ItemCameraTransforms.TransformType.FIRST_PERSON_LEFT_HAND, !right);
+        TridentHmi.ownRender = true;
+        try {
+            mc.getItemRenderer().renderItemSide(player, stack, right
+                    ? ItemCameraTransforms.TransformType.FIRST_PERSON_RIGHT_HAND
+                    : ItemCameraTransforms.TransformType.FIRST_PERSON_LEFT_HAND, !right);
+        } finally {
+            TridentHmi.ownRender = false;
+        }
         GlStateManager.popMatrix();
     }
 }

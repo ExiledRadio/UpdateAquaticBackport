@@ -94,6 +94,7 @@ final class TridentBakedModel implements IBakedModel {
                 || type == ItemCameraTransforms.TransformType.FIXED) {
             return this.flat.handlePerspective(type);
         }
-        return this.held.handlePerspective(type);
+        Pair<? extends IBakedModel, Matrix4f> handheld = TridentHmi.handlePerspective(this.held, type);
+        return handheld != null ? handheld : this.held.handlePerspective(type);
     }
 }
