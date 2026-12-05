@@ -86,7 +86,7 @@ Shears carve a face into a pumpkin, since pumpkins now grow without one. Axes st
 
 Zombies and skeletons sink and walk along the bottom. Squid squirt ink when hurt. Skeleton horses can be ridden under water. Dropped items float.
 
-Kelp, seagrass, coral and the prismarine stairs and slabs hold the water they sit in.
+Kelp, seagrass, coral, sea pickles, bubble columns, the conduit and the prismarine stairs and slabs hold the water they sit in, through Backport Core's waterlogging.
 
 The title screen shows 1.13's ocean panorama.
 
@@ -128,7 +128,9 @@ Mods tested with the backports, with versions: [COMPATIBILITY.md](https://github
 
 ## Requirements
 
-Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.6.0 or newer. The CurseForge app installs Backport Core and Fluidlogged API with it.
+Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.7.0 or newer. The CurseForge app installs Backport Core with it.
+
+Optional: [Fluidlogged API](https://www.curseforge.com/minecraft/mc-mods/fluidlogged-api). When installed, it takes over waterlogging from Backport Core.
 
 ***
 
