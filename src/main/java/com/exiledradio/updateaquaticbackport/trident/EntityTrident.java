@@ -199,7 +199,8 @@ public class EntityTrident extends EntityArrow implements IEntityAdditionalSpawn
         this.posY += this.motionY;
         this.posZ += this.motionZ;
         float horizontal = MathHelper.sqrt(this.motionX * this.motionX + this.motionZ * this.motionZ);
-        this.rotationYaw = (float) (MathHelper.atan2(this.motionX, this.motionZ) * (180D / Math.PI));
+        // As current Java's no-physics arrow (AbstractArrow.tick): a returning trident faces away from its flight, tail first.
+        this.rotationYaw = (float) (MathHelper.atan2(-this.motionX, -this.motionZ) * (180D / Math.PI));
         this.rotationPitch = (float) (MathHelper.atan2(this.motionY, horizontal) * (180D / Math.PI));
         while (this.rotationPitch - this.prevRotationPitch < -180.0F) {
             this.prevRotationPitch -= 360.0F;
