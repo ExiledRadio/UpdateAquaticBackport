@@ -96,6 +96,24 @@ public final class TridentContent {
         trident = Content.item(event.getRegistry(), "trident", new ItemTrident());
     }
 
+    /**
+     * These enchantments go by vanilla's ids ({@code minecraft:riptide}), as current Java lists them: a world saved
+     * with this mod's old ids keeps its enchanted items.
+     */
+    @SubscribeEvent
+    public static void remapEnchantments(RegistryEvent.MissingMappings<Enchantment> event) {
+        java.util.List<String> names = java.util.Arrays.asList("riptide", "loyalty", "impaling", "channeling");
+        for (RegistryEvent.MissingMappings.Mapping<Enchantment> m : event.getAllMappings()) {
+            if (m.key.getNamespace().equals(UpdateAquaticBackport.MOD_ID) && names.contains(m.key.getPath())) {
+                Enchantment e = net.minecraftforge.fml.common.registry.ForgeRegistries.ENCHANTMENTS
+                        .getValue(new net.minecraft.util.ResourceLocation("minecraft", m.key.getPath()));
+                if (e != null) {
+                    m.remap(e);
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void registerEnchantments(RegistryEvent.Register<Enchantment> event) {
         if (!enabled()) {
@@ -114,7 +132,7 @@ public final class TridentContent {
     private static EnchantmentTrident enchantment(RegistryEvent.Register<Enchantment> event, String name, EnchantmentTrident.Kind kind) {
         EnchantmentTrident e = new EnchantmentTrident(kind, tridentType);
         e.setName(UpdateAquaticBackport.MOD_ID + "." + name);
-        e.setRegistryName(Content.id(name));
+        e.setRegistryName(new net.minecraft.util.ResourceLocation("minecraft", name));
         event.getRegistry().register(e);
         return e;
     }
