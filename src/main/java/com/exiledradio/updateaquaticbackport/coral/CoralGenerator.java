@@ -144,7 +144,9 @@ public final class CoralGenerator implements IWorldGenerator {
         if (!open || !BlockCoral.isVanillaWaterSource(world, pos.up())) {
             return false;
         }
-        world.setBlockState(pos, coral, 3);
+        // No neighbor updates while generating: another mod's coral and kelp beside it (Biomes O' Plenty's coral
+        // reef) checked their support and popped off as items.
+        world.setBlockState(pos, coral, 2);
         BlockPos up = pos.up();
         if (random.nextFloat() < 0.25F) {
             List<Block> tops = new ArrayList<Block>(CoralContent.CORALS.values());
