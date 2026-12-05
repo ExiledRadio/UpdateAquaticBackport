@@ -1,10 +1,14 @@
 # 1.5.0
 
-*   Music now uses Mojang's current vanilla audio files, about half the size, same tracks.
-*   Sound effects shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds different.
 *   Without Fluidlogged API, seagrass, kelp, coral, sea pickles, bubble columns and the conduit now really hold water, through Backport Core 1.7.0's own waterlogging, instead of being the water themselves. Worlds that used the old stand-in water get their water moved into the blocks as they load.
+*   The trident's enchantment glint, held and thrown, is vanilla's dim purple, as on armor, not a bright wash.
+*   A returning Loyalty trident flies tail first and draws no tether, as current Java.
+*   Enchantments use current Java's `minecraft:` ids. Items in existing worlds keep their enchantments.
+*   Fixed: warm ocean coral reefs popped Biomes O' Plenty's plants off as items. Only new chunks change.
 *   Fixed: with OptiFine shaders, Backport Core's waterlogging turned off (`waterlogging.builtIn=false`) and no Fluidlogged API, the stand-in water around seagrass, kelp, coral, bubble columns or a conduit showed as flat, opaque blue squares. It now gets the shader's water look, and the plant draws as a normal plant.
 *   Fixed: with Item My Hold - Reforged (Hold My Items), the trident in first person was drawn huge, high and off to the side. It is now held at tool size, tilted like a held sword, in either hand. The raised throw and Riptide views are unchanged.
+*   Music now uses Mojang's current vanilla audio files, about half the size, same tracks.
+*   Sound effects shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds different.
 *   Needs Backport Core 1.7.0 or later.
 
 # 1.4.1
