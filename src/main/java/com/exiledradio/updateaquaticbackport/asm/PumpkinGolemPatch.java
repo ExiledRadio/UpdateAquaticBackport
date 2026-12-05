@@ -4,6 +4,11 @@ import net.minecraft.launchwrapper.IClassTransformer;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FrameNode;
+import org.objectweb.asm.tree.InsnList;
+import org.objectweb.asm.tree.InsnNode;
+import org.objectweb.asm.tree.JumpInsnNode;
+import org.objectweb.asm.tree.LabelNode;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.MethodNode;
 import org.objectweb.asm.tree.VarInsnNode;
@@ -47,9 +52,24 @@ public final class PumpkinGolemPatch implements IClassTransformer {
             }
         }
         if (calls.size() != 2) {
-            Patches.LOGGER.warn("Patch PumpkinGolem skipped: expected two pattern matches in BlockPumpkin.trySpawnGolem, found {}; "
-                    + "a plain pumpkin placed by code can still build a golem", calls.size());
-            return bytes;
+            if (method == null || method.instructions.getFirst() == null) {
+                Patches.LOGGER.warn("Patch PumpkinGolem skipped: no BlockPumpkin.trySpawnGolem; "
+                        + "a plain pumpkin placed by code can still build a golem");
+                return bytes;
+            }
+            // Another mod rewrote the method (Fixeroo hands it to its own golem code): the plain pumpkin returns at
+            // the head instead, before whatever the method now does.
+            LabelNode vanilla = new LabelNode();
+            InsnList head = new InsnList();
+            head.add(new VarInsnNode(Opcodes.ALOAD, 0));
+            head.add(new MethodInsnNode(Opcodes.INVOKESTATIC, Patches.HOOKS, "noGolem", "(Lnet/minecraft/block/BlockPumpkin;)Z", false));
+            head.add(new JumpInsnNode(Opcodes.IFEQ, vanilla));
+            head.add(new InsnNode(Opcodes.RETURN));
+            head.add(vanilla);
+            head.add(new FrameNode(Opcodes.F_SAME, 0, null, 0, null));
+            method.instructions.insert(head);
+            Patches.LOGGER.info("Patch PumpkinGolem applied to BlockPumpkin.trySpawnGolem (at its head; {} pattern matches there)", calls.size());
+            return Patches.write(node);
         }
         for (MethodInsnNode call : calls) {
             method.instructions.insertBefore(call, new VarInsnNode(Opcodes.ALOAD, 0));
