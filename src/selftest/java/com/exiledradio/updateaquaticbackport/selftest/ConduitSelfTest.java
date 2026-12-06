@@ -63,7 +63,7 @@ public final class ConduitSelfTest implements SelfTest {
         c.ok(conduitItem != Items.AIR, "conduit item");
         c.eq(shell, ForgeRegistries.ITEMS.getValue(Content.id("nautilus_shell")), "nautilus shell registered");
         c.eq(heart, ForgeRegistries.ITEMS.getValue(Content.id("heart_of_the_sea")), "heart of the sea registered");
-        c.eq(power, ForgeRegistries.POTIONS.getValue(Content.id("conduit_power")), "Conduit Power registered");
+        c.eq(power, ForgeRegistries.POTIONS.getValue(com.exiledradio.updateaquaticbackport.common.VanillaIds.id("conduit_power")), "Conduit Power registered");
         c.ok(!power.isBadEffect(), "Conduit Power is not harmful");
         c.eq(0x1DC2D1, power.getLiquidColor(), "Conduit Power color");
         c.eq("effect.updateaquaticbackport.conduit_power", power.getName(), "Conduit Power name key");

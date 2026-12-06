@@ -97,7 +97,7 @@ public final class DolphinSelfTest implements SelfTest {
         Entity made = EntityList.createEntityByIDFromName(id, world);
         c.ok(made instanceof EntityDolphin, "EntityList makes a dolphin from its id");
 
-        Potion grace = ForgeRegistries.POTIONS.getValue(Content.id("dolphins_grace"));
+        Potion grace = ForgeRegistries.POTIONS.getValue(com.exiledradio.updateaquaticbackport.common.VanillaIds.id("dolphins_grace"));
         c.ok(grace != null && grace == DolphinContent.dolphinsGrace(), "Dolphin's Grace registered");
         if (grace != null) {
             c.ok(!grace.isBadEffect(), "Dolphin's Grace is beneficial");

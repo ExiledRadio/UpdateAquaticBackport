@@ -106,7 +106,7 @@ public final class DolphinContent {
             return;
         }
         dolphinsGrace = new PotionDolphinsGrace();
-        dolphinsGrace.setRegistryName(Content.id("dolphins_grace"));
+        dolphinsGrace.setRegistryName(com.exiledradio.updateaquaticbackport.common.VanillaIds.id("dolphins_grace"));
         event.getRegistry().register(dolphinsGrace);
     }
 

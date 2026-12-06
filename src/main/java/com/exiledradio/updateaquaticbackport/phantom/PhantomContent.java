@@ -106,7 +106,7 @@ public final class PhantomContent {
             return;
         }
         slowFalling = new PotionSlowFalling();
-        slowFalling.setRegistryName(Content.id("slow_falling"));
+        slowFalling.setRegistryName(com.exiledradio.updateaquaticbackport.common.VanillaIds.id("slow_falling"));
         event.getRegistry().register(slowFalling);
     }
 
@@ -118,9 +118,9 @@ public final class PhantomContent {
         // Both share one base name, as 1.14's do: it names the bottle ("potion.effect.<base>").
         String base = UpdateAquaticBackport.MOD_ID + ".slow_falling";
         slowFallingType = new PotionType(base, new PotionEffect(slowFalling, SLOW_FALLING_TICKS));
-        slowFallingType.setRegistryName(Content.id("slow_falling"));
+        slowFallingType.setRegistryName(com.exiledradio.updateaquaticbackport.common.VanillaIds.id("slow_falling"));
         longSlowFallingType = new PotionType(base, new PotionEffect(slowFalling, LONG_SLOW_FALLING_TICKS));
-        longSlowFallingType.setRegistryName(Content.id("long_slow_falling"));
+        longSlowFallingType.setRegistryName(com.exiledradio.updateaquaticbackport.common.VanillaIds.id("long_slow_falling"));
         event.getRegistry().registerAll(slowFallingType, longSlowFallingType);
     }
 

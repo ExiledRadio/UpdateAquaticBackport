@@ -158,11 +158,11 @@ public final class PhantomSelfTest implements SelfTest {
         c.ok(LootTableList.getAll().contains(PhantomContent.LOOT_TABLE), "loot table registered");
         Item membrane = ForgeRegistries.ITEMS.getValue(Content.id("phantom_membrane"));
         c.ok(membrane != null && membrane == PhantomContent.membrane(), "phantom_membrane item");
-        c.eq(PhantomContent.slowFalling(), ForgeRegistries.POTIONS.getValue(Content.id("slow_falling")), "slow_falling effect");
+        c.eq(PhantomContent.slowFalling(), ForgeRegistries.POTIONS.getValue(com.exiledradio.updateaquaticbackport.common.VanillaIds.id("slow_falling")), "slow_falling effect");
         c.ok(!PhantomContent.slowFalling().isBadEffect(), "slow falling is not a harmful effect");
         c.eq(0xFFEFD1, PhantomContent.slowFalling().getLiquidColor(), "slow falling color");
-        PotionType normal = ForgeRegistries.POTION_TYPES.getValue(Content.id("slow_falling"));
-        PotionType extended = ForgeRegistries.POTION_TYPES.getValue(Content.id("long_slow_falling"));
+        PotionType normal = ForgeRegistries.POTION_TYPES.getValue(com.exiledradio.updateaquaticbackport.common.VanillaIds.id("slow_falling"));
+        PotionType extended = ForgeRegistries.POTION_TYPES.getValue(com.exiledradio.updateaquaticbackport.common.VanillaIds.id("long_slow_falling"));
         c.ok(normal != null && normal == PhantomContent.slowFallingType(), "slow_falling potion type");
         c.ok(extended != null && extended == PhantomContent.longSlowFallingType(), "long_slow_falling potion type");
         c.eq(1800, normal.getEffects().get(0).getDuration(), "slow falling 1:30");

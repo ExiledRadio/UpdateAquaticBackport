@@ -169,7 +169,7 @@ public final class TurtleContent {
     private static PotionType potion(IForgeRegistry<PotionType> registry, String name, int ticks, int slowness, int resistance) {
         PotionType type = new PotionType("turtle_master",
                 new PotionEffect(MobEffects.SLOWNESS, ticks, slowness), new PotionEffect(MobEffects.RESISTANCE, ticks, resistance));
-        type.setRegistryName(Content.id(name));
+        type.setRegistryName(com.exiledradio.updateaquaticbackport.common.VanillaIds.id(name));
         registry.register(type);
         return type;
     }

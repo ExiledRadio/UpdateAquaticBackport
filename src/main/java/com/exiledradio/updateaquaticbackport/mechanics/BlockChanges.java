@@ -69,7 +69,7 @@ public final class BlockChanges {
         // How Did We Get Here? asks for 1.13's three effects (Backport Core 1.5.0's AllEffects edits the advancement);
         // each counts only while its stream registered it.
         for (String name : new String[] {"slow_falling", "conduit_power", "dolphins_grace"}) {
-            final net.minecraft.util.ResourceLocation id = new net.minecraft.util.ResourceLocation(UpdateAquaticBackport.MOD_ID, name);
+            final net.minecraft.util.ResourceLocation id = com.exiledradio.updateaquaticbackport.common.VanillaIds.id(name);
             com.exiledradio.backportcore.advancement.AllEffects.register(name,
                     () -> net.minecraftforge.fml.common.registry.ForgeRegistries.POTIONS.getValue(id));
         }

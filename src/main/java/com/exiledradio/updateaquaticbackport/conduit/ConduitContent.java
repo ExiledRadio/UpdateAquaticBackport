@@ -56,7 +56,7 @@ public final class ConduitContent {
     public static final SoundEvent DEACTIVATE = event("block.conduit.deactivate");
 
     /** Conduit Power; registered only when the stream is on, but always built so code may name it. */
-    public static final Potion CONDUIT_POWER = new PotionConduitPower().setRegistryName(Content.id("conduit_power"));
+    public static final Potion CONDUIT_POWER = new PotionConduitPower().setRegistryName(com.exiledradio.updateaquaticbackport.common.VanillaIds.id("conduit_power"));
 
     @Nullable
     private static BlockConduit conduit;
