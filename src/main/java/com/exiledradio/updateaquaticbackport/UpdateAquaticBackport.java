@@ -93,7 +93,10 @@ public final class UpdateAquaticBackport {
         com.exiledradio.updateaquaticbackport.trident.TridentContent.init();
         com.exiledradio.updateaquaticbackport.structure.StructureContent.init();
         com.exiledradio.updateaquaticbackport.mechanics.BlockChanges.init();
-        com.exiledradio.updateaquaticbackport.compat.HwylaNames.init();
+        // Only with Hwyla: HwylaNames implements its API, so loading it without Hwyla fails.
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("waila")) {
+            com.exiledradio.updateaquaticbackport.compat.HwylaNames.init();
+        }
     }
 
     @Mod.EventHandler
