@@ -1,3 +1,7 @@
+# 1.5.1
+
+*   Fixed: with Item My Hold - Reforged, the trident was held small by the end of its shaft, pointing up and out. It is now full size, gripped about a third of the way up the shaft, prongs up and leaning in a little, as current Java holds it, in either hand.
+
 # 1.5.0
 
 *   Without Fluidlogged API, seagrass, kelp, coral, sea pickles, bubble columns and the conduit now really hold water, through Backport Core 1.7.0's own waterlogging, instead of being the water themselves. Worlds that used the old stand-in water get their water moved into the blocks as they load.
