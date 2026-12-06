@@ -35,6 +35,14 @@ public final class BlocksHooks {
     }
 
     /**
+     * {@code BlockPumpkin.trySpawnGolem} returns at its head when this says so (the patch's fallback when another mod
+     * rewrote the method): the plain pumpkin builds no golem, as {@link #golemMatch} answers.
+     */
+    public static boolean noGolem(BlockPumpkin block) {
+        return block == Blocks.PUMPKIN && BlocksContent.carvedPumpkin() != null;
+    }
+
+    /**
      * {@code BlockPumpkin.trySpawnGolem} matches its golem patterns through this: no match for the plain
      * pumpkin (1.13's plain pumpkin builds nothing, however it was placed), vanilla's match for anything
      * else (the carved pumpkin, jack o'lanterns, other mods' subclasses).
