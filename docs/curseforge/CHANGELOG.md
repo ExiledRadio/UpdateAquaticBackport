@@ -1,3 +1,7 @@
+# 1.5.1
+
+*   Fixed: Hwyla (WAILA) showed seagrass, kelp and the other underwater blocks with no name when they were water blocks themselves (Backport Core's own waterlogging off, without Fluidlogged API). It names them, with the mod name, as it names other blocks.
+
 # 1.5.0
 
 *   Without Fluidlogged API, seagrass, kelp, coral, sea pickles, bubble columns and the conduit now really hold water, through Backport Core 1.7.0's own waterlogging, instead of being the water themselves. Worlds that used the old stand-in water get their water moved into the blocks as they load.

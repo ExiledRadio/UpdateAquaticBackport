@@ -62,6 +62,8 @@ dependencies {
     // CraftTweaker 4.1.20, the version Backport Core builds against: compile only, for mods.backport.WaterColors
     // (compat/crafttweaker), which CraftTweaker itself loads when it is installed. Nothing else refers to it.
     deobfProvided 'CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.718'
+    // Hwyla 1.8.26 (CurseForge 253449, file 2568751): compile only, for compat/HwylaNames, which Hwyla loads by IMC.
+    deobfProvided 'curse.maven:hwyla-253449:2568751'
 }
 
 // The mod carries a small coremod of its own (package asm, one transformer per patch, docs/PATCHES.md).
