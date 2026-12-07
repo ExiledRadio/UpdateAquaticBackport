@@ -517,9 +517,9 @@ public final class ParitySelfTest implements SelfTest {
         if (wanted == null) {
             return;
         }
-        Potion grace = ForgeRegistries.POTIONS.getValue(new ResourceLocation(UpdateAquaticBackport.MOD_ID, "dolphins_grace"));
-        Potion conduit = ForgeRegistries.POTIONS.getValue(new ResourceLocation(UpdateAquaticBackport.MOD_ID, "conduit_power"));
-        Potion falling = ForgeRegistries.POTIONS.getValue(new ResourceLocation(UpdateAquaticBackport.MOD_ID, "slow_falling"));
+        Potion grace = ForgeRegistries.POTIONS.getValue(new ResourceLocation("minecraft", "dolphins_grace"));
+        Potion conduit = ForgeRegistries.POTIONS.getValue(new ResourceLocation("minecraft", "conduit_power"));
+        Potion falling = ForgeRegistries.POTIONS.getValue(new ResourceLocation("minecraft", "slow_falling"));
         c.ok(wanted.containsKey(grace) && wanted.containsKey(conduit) && wanted.containsKey(falling),
                 "Dolphin's Grace, Conduit Power and Slow Falling are required: " + wanted.size() + " effects");
         Map<Potion, PotionEffect> has = new HashMap<>();

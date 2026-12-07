@@ -559,6 +559,12 @@ public final class PhantomSelfTest implements SelfTest {
 
         // Under a roof: none.
         c.fill(stand.add(-1, 3, -1), stand.add(1, 3, 1), Blocks.STONE.getDefaultState());
+        // Backport Core's light engine works a check once its chunk and the eight around it are loaded.
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                world.getChunk((stand.getX() >> 4) + dx, (stand.getZ() >> 4) + dz);
+            }
+        }
         world.checkLight(stand);
         int roofed = 0;
         for (int i = 0; i < 200; i++) {
