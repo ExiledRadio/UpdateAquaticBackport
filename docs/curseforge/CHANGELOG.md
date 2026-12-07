@@ -2,6 +2,9 @@
 
 *   Fixed: Hwyla (WAILA) showed seagrass, kelp and the other underwater blocks with no name when they were water blocks themselves (Backport Core's own waterlogging off, without Fluidlogged API). It names them, with the mod name, as it names other blocks.
 *   Fixed: with Item My Hold - Reforged, the trident was held small by the end of its shaft, pointing up and out. It is now full size, gripped about a third of the way up the shaft, prongs up and leaning in a little, as current Java holds it, in either hand.
+*   Effects and potions use current Java's `minecraft:` ids. Effects, potions and tipped arrows in existing worlds carry over.
+*   Pumpkin golems still build when another mod (such as Fixeroo) has changed how golems are built.
+*   Needs Backport Core 1.8.0 or later.
 
 # 1.5.0
 
