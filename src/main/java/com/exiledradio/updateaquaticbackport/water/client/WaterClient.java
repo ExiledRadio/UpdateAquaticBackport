@@ -207,12 +207,36 @@ public final class WaterClient {
      */
     @SubscribeEvent(priority = EventPriority.LOWEST) // after Fluidlogged API puts its models in (at LOW)
     public static void flatFluids(ModelBakeEvent event) {
-        for (net.minecraft.client.renderer.block.model.ModelResourceLocation key : new java.util.ArrayList<>(event.getModelRegistry().getKeys())) {
+        if (!net.minecraftforge.fml.common.Loader.isModLoaded("fluidlogged_api")) {
+            return;
+        }
+        // Only the fluid blocks' own model names. Never getObject over getKeys(): VintageFix bakes each model on its
+        // first getObject, so a walk over every key bakes the whole game's models at startup and holds them in memory.
+        java.util.Set<net.minecraft.client.renderer.block.model.ModelResourceLocation> keys = new java.util.LinkedHashSet<>();
+        net.minecraft.client.renderer.block.statemap.BlockStateMapper mapper =
+                event.getModelManager().getBlockModelShapes().getBlockStateMapper();
+        for (net.minecraft.block.Block block : net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS) {
+            try {
+                if (block instanceof net.minecraft.block.BlockLiquid) {
+                    // Fluidlogged API bakes vanilla-style liquids under "<block>#fluid"
+                    keys.add(new net.minecraft.client.renderer.block.model.ModelResourceLocation(block.getRegistryName(), "fluid"));
+                    keys.addAll(mapper.getVariants(block).values());
+                } else if (block instanceof net.minecraftforge.fluids.IFluidBlock) {
+                    keys.addAll(mapper.getVariants(block).values());
+                }
+            } catch (RuntimeException e) {
+                // a modded fluid block with a broken state mapper keeps its own model
+            }
+        }
+        int wrapped = 0;
+        for (net.minecraft.client.renderer.block.model.ModelResourceLocation key : keys) {
             net.minecraft.client.renderer.block.model.IBakedModel model = event.getModelRegistry().getObject(key);
             if (model != null && FLUIDLOGGED_MODEL.equals(model.getClass().getName()) && vanillaFluid(model)) {
                 event.getModelRegistry().putObject(key, new FlatFluid(model));
+                wrapped++;
             }
         }
+        UpdateAquaticBackport.LOGGER.info("Fluid models lit flat: {} of {} fluid model names", wrapped, keys.size());
     }
 
     /** Vanilla's water or lava, by the sprite (Fluidlogged API's model keys don't name the fluid). */
