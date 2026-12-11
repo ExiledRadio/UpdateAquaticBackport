@@ -8,6 +8,11 @@ import net.minecraft.block.properties.PropertyBool;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.IProjectile;
+import net.minecraft.entity.item.EntityEnderPearl;
+import net.minecraft.entity.projectile.EntityFireball;
+import net.minecraft.entity.projectile.EntityFishHook;
+import com.exiledradio.backportcore.waterlog.Waterlogging;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -39,8 +44,11 @@ import java.util.Random;
  * <ul>
  *   <li>{@link #DRAG} true is a whirlpool, false an upward column. Stored in metadata: 0 drag, 1 upward.</li>
  *   <li>Entities inside are pushed (1.14.4's numbers, unchanged today): upward +0.06 per collision up to
- *       0.7, downward -0.03 down to -0.3, and their fall distance resets. In the top block, under air,
- *       upward +0.1 up to 1.8 and downward -0.03 down to -0.9, with splash and bubble particles.</li>
+ *       0.7, downward -0.03 down to -0.3, and their fall distance resets. In the top block, under
+ *       nothing (no collision box, no fluid), upward +0.1 up to 1.8 and downward -0.03 down to -0.9, with splash and
+ *       bubble particles. Projectiles other than the ender pearl get the same push without a cap (today's
+ *       {@code Projectile}); thrown ones meet the column through Backport Core's patch P180 (1.16.2's pearls in
+ *       columns, the pearl stasis chamber).</li>
  *   <li>A boat on top of a column rocks instead of being pushed, and after 60 ticks is thrown up or sinks
  *       ({@link BoatRocking}).</li>
  *   <li>Today's column changes as one: a change below, or a new water source above, schedules this block
@@ -98,8 +106,11 @@ public class BlockBubbleColumn extends BlockUnderwater {
     @Override
     public void onEntityCollision(World world, BlockPos pos, IBlockState state, Entity entity) {
         boolean drag = state.getValue(DRAG);
-        if (world.isAirBlock(pos.up())) {
-            if (entity instanceof EntityBoat) {
+        boolean projectile = isUnclampedProjectile(entity);
+        if (nothingAbove(world, pos.up())) {
+            if (projectile) {
+                entity.motionY += drag ? -0.03 : 0.1;
+            } else if (entity instanceof EntityBoat) {
                 BoatRocking.touch((EntityBoat) entity, drag);
                 if (world.isRemote) {
                     Random rand = world.rand;
@@ -123,9 +134,32 @@ public class BlockBubbleColumn extends BlockUnderwater {
                 }
             }
         } else {
-            entity.motionY = drag ? Math.max(-0.3, entity.motionY - 0.03) : Math.min(0.7, entity.motionY + 0.06);
+            if (projectile) {
+                entity.motionY += drag ? -0.03 : 0.06;
+            } else {
+                entity.motionY = drag ? Math.max(-0.3, entity.motionY - 0.03) : Math.min(0.7, entity.motionY + 0.06);
+            }
             entity.fallDistance = 0.0F;
         }
+    }
+
+    /**
+     * Today's {@code entityInside}: the top of the column is the one under a block with no collision box and no fluid
+     * (an open sign or a torch counts as nothing; a trapdoor or water does not).
+     */
+    static boolean nothingAbove(World world, BlockPos above) {
+        IBlockState state = world.getBlockState(above);
+        return state.getCollisionBoundingBox(world, above) == Block.NULL_AABB && !state.getMaterial().isLiquid()
+                && !Waterlogging.hasWater(world, above);
+    }
+
+    /**
+     * Today's {@code Projectile} adds the column's push without a cap (an arrow only while flying, which is when 1.12.2's
+     * arrow meets its blocks); the thrown ender pearl keeps the capped push of every other entity, so it can hover.
+     */
+    static boolean isUnclampedProjectile(Entity entity) {
+        return (entity instanceof IProjectile || entity instanceof EntityFishHook || entity instanceof EntityFireball)
+                && !(entity instanceof EntityEnderPearl);
     }
 
     // ------------------------------------------------------------------------------------------
