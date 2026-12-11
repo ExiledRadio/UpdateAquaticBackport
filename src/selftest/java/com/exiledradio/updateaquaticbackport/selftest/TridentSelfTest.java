@@ -196,7 +196,7 @@ public final class TridentSelfTest implements SelfTest {
         int[] max = {3, 3, 5, 1};
         Enchantment.Rarity[] rarity = {Enchantment.Rarity.UNCOMMON, Enchantment.Rarity.RARE, Enchantment.Rarity.RARE, Enchantment.Rarity.VERY_RARE};
         for (int i = 0; i < all.length; i++) {
-            Enchantment e = ForgeRegistries.ENCHANTMENTS.getValue(Content.id(names[i]));
+            Enchantment e = ForgeRegistries.ENCHANTMENTS.getValue(new net.minecraft.util.ResourceLocation("minecraft", names[i]));
             c.ok(e == all[i], "enchantment " + names[i]);
             c.eq(max[i], all[i].getMaxLevel(), names[i] + " max level");
             c.eq(rarity[i], all[i].getRarity(), names[i] + " rarity");
