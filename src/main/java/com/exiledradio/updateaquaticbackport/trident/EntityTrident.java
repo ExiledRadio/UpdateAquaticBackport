@@ -285,6 +285,9 @@ public class EntityTrident extends EntityArrow implements IEntityAdditionalSpawn
             if (this.world.canSeeSky(at)) {
                 EntityLightningBolt bolt = new EntityLightningBolt(this.world, at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D, false);
                 Channeling.remember(bolt, owner instanceof EntityPlayerMP ? (EntityPlayerMP) owner : null);
+                if (owner instanceof EntityPlayerMP) {
+                    com.exiledradio.backportcore.advancement.ModernTriggers.lightningCause(bolt, (EntityPlayerMP) owner);
+                }
                 this.world.addWeatherEffect(bolt);
                 sound = TridentSounds.TRIDENT_THUNDER;
                 volume = 5.0F;

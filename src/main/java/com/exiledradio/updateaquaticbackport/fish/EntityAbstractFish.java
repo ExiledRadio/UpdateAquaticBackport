@@ -310,6 +310,7 @@ public abstract class EntityAbstractFish extends EntityCreature implements IAnim
         this.writeBucketData(filled);
         if (player instanceof EntityPlayerMP && !(player instanceof FakePlayer)) {
             FishTriggers.FILLED_BUCKET.trigger((EntityPlayerMP) player, filled);
+            com.exiledradio.backportcore.advancement.ModernTriggers.filledBucket((EntityPlayerMP) player, filled);
         }
         if (player.capabilities.isCreativeMode) {
             // Current Java (ItemUtils.createFilledResult without duplicate prevention): creative keeps the

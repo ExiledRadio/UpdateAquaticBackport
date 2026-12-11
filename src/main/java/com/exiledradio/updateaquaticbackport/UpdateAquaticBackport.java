@@ -34,7 +34,7 @@ import org.apache.logging.log4j.Logger;
         acceptedMinecraftVersions = "[1.12.2]",
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/updateaquaticbackport.json",
-        dependencies = "required-after:backportcore@[1.8.0,)"
+        dependencies = "required-after:backportcore@[1.9.0,)"
 )
 public final class UpdateAquaticBackport {
 
@@ -73,6 +73,8 @@ public final class UpdateAquaticBackport {
         // This mod's spawn eggs in Miscellaneous where vanilla lists each mob's (Backport Core's creative placement).
         com.exiledradio.backportcore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
         NetworkHandler.init();
+        // Today's triggers pack advancements may use; Backport Core tests their conditions (lightning and buckets are Core's own).
+        com.exiledradio.backportcore.advancement.ModernTrigger.handles("minecraft:channeled_lightning");
         com.exiledradio.updateaquaticbackport.lookfeel.LookAndFeel.preInit();
         // Axe stripping is Backport Core's since 1.3.1 (the stripped logs are its shared blocks); this mod's switch.
         com.exiledradio.backportcore.shared.SharedBlocks.axeStripping(() -> ModConfig.woodset.axeStripping);
