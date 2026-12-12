@@ -105,6 +105,15 @@ public final class FlatSelfTest implements SelfTest {
         int poolChunkX = (pool.getX() >> 4) - 1;
         int poolChunkZ = (pool.getZ() >> 4) - 1;
         BlockPos from = new BlockPos(pool.getX() - 24, 0, pool.getZ() - 24);
+        // The box reaches past the test areas into chunks nothing has loaded. Loading a chunk populates its loaded
+        // neighbors (Chunk.populate), and a chunk's population writes into the chunk east and south of it too, so
+        // scanning unloaded chunks would count a chunk before its neighbors' population lands in it. Load every
+        // chunk whose population reaches the box, and the ones each needs to populate, first.
+        for (int x = (from.getX() >> 4) - 1; x <= ((from.getX() + 63) >> 4) + 1; x++) {
+            for (int z = (from.getZ() >> 4) - 1; z <= ((from.getZ() + 63) >> 4) + 1; z++) {
+                world.getChunk(x, z);
+            }
+        }
         Map<String, Integer> before = scan(world, from.getX(), from.getZ(), 64, 64, 0, 256);
 
         WorldInfo info = world.getWorldInfo();
