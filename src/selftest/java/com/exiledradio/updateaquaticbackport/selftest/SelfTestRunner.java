@@ -54,6 +54,7 @@ public final class SelfTestRunner {
             new TridentSelfTest(),
             new ConduitSelfTest(),
             new BubbleSelfTest(),
+            new PearlSelfTest(),
             new OceanSelfTest(),
             new BopOceanSelfTest(),
             new BlocksSelfTest(),
