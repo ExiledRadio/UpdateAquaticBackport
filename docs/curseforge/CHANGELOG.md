@@ -1,3 +1,7 @@
+# Next version
+
+*   Fixed: double chests in newly generated structures could stay two small chests.
+
 # 1.5.1
 
 *   Fixed: Hwyla (WAILA) showed seagrass, kelp and the other underwater blocks with no name when they were water blocks themselves (Backport Core's own waterlogging off, without Fluidlogged API). It names them, with the mod name, as it names other blocks.

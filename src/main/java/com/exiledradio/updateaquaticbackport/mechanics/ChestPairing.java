@@ -32,7 +32,8 @@ import javax.annotation.Nullable;
  *
  * <p>Stored in the chest tile entity's Forge data ({@code getTileData()}, saved with it and sent to clients with the
  * chunk) under {@link #KEY}: -1 single, else the {@link EnumFacing#getIndex() index} of the direction to the other
- * half. A chest without it (from before this, or placed by a structure or command) pairs as
+ * half. Backport Core's structures store it from the files' {@code type}. A chest without it (from before this, or placed by
+ * another structure or a command) pairs as
  * 1.12.2 would, with a neighbor of the same kind that has no stored pairing either and pairs back; the server then
  * stores that. A stored pairing counts only while the other half stores the way back to it.
  *
@@ -149,13 +150,12 @@ public final class ChestPairing {
         if (pick != null && legacyPick(world, pos.offset(pick), block) != pick.getOpposite()) {
             pick = null;
         }
-        if (world instanceof World && !((World) world).isRemote && ((World) world).isAreaLoaded(pos, 2)) {
+        // A chest with nothing to pair with stays unstored: while a structure is built, its other half may be next.
+        if (pick != null && world instanceof World && !((World) world).isRemote && ((World) world).isAreaLoaded(pos, 2)) {
             store(chest, pick);
-            if (pick != null) {
-                TileEntityChest other = chestAt(world, pos.offset(pick), block);
-                if (other != null) {
-                    store(other, pick.getOpposite());
-                }
+            TileEntityChest other = chestAt(world, pos.offset(pick), block);
+            if (other != null) {
+                store(other, pick.getOpposite());
             }
         }
         return pick;
