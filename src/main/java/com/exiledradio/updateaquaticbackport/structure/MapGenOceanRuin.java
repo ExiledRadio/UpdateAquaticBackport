@@ -84,7 +84,7 @@ public class MapGenOceanRuin extends ScatteredStructure {
 
     @Override
     protected StructureStart getStructureStart(int chunkX, int chunkZ) {
-        return new Start(this.world, this.rand, chunkX, chunkZ);
+        return new Start(this.world, StructureContent.random(this.world, this.rand, chunkX, chunkZ), chunkX, chunkZ);
     }
 
     /**

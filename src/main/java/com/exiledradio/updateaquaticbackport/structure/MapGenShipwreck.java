@@ -75,7 +75,7 @@ public class MapGenShipwreck extends ScatteredStructure {
 
     @Override
     protected StructureStart getStructureStart(int chunkX, int chunkZ) {
-        return new Start(this.world, this.rand, chunkX, chunkZ);
+        return new Start(this.world, StructureContent.random(this.world, this.rand, chunkX, chunkZ), chunkX, chunkZ);
     }
 
     public static class Start extends StructureStart {

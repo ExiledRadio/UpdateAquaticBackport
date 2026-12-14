@@ -135,6 +135,15 @@ public final class StructureContent {
                 && FlatWorlds.structure(world, kind);
     }
 
+    /**
+     * The random a start is laid out with: 1.12.2's, which has drawn one number more than today's when it comes here, or
+     * in a data pack's world, which is today's block for block, today's.
+     */
+    static java.util.Random random(World world, java.util.Random own, int chunkX, int chunkZ) {
+        return com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)
+                ? com.exiledradio.backportcore.structure.StructureRandoms.start(world.getSeed(), chunkX, chunkZ) : own;
+    }
+
     /** @return the red X map decoration (1.13's buried treasure marker) */
     public static MapDecoration.Type redX() {
         return redX != null ? redX : MapDecoration.Type.TARGET_X;
