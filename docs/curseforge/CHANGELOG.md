@@ -1,8 +1,12 @@
-# Next version
+# 1.6.0
 
-*   New superflat worlds (needs Backport Core 1.9.0): Water World has shipwrecks and ocean ruins where current Java puts them, with bubble columns over their magma.
-*   Item frames on floors and ceilings can be invisible or fixed, and can share a block with a frame that faces another way, as in current Java. Needs Backport Core 1.9.0.
+*   Bubble columns carry ender pearls and other thrown projectiles. A soul sand column holds a pearl at its top, so stasis chambers work. They need Tricky Trials or Game Drops Backport too.
+*   Item frames on floors and ceilings can be invisible or fixed, and can share a block with a frame that faces another way, as in current Java.
+*   Data pack advancements can test for Channeling strikes and bucketed fish.
+*   New superflat worlds: Water World has shipwrecks and ocean ruins, where current Java puts them.
+*   Faster startup with VintageFix and Fluidlogged API.
 *   Fixed: double chests in newly generated structures could stay two small chests.
+*   Needs Backport Core 1.9.0 or later.
 
 # 1.5.1
 
