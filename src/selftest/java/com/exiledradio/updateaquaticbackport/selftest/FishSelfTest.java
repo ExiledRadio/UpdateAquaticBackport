@@ -170,6 +170,9 @@ public final class FishSelfTest implements SelfTest {
             double startX = fish.posX, startZ = fish.posZ;
             double moved = 0;
             for (int t = 0; t < 800; t++) {
+                // A mob no player has been near for 100 ticks starts no stroll; nobody is near here.
+                net.minecraftforge.fml.relauncher.ReflectionHelper.setPrivateValue(net.minecraft.entity.EntityLivingBase.class, fish, 0,
+                        "idleTime", "field_70708_bq");
                 this.tick(world, fish);
                 moved = Math.max(moved, Math.hypot(fish.posX - startX, fish.posZ - startZ));
             }

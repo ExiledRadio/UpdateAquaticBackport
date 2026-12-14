@@ -534,11 +534,17 @@ public final class ParitySelfTest implements SelfTest {
 
     // ------------------------------------------------------------------------------------------ commands
 
+    /** Core 1.9.0 puts today's syntax behind a command both have; the one before it still runs first. */
+    private static ICommand behindCore(ICommand command) {
+        return command instanceof com.exiledradio.backportcore.mcfunction.TopLevelCommands.Fallback
+                ? ((com.exiledradio.backportcore.mcfunction.TopLevelCommands.Fallback) command).vanilla() : command;
+    }
+
     private void commands(Check c) throws Exception {
         c.section("commands");
         Map<String, ICommand> commands = c.world.getMinecraftServer().getCommandManager().getCommands();
-        c.ok(commands.get("time") instanceof Commands113.Time, "/time is 1.13's");
-        c.ok(commands.get("give") instanceof Commands113.Give, "/give is 1.13's");
+        c.ok(behindCore(commands.get("time")) instanceof Commands113.Time, "/time is 1.13's");
+        c.ok(behindCore(commands.get("give")) instanceof Commands113.Give, "/give is 1.13's");
         long time = c.world.getWorldTime();
         try {
             new Commands113.Time().execute(c.world.getMinecraftServer(), c.world.getMinecraftServer(), new String[] {"set", "noon"});
