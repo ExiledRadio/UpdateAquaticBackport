@@ -302,7 +302,7 @@ public final class WaterClient {
             if (cached == null) {
                 cached = new java.util.ArrayList<>();
                 for (net.minecraft.client.renderer.block.model.BakedQuad q : this.originalModel.getQuads(state, side, rand)) {
-                    boolean water = !q.hasTintIndex() && q.getSprite() != null && "minecraft:blocks/water_still".equals(q.getSprite().getIconName());
+                    boolean water = q.getTintIndex() != 0 && q.getSprite() != null && "minecraft:blocks/water_still".equals(q.getSprite().getIconName());
                     cached.add(water ? new net.minecraft.client.renderer.block.model.BakedQuad(q.getVertexData(), 0, q.getFace(), q.getSprite(),
                             q.shouldApplyDiffuseLighting(), q.getFormat()) : q);
                 }
