@@ -131,7 +131,7 @@ public final class StructureContent {
      * superflat world only with a preset that lists them, as today's Water World ({@link FlatWorlds#structure}).
      */
     public static boolean generates(World world, String kind) {
-        return world.provider.getDimension() == 0 && world.getWorldInfo().isMapFeaturesEnabled()
+        return (world.provider.getDimension() == 0 || com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world)) && world.getWorldInfo().isMapFeaturesEnabled()
                 && FlatWorlds.structure(world, kind);
     }
 
