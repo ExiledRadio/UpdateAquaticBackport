@@ -73,6 +73,7 @@ public final class UpdateAquaticBackport {
         // This mod's spawn eggs in Miscellaneous where vanilla lists each mob's (Backport Core's creative placement).
         com.exiledradio.backportcore.creative.CreativePlacement.placeSpawnEggs(MOD_ID);
         NetworkHandler.init();
+        com.exiledradio.updateaquaticbackport.common.VanillaSounds.init();
         // Today's triggers pack advancements may use; Backport Core tests their conditions (lightning and buckets are Core's own).
         com.exiledradio.backportcore.advancement.ModernTrigger.handles("minecraft:channeled_lightning");
         com.exiledradio.updateaquaticbackport.lookfeel.LookAndFeel.preInit();

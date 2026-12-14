@@ -3,6 +3,7 @@
 *   New superflat worlds (needs Backport Core 1.9.0): Water World has shipwrecks and ocean ruins where current Java puts them, with bubble columns over their magma.
 *   Item frames on floors and ceilings can be invisible or fixed, and can share a block with a frame that faces another way, as in current Java. Needs Backport Core 1.9.0.
 *   Fixed: double chests in newly generated structures could stay two small chests.
+*   **1.13's sounds**: wooden doors, trapdoors and fence gates have their 1.13 recordings, swimming has 14 more sounds, hitting the water fast makes the big splash, there is one more cave sound, and the Nether portal's hum stops 10 blocks away. Needs Backport Core 1.9.0. Switch: Newer Sounds, in Core's Look and Feel settings (on).
 
 # 1.5.1
 

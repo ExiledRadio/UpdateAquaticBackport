@@ -1446,5 +1446,13 @@
       "updateaquaticbackport:block/beacon/power3"
     ],
     "subtitle": "subtitles.updateaquaticbackport.block.beacon.power_select"
+  },
+  "entity.player.splash.high_speed": {
+    "sounds": [
+      {
+        "name": "updateaquaticbackport:liquid/heavy_splash"
+      }
+    ],
+    "subtitle": "subtitles.updateaquaticbackport.entity.generic.splash"
   }
 }
