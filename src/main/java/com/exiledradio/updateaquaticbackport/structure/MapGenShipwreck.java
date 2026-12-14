@@ -94,8 +94,12 @@ public class MapGenShipwreck extends ScatteredStructure {
                 Rotation rotation = Rotation.values()[random.nextInt(Rotation.values().length)];
                 ResourceLocation[] files = beached ? BEACHED : OCEAN;
                 ResourceLocation file = files[random.nextInt(files.length)];
+                boolean today = com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world);
                 ShipwreckPiece piece = new ShipwreckPiece(file, new BlockPos(chunkX << 4, 90, chunkZ << 4), rotation,
-                        beached, random);
+                        beached, today ? new Random(0L) : random);
+                if (today) {
+                    piece.byPosition();
+                }
                 piece.settle(heights, random);
                 this.components.add(piece);
             }

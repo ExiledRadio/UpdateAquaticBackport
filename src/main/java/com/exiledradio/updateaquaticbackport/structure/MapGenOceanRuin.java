@@ -98,6 +98,7 @@ public class MapGenOceanRuin extends ScatteredStructure {
     }
 
     public static class Start extends StructureStart {
+        private boolean today;
 
         /** For loading. */
         public Start() {
@@ -110,6 +111,7 @@ public class MapGenOceanRuin extends ScatteredStructure {
             if (warm != null && heights != null) {
                 BlockPos origin = new BlockPos(chunkX << 4, 90, chunkZ << 4);
                 Rotation rotation = rotation(random);
+                this.today = com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world);
                 // Today's OceanRuinPieces.addPieces.
                 boolean large = random.nextFloat() <= LARGE_PROBABILITY;
                 addPiece(origin, rotation, random, warm, large, large ? 0.9F : 0.8F);
@@ -169,17 +171,24 @@ public class MapGenOceanRuin extends ScatteredStructure {
         private void addPiece(BlockPos at, Rotation rotation, Random random, boolean warm, boolean large, float integrity) {
             if (warm) {
                 ResourceLocation[] files = large ? BIG_WARM : WARM;
-                this.components.add(new OceanRuinPiece(files[random.nextInt(files.length)], at, rotation, integrity,
-                        true, large, random));
+                add(files[random.nextInt(files.length)], at, rotation, integrity, true, large, random);
                 return;
             }
             ResourceLocation[] brick = large ? BIG_BRICK : BRICK;
             ResourceLocation[] cracked = large ? BIG_CRACKED : CRACKED;
             ResourceLocation[] mossy = large ? BIG_MOSSY : MOSSY;
             int i = random.nextInt(brick.length);
-            this.components.add(new OceanRuinPiece(brick[i], at, rotation, integrity, false, large, random));
-            this.components.add(new OceanRuinPiece(cracked[i], at, rotation, 0.7F, false, large, random));
-            this.components.add(new OceanRuinPiece(mossy[i], at, rotation, 0.5F, false, large, random));
+            add(brick[i], at, rotation, integrity, false, large, random);
+            add(cracked[i], at, rotation, 0.7F, false, large, random);
+            add(mossy[i], at, rotation, 0.5F, false, large, random);
+        }
+
+        private void add(ResourceLocation file, BlockPos at, Rotation rotation, float integrity, boolean warm, boolean large, Random random) {
+            OceanRuinPiece piece = new OceanRuinPiece(file, at, rotation, integrity, warm, large, this.today ? new Random(0L) : random);
+            if (this.today) {
+                piece.byPosition();
+            }
+            this.components.add(piece);
         }
 
         @Override
