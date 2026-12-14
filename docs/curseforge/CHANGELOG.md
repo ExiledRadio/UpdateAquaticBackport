@@ -1,5 +1,6 @@
 # Next version
 
+*   New superflat worlds (needs Backport Core 1.9.0): Water World has shipwrecks and ocean ruins where current Java puts them, with bubble columns over their magma.
 *   Item frames on floors and ceilings can be invisible or fixed, and can share a block with a frame that faces another way, as in current Java. Needs Backport Core 1.9.0.
 *   Fixed: double chests in newly generated structures could stay two small chests.
 

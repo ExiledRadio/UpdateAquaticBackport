@@ -150,6 +150,18 @@ public final class FlatSelfTest implements SelfTest {
                     PopulateChunkEvent.Populate.EventType.ICE);
             MinecraftForge.TERRAIN_GEN_BUS.post(freeze);
             c.ok(freeze.getResult() != Event.Result.DENY, "pretending: no freezing pass of this mod's");
+
+            // Today's Water World: structures by name, and columns over their magma without decoration.
+            options.set(info, OCEAN + "modern,ocean_ruin,shipwreck");
+            FlatWorlds.forget(world);
+            c.eq(StructureContent.enabled(), StructureContent.generates(world, Structures.SHIPWRECK), "pretending: today's preset lists shipwrecks");
+            c.ok(!StructureContent.generates(world, Structures.BURIED_TREASURE), "pretending: and no buried treasure");
+            new BubbleGenerator().generate(random, poolChunkX, poolChunkZ, world, generator, world.getChunkProvider());
+            if (BubbleContent.column() != null) {
+                c.eq(BubbleContent.column(), world.getBlockState(pool.add(2, 1, 2)).getBlock(),
+                        "pretending: today's presets have bubble columns");
+                world.setBlockState(pool.add(2, 1, 2), Blocks.WATER.getDefaultState(), 2);
+            }
         } finally {
             type.set(info, oldType);
             options.set(info, oldOptions);

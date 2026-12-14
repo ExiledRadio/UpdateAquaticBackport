@@ -127,9 +127,8 @@ public final class StructureContent {
     }
 
     /**
-     * Today's ocean structures are the overworld's, only where the world generates structures, and never in a
-     * superflat world: 1.12's presets have no option for them, as today's default presets list none
-     * ({@link FlatWorlds#structure}).
+     * Today's ocean structures are the overworld's, only where the world generates structures, and in a
+     * superflat world only with a preset that lists them, as today's Water World ({@link FlatWorlds#structure}).
      */
     public static boolean generates(World world, String kind) {
         return world.provider.getDimension() == 0 && world.getWorldInfo().isMapFeaturesEnabled()

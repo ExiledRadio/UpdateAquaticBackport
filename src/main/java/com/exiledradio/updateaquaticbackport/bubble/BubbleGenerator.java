@@ -22,7 +22,7 @@ import java.util.Random;
  * the others ({@link BubbleContent#GENERATOR_WEIGHT}) and looks at the area they have just populated.
  *
  * <p>Nothing happens in dimensions where water boils away (the Nether's soul sand), or with
- * {@code bubbles.generate} off, nor in a superflat world without {@code decoration} (Backport Core's
+ * {@code bubbles.generate} off, nor in an older superflat world without {@code decoration} (Backport Core's
  * {@code FlatWorlds}). The scan reads block storage directly and skips empty sections.
  *
  * <p>In Caves &amp; Cliffs Backport's 1.18 worlds this still runs: 1.18.2 post-processes the magma its
@@ -34,8 +34,9 @@ public final class BubbleGenerator implements IWorldGenerator {
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world, IChunkGenerator generator, IChunkProvider provider) {
         if (!ModConfig.bubbles.generate || BubbleContent.column() == null || world.provider.doesWaterVaporize()
-                || !FlatWorlds.decoration(world)) {
-            // A superflat world without decoration gets no features (1.12's ChunkGeneratorFlat).
+                || !FlatWorlds.decoration(world) && !FlatWorlds.modern(world)) {
+            // A superflat world made before 1.9.0 without decoration gets none. Today the magma of its ocean ruins
+            // has columns, as chunks finish all magma the same way.
             return;
         }
         formInArea(world, chunkX * 16 + 8, chunkZ * 16 + 8);
