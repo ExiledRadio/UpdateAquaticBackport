@@ -293,12 +293,20 @@ public final class FlatSelfTest implements SelfTest {
     // ---------------------------------------------------------------------------------------------- shared
 
     /**
-     * Neither Core nor this mod generates or finds any of the three ocean structures.
+     * Neither Core nor this mod generates or finds any of the three ocean structures, but for those that today's preset
+     * of a real superflat world lists (today's Water World: shipwrecks and ocean ruins).
      *
      * @param fresh a real superflat world, whose structure instances were first asked for as superflat
      */
     private static void structures(Check c, WorldServer world, String where, boolean fresh) throws Exception {
+        String preset = fresh ? world.getWorldInfo().getGeneratorOptions() : "";
         for (String kind : KINDS) {
+            if (listed(preset, kind)) {
+                c.ok(StructureContent.generates(world, kind), where + ": " + kind + ", which the preset lists, generates");
+                c.ok(ScatteredStructure.of(world, kind) != null, where + ": " + kind + " has an instance");
+                c.ok(Structures.nearest(world, kind, world.getSpawnPoint(), 64) != null, where + ": a " + kind + " near spawn");
+                continue;
+            }
             c.ok(!StructureContent.generates(world, kind), where + ": " + kind + " does not generate");
             if (fresh) {
                 // Core keeps each world's instance; the suite's world made its own before it pretended.
@@ -313,8 +321,19 @@ public final class FlatSelfTest implements SelfTest {
             } catch (StructureLocate.Unavailable e) {
                 // Unavailable is not found.
             }
-            c.ok(found == null, where + ": /locate structure " + id + " finds none");
+            // Its deep ocean has no beach and no warm water.
+            if (!id.endsWith("_beached") && !id.endsWith("_warm") && (listed(preset, "shipwreck") && id.contains("shipwreck")
+                    || listed(preset, "ocean_ruin") && id.contains("ocean_ruin"))) {
+                c.ok(found != null, where + ": /locate structure " + id + " finds one");
+            } else {
+                c.ok(found == null, where + ": /locate structure " + id + " finds none");
+            }
         }
+    }
+
+    /** @return whether a preset made for today's rules lists this structure */
+    private static boolean listed(String preset, String kind) {
+        return preset.contains("modern") && preset.contains(kind);
     }
 
     /**
