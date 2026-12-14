@@ -1,9 +1,9 @@
 package com.exiledradio.updateaquaticbackport.mechanics;
 
+import com.exiledradio.backportcore.entity.HangingRules;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.block.BlockRedstoneDiode;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityHanging;
 import net.minecraft.entity.item.EntityItemFrame;
 import net.minecraft.nbt.NBTTagCompound;
@@ -12,8 +12,6 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.registry.IEntityAdditionalSpawnData;
-
-import java.util.List;
 
 /**
  * 1.13's item frame on a floor or a ceiling (17w50a). 1.12.2's {@code EntityHanging} takes only the four
@@ -95,6 +93,9 @@ public class EntityFloorItemFrame extends EntityItemFrame implements IEntityAddi
 
     @Override
     public boolean onValidSurface() {
+        if (HangingRules.isFixed(this)) {
+            return true;
+        }
         if (!this.world.getCollisionBoxes(this, this.getEntityBoundingBox()).isEmpty()) {
             return false;
         }
@@ -105,13 +106,7 @@ public class EntityFloorItemFrame extends EntityItemFrame implements IEntityAddi
         if (!holds) {
             return false;
         }
-        List<Entity> others = this.world.getEntitiesWithinAABBExcludingEntity(this, this.getEntityBoundingBox());
-        for (Entity other : others) {
-            if (other instanceof EntityHanging) {
-                return false;
-            }
-        }
-        return true;
+        return HangingRules.inTheWay(this.world, this, this.getEntityBoundingBox(), e -> e instanceof EntityHanging).isEmpty();
     }
 
     @Override

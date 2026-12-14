@@ -1,5 +1,6 @@
 # Next version
 
+*   Item frames on floors and ceilings can be invisible or fixed, and can share a block with a frame that faces another way, as in current Java. Needs Backport Core 1.9.0.
 *   Fixed: double chests in newly generated structures could stay two small chests.
 
 # 1.5.1
