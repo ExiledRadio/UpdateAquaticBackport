@@ -6,6 +6,7 @@
 *   New superflat worlds: Water World has shipwrecks and ocean ruins, where current Java puts them.
 *   Faster startup with VintageFix and Fluidlogged API.
 *   Fixed: double chests in newly generated structures could stay two small chests.
+*   1.13's sounds: new wooden door, trapdoor and fence gate recordings, more swimming sounds, a big splash when you hit the water fast, one more cave sound, and the Nether portal's hum stops 10 blocks away. Setting: Core's Newer Sounds (on).
 *   Needs Backport Core 1.9.0 or later.
 
 # 1.5.1
