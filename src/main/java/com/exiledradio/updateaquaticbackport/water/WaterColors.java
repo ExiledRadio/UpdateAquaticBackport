@@ -72,8 +72,11 @@ public final class WaterColors {
     private static final int LUKEWARM_WATER = 0x45ADF2, LUKEWARM_FOG = 0x041633;
     private static final int WARM_WATER = 0x43D5EE, WARM_FOG = 0x041F33;
 
-    /** {water, fog} for vanilla's biomes that differ from the default. */
-    private static Map<Biome, int[]> vanilla;
+    /**
+     * {water, fog} for vanilla's biomes that differ from the default. Volatile and read without a lock: every water
+     * tint asks for it, from all of the chunk builder threads at once (a lock on each read held them in a line).
+     */
+    private static volatile Map<Biome, int[]> vanilla;
 
     /** {water, fog} for our ocean biomes, by registry path. */
     private static final Map<String, int[]> OURS = new HashMap<String, int[]>();
@@ -207,7 +210,12 @@ public final class WaterColors {
         return v == null ? null : v.clone();
     }
 
-    private static synchronized Map<Biome, int[]> vanilla() {
+    private static Map<Biome, int[]> vanilla() {
+        Map<Biome, int[]> v = vanilla;
+        return v != null ? v : buildVanilla();
+    }
+
+    private static synchronized Map<Biome, int[]> buildVanilla() {
         if (vanilla == null) {
             Map<Biome, int[]> m = new IdentityHashMap<Biome, int[]>();
             for (Biome b : new Biome[] {Biomes.SWAMPLAND, Biomes.MUTATED_SWAMPLAND}) {
