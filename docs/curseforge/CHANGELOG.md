@@ -1,3 +1,7 @@
+# 1.6.1
+
+*   New setting: kelp and seagrass can stand still instead of swaying (Kelp, Sway). Turning it off can help the frame rate on some graphics cards, and it takes effect at once.
+
 # 1.6.0
 
 *   Bubble columns carry ender pearls and other thrown projectiles. A soul sand column holds a pearl at its top, so stasis chambers work. They need Tricky Trials or Game Drops Backport too.

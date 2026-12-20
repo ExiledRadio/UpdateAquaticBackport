@@ -133,6 +133,11 @@ public final class ModConfig {
         @Config.Comment("Kelp and seagrass generate in oceans and rivers in newly generated chunks.")
         @Config.LangKey("config.updateaquaticbackport.kelp.generate")
         public boolean generate = true;
+
+        @Config.Comment({"Kelp and seagrass sway, as in 1.13 (animated textures). Off, they stand still, which is faster",
+                "on some graphics cards. Client only."})
+        @Config.LangKey("config.updateaquaticbackport.kelp.animated")
+        public boolean animated = true;
     }
 
     public static final class Coral {
