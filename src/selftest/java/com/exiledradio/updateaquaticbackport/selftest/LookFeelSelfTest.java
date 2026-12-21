@@ -58,7 +58,7 @@ public final class LookFeelSelfTest implements SelfTest {
         net.minecraft.util.SoundEvent music = net.minecraft.util.SoundEvent.REGISTRY.getObject(new ResourceLocation(ID, "music.under_water"));
         c.ok(music != null && music == com.exiledradio.updateaquaticbackport.common.SharedSounds.MUSIC_UNDER_WATER, "music.under_water is registered");
         for (String track : new String[] {"axolotl", "dragon_fish", "shuniji"}) {
-            c.ok(LookFeelSelfTest.class.getResource("/assets/" + ID + "/sounds/music/game/water/" + track + ".ogg") != null, track + ".ogg is in the jar");
+            c.ok(soundListed(ID + "/music/game/water/" + track + ".ogg"), track + ".ogg is one Core downloads");
         }
         c.ok(com.exiledradio.backportcore.presentation.VanillaRevisions.anaglyphRemoved() && com.exiledradio.backportcore.presentation.VanillaRevisions.numberedGuiScale()
                 && com.exiledradio.backportcore.presentation.VanillaRevisions.titleFadeIn() && !com.exiledradio.backportcore.presentation.VanillaRevisions.vboRemoved(),
@@ -241,5 +241,19 @@ public final class LookFeelSelfTest implements SelfTest {
         } finally {
             in.close();
         }
+    }
+
+    /** @return whether Backport Core downloads this file from Mojang ({@code namespace/path under sounds/}); it is in no jar since Core 1.9.1 */
+    private static boolean soundListed(String file) {
+        try (java.io.InputStream in = net.minecraftforge.fml.common.Loader.class.getClassLoader().getResourceAsStream("backportcore/mojang_sounds.txt")) {
+            for (String line : org.apache.commons.io.IOUtils.readLines(in, java.nio.charset.StandardCharsets.UTF_8)) {
+                if (line.endsWith(" " + file)) {
+                    return true;
+                }
+            }
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+        return false;
     }
 }

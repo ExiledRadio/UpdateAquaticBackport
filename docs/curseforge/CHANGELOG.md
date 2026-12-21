@@ -1,6 +1,7 @@
 # 1.6.1
 
 *   New setting: kelp and seagrass can stand still instead of swaying (Kelp, Sway). Turning it off can help the frame rate on some graphics cards, and it takes effect at once.
+*   Needs Backport Core 1.9.1 or later. The sounds are Mojang's files, so they are no longer in this jar: a chat message offers to download them from Mojang's servers.
 
 # 1.6.0
 
