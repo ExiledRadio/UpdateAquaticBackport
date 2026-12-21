@@ -2,6 +2,7 @@ package com.exiledradio.updateaquaticbackport.fish;
 
 import com.exiledradio.updateaquaticbackport.ModConfig;
 import com.exiledradio.updateaquaticbackport.UpdateAquaticBackport;
+import com.exiledradio.backportcore.worldgen.pack.host.PackWorlds;
 import com.exiledradio.updateaquaticbackport.common.ModernWorlds;
 import com.exiledradio.updateaquaticbackport.common.OceanKind;
 
@@ -80,6 +81,9 @@ public final class FishSpawning {
             return;
         }
         World world = event.getWorld();
+        if (PackWorlds.makes(world)) {
+            return; // the packs' biomes list their own fish
+        }
         BlockPos pos = event.getPos();
         String modern = ModernWorlds.biomeAt(world, pos);
         if (modern != null) {

@@ -167,6 +167,13 @@ public final class KelpSelfTest implements SelfTest {
             grownWet &= Waterlogging.hasWaterSource(world, p);
         }
         c.ok(grownWet, "every piece kelp grows into keeps the water it grew into");
+        Random ages = new Random(7L);
+        int[] seen = new int[16];
+        for (int i = 0; i < 400; i++) {
+            seen[kelp.generatedTop(ages).getValue(BlockKelp.AGE)]++;
+        }
+        c.ok(seen[12] > 0 && seen[13] > 0 && seen[14] > 0 && seen[12] + seen[13] + seen[14] == 400,
+                "generated kelp is nearly full grown, as today's (20-23 of 25)");
         BlockPos col2 = floor.add(7, 0, 5).up();
         world.setBlockState(col2, kelp.getDefaultState().withProperty(BlockKelp.AGE, 15), 3);
         kelp.randomTick(world, col2, world.getBlockState(col2), always);

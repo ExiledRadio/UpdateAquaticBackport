@@ -119,6 +119,15 @@ public class BlockKelp extends BlockUnderwater implements IGrowable {
         return this.topBlock().getDefaultState().withProperty(AGE, random.nextInt(15));
     }
 
+    /**
+     * @return a generated top: today's game (since 1.16) gives it age 20-23 of 25, so it grows 2 to 5 more blocks.
+     * 1.13's 0-22 let every kelp of a new ocean grow on to the surface, a chunk redraw for each block. One draw, as
+     * today's, so what else the chunk gets does not move.
+     */
+    public IBlockState generatedTop(Random random) {
+        return this.topBlock().getDefaultState().withProperty(AGE, (int) Math.round((20 + random.nextInt(4)) * AGE_STEP_CHANCE));
+    }
+
     // ------------------------------------------------------------------------------------------
     // Where it can be
     // ------------------------------------------------------------------------------------------

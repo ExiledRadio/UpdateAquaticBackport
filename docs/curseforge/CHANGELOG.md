@@ -1,6 +1,8 @@
 # 1.6.1
 
 *   New setting: kelp and seagrass can stand still instead of swaying (Kelp, Sway). Turning it off can help the frame rate on some graphics cards, and it takes effect at once.
+*   Fixed: kelp in new oceans kept growing up to the surface, which lowered the frame rate. It now stops after a few blocks, as in current Java. Old oceans keep the kelp they have.
+*   Fixed: too many fish in data pack worlds (William Wythers' Overhauled Overworld). The fish of the pack's own biomes and ours were both added.
 *   Needs Backport Core 1.9.1 or later. The sounds are Mojang's files, so they are no longer in this jar: a chat message offers to download them from Mojang's servers.
 
 # 1.6.0

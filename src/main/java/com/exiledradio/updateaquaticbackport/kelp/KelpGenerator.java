@@ -20,7 +20,7 @@ import net.minecraftforge.fml.common.IWorldGenerator;
 import java.util.Random;
 
 /**
- * Kelp forests and seagrass meadows in newly generated chunks, with 1.14.4's numbers.
+ * Kelp forests and seagrass meadows in newly generated chunks, with 1.14.4's numbers (a kelp top's age is today's).
  *
  * <h2>Where</h2>
  * By {@link OceanKind}, so it follows 1.13's ocean biomes when they are installed and the temperature
@@ -145,8 +145,7 @@ public final class KelpGenerator implements IWorldGenerator {
         for (int l = 0; l <= height; l++) {
             if (BlockKelp.isVanillaWaterSource(world, pos) && BlockKelp.isVanillaWaterSource(world, pos.up()) && plant.hasSupport(world, pos)) {
                 if (l == height) {
-                    // 1.14.4 gives a generated top age 0-22; here 0-13 of 16.
-                    Waterlogging.placeKeepingWater(world, pos, top.getDefaultState().withProperty(BlockKelp.AGE, random.nextInt(14)), 2);
+                    Waterlogging.placeKeepingWater(world, pos, top.generatedTop(random), 2);
                 } else {
                     Waterlogging.placeKeepingWater(world, pos, plant.getDefaultState(), 2);
                 }
@@ -155,7 +154,7 @@ public final class KelpGenerator implements IWorldGenerator {
                 if (l > 0) {
                     BlockPos below = pos.down();
                     if (top.hasSupport(world, below) && world.getBlockState(below.down()).getBlock() != top) {
-                        Waterlogging.placeKeepingWater(world, below, top.getDefaultState().withProperty(BlockKelp.AGE, random.nextInt(14)), 2);
+                        Waterlogging.placeKeepingWater(world, below, top.generatedTop(random), 2);
                     }
                 }
                 break;
