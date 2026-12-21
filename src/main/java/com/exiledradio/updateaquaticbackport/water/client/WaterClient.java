@@ -451,8 +451,9 @@ public final class WaterClient {
         g /= 255.0F;
         b /= 255.0F;
 
-        // Darker deeper down: below y=32 in the overworld, as all of vanilla's fog.
-        double dark = eye.y * world.provider.getVoidFogYFactor();
+        // Darker deeper down: the last 32 blocks above the world's bottom in the overworld, as all of vanilla's fog. Counted
+        // from the bottom as since 1.18 (FogRenderer: y - getMinBuildHeight()), so a world from y -64 is not black below 0.
+        double dark = (eye.y - com.exiledradio.backportcore.terrain.WorldHeights.minY(world)) * world.provider.getVoidFogYFactor();
         if (blind(entity)) {
             int duration = ((EntityLivingBase) entity).getActivePotionEffect(MobEffects.BLINDNESS).getDuration();
             dark = duration < 20 ? dark * (1.0F - duration / 20.0F) : 0.0D;

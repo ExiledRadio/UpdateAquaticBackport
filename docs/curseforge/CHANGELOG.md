@@ -1,3 +1,7 @@
+# 1.6.2
+
+*   Fixed: under water below y 0 (a Caves & Cliffs world from y -64) the screen went black. The water fog darkens only near the bottom of the world, as in current Java.
+
 # 1.6.1
 
 *   New setting: kelp and seagrass can stand still instead of swaying (Kelp, Sway). Turning it off can help the frame rate on some graphics cards, and it takes effect at once.
