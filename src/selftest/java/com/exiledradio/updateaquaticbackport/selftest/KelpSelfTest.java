@@ -458,6 +458,21 @@ public final class KelpSelfTest implements SelfTest {
         level.setTag("Sections", sections);
         c.eq(java.util.Collections.singletonList(new BlockPos(162, 101, -61)), LegacyWater.find(level, 10, -4),
                 "an old chunk's kelp is found by its saved id");
+        // The same chunk as Roughly Enough IDs, Just Enough IDs and Backport Core 2 save it: numbers into the section's
+        // own list of states, here 18 of them, the kelp last.
+        int[] palette = new int[18];
+        java.util.Arrays.fill(palette, Block.getIdFromBlock(Blocks.STONE) << 4);
+        palette[17] = id << 4;
+        byte[] numbers = new byte[4096];
+        numbers[index] = 1;
+        byte[] low = new byte[2048];
+        low[index >> 1] = (byte) (1 << ((index & 1) << 2));
+        section.removeTag("Add");
+        section.setByteArray("Blocks", numbers);
+        section.setByteArray("Data", low);
+        section.setIntArray("Palette", palette);
+        c.eq(java.util.Collections.singletonList(new BlockPos(162, 101, -61)), LegacyWater.find(level, 10, -4),
+                "and in a chunk saved with a mod that lifts the block id limit");
         BlockPos old = Pools.pool(c, 1).add(3, 1, 3);
         world.setBlockState(old, kelp.getDefaultState(), 2 | Waterlogging.REMOVE_WATER);
         c.ok(!Waterlogging.hasWater(world, old), "kelp as an old world loads it: no water of its own");
