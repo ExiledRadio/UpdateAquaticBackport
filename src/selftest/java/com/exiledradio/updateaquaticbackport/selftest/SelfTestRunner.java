@@ -73,6 +73,7 @@ public final class SelfTestRunner {
             new MechanicsSelfTest(),
             new ChestSelfTest(),
             new ParitySelfTest(),
+            new ModdedDimensionSelfTest(),
     };
 
     private final List<String> wanted;

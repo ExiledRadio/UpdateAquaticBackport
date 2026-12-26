@@ -331,6 +331,8 @@ config.updateaquaticbackport.bubbles.generate.tooltip=Bubble columns start over 
 # --- ocean ---
 config.updateaquaticbackport.oceans.underwaterCaves=Underwater Caves and Ravines
 config.updateaquaticbackport.oceans.underwaterCaves.tooltip=Underwater caves and ravines cut through ocean floors in newly generated chunks.
+config.updateaquaticbackport.oceans.moddedDimensions=Other Mods' Dimensions
+config.updateaquaticbackport.oceans.moddedDimensions.tooltip=1.13's ocean plants and mobs also appear by themselves in other mods' dimensions with oceans, rivers or beaches.
 
 # --- blocks ---
 config.updateaquaticbackport.blocks.placementRules.tooltip=1.13's looser placement: pumpkins, jack o'lanterns and fence gates need no block under them, and doors can be placed against the side of a block.

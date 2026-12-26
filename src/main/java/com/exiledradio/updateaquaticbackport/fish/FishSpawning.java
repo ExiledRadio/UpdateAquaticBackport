@@ -3,6 +3,7 @@ package com.exiledradio.updateaquaticbackport.fish;
 import com.exiledradio.updateaquaticbackport.ModConfig;
 import com.exiledradio.updateaquaticbackport.UpdateAquaticBackport;
 import com.exiledradio.backportcore.worldgen.pack.host.PackWorlds;
+import com.exiledradio.updateaquaticbackport.common.AquaticWorlds;
 import com.exiledradio.updateaquaticbackport.common.ModernWorlds;
 import com.exiledradio.updateaquaticbackport.common.OceanKind;
 
@@ -77,7 +78,7 @@ public final class FishSpawning {
      */
     @SubscribeEvent
     public static void potentialSpawns(WorldEvent.PotentialSpawns event) {
-        if (!spawns() || event.getType() != FishContent.waterAmbient()) {
+        if (!spawns() || event.getType() != FishContent.waterAmbient() || !AquaticWorlds.at(event.getWorld())) {
             return;
         }
         World world = event.getWorld();

@@ -332,6 +332,8 @@ config.updateaquaticbackport.bubbles.generate.tooltip=Kolumny bąbelków tworzą
 # --- ocean ---
 config.updateaquaticbackport.oceans.underwaterCaves=Podwodne jaskinie i wąwozy
 config.updateaquaticbackport.oceans.underwaterCaves.tooltip=Podwodne jaskinie i wąwozy przecinają dno oceanu w nowo wygenerowanych chunkach.
+config.updateaquaticbackport.oceans.moddedDimensions=Wymiary innych modów
+config.updateaquaticbackport.oceans.moddedDimensions.tooltip=Morskie rośliny i stworzenia z 1.13 pojawiają się same także w wymiarach innych modów z oceanami, rzekami lub plażami.
 
 # --- blocks ---
 config.updateaquaticbackport.blocks.placementRules.tooltip=Luźniejsze zasady stawiania z 1.13: dynie, latarnie dyniowe i furtki nie potrzebują bloku pod spodem, a drzwi można stawiać przy boku bloku.

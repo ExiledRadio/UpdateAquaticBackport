@@ -332,6 +332,8 @@ config.updateaquaticbackport.bubbles.generate.tooltip=새로 생성되는 청크
 # --- ocean ---
 config.updateaquaticbackport.oceans.underwaterCaves=수중 동굴과 협곡
 config.updateaquaticbackport.oceans.underwaterCaves.tooltip=새로 생성되는 청크에서 수중 동굴과 협곡이 바다 밑바닥을 가로지릅니다.
+config.updateaquaticbackport.oceans.moddedDimensions=다른 모드의 차원
+config.updateaquaticbackport.oceans.moddedDimensions.tooltip=1.13의 바다 식물과 몹이 바다, 강 또는 해변이 있는 다른 모드의 차원에도 자연적으로 나타납니다.
 
 # --- blocks ---
 config.updateaquaticbackport.blocks.placementRules.tooltip=1.13의 완화된 설치 규칙입니다. 호박, 잭오랜턴, 울타리 문은 아래에 블록이 없어도 되고, 문은 블록의 옆면에 설치할 수 있습니다.

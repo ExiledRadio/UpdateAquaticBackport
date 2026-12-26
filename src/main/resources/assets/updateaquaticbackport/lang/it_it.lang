@@ -332,6 +332,8 @@ config.updateaquaticbackport.bubbles.generate.tooltip=Le colonne di bolle si for
 # --- ocean ---
 config.updateaquaticbackport.oceans.underwaterCaves=Grotte e burroni sottomarini
 config.updateaquaticbackport.oceans.underwaterCaves.tooltip=Grotte e burroni sottomarini attraversano i fondali oceanici nei nuovi chunk.
+config.updateaquaticbackport.oceans.moddedDimensions=Dimensioni di altre mod
+config.updateaquaticbackport.oceans.moddedDimensions.tooltip=Le piante e le creature marine della 1.13 compaiono da sole anche nelle dimensioni di altre mod con oceani, fiumi o spiagge.
 
 # --- blocks ---
 config.updateaquaticbackport.blocks.placementRules.tooltip=Il posizionamento più permissivo della 1.13: zucche, lanterne di zucca e cancelletti non hanno bisogno di un blocco sotto, e le porte si possono piazzare contro il lato di un blocco.

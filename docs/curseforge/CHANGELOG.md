@@ -1,3 +1,9 @@
+# 1.6.3
+
+*   Fixed: kelp, seagrass, coral, fish, dolphins, turtles and drowned also appeared in other mods' dimensions, such as Prehistoric Nature's. They now stay in vanilla's and data packs' dimensions. To bring them back, turn on Other Mods' Dimensions (Ocean Biomes). Plants already generated stay.
+*   Fixed: guns that count their shots as damage, such as GVCReversion2's, broke when the last round was fired. Other mods' items now break as they do without this mod.
+*   Fixed: old kelp and other water plants could lose their water in worlds saved with an ID mod.
+
 # 1.6.2
 
 *   Fixed: under water below y 0 (a Caves & Cliffs world from y -64) the screen went black. The water fog darkens only near the bottom of the world, as in current Java.

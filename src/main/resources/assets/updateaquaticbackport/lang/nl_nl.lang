@@ -332,6 +332,8 @@ config.updateaquaticbackport.bubbles.generate.tooltip=Bellenkolommen vormen zich
 # --- ocean ---
 config.updateaquaticbackport.oceans.underwaterCaves=Grotten en ravijnen onder water
 config.updateaquaticbackport.oceans.underwaterCaves.tooltip=Grotten en ravijnen onder water snijden in nieuw gegenereerde chunks door de oceaanbodem.
+config.updateaquaticbackport.oceans.moddedDimensions=Dimensies van andere mods
+config.updateaquaticbackport.oceans.moddedDimensions.tooltip=De zeeplanten en wezens van 1.13 verschijnen ook vanzelf in dimensies van andere mods met oceanen, rivieren of stranden.
 
 # --- blocks ---
 config.updateaquaticbackport.blocks.placementRules.tooltip=De ruimere plaatsingsregels van 1.13: pompoenen, jack-o'-lanterns en poorten hebben geen blok eronder nodig, en deuren kunnen tegen de zijkant van een blok worden geplaatst.

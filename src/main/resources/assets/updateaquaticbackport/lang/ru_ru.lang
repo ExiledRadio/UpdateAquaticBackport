@@ -332,6 +332,8 @@ config.updateaquaticbackport.bubbles.generate.tooltip=Колонны пузыр�
 # --- ocean ---
 config.updateaquaticbackport.oceans.underwaterCaves=Подводные пещеры и овраги
 config.updateaquaticbackport.oceans.underwaterCaves.tooltip=Подводные пещеры и овраги прорезают океанское дно во вновь сгенерированных чанках.
+config.updateaquaticbackport.oceans.moddedDimensions=Измерения других модов
+config.updateaquaticbackport.oceans.moddedDimensions.tooltip=Морские растения и существа из 1.13 сами появляются и в измерениях других модов с океанами, реками или пляжами.
 
 # --- blocks ---
 config.updateaquaticbackport.blocks.placementRules.tooltip=Более свободная установка из 1.13: тыквам, светильникам Джека и воротам не нужен блок под ними, а двери можно ставить к боковой стороне блока.

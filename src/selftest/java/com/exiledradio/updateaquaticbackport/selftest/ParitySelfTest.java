@@ -309,6 +309,13 @@ public final class ParitySelfTest implements SelfTest {
         } finally {
             ModConfig.mechanics.toolsBreakOnLastUse = true;
         }
+        ItemStack gun = new ItemStack(new net.minecraft.item.Item().setMaxStackSize(1).setMaxDamage(5).setRegistryName("testguns", "rifle"));
+        boolean broke = false;
+        for (int shot = 0; shot < 5; shot++) {
+            broke |= gun.attemptDamageItem(1, rand, null);
+        }
+        c.ok(!broke && gun.getItemDamage() == 5, "another mod's gun stays, empty, after its last shot: " + gun.getItemDamage());
+        c.ok(gun.attemptDamageItem(1, rand, null), "and breaks one use later, as in 1.12.2");
         ItemStack elytra = new ItemStack(Items.ELYTRA);
         elytra.setItemDamage(elytra.getMaxDamage() - 2);
         c.ok(!elytra.attemptDamageItem(1, rand, null), "an elytra worn down to 1 stays (unusable, as vanilla)");

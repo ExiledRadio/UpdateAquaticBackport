@@ -332,6 +332,8 @@ config.updateaquaticbackport.bubbles.generate.tooltip=Колони бульба�
 # --- ocean ---
 config.updateaquaticbackport.oceans.underwaterCaves=Підводні печери та яри
 config.updateaquaticbackport.oceans.underwaterCaves.tooltip=Підводні печери та яри прорізають океанське дно в щойно згенерованих чанках.
+config.updateaquaticbackport.oceans.moddedDimensions=Виміри інших модів
+config.updateaquaticbackport.oceans.moddedDimensions.tooltip=Морські рослини та істоти з 1.13 самі з'являються і у вимірах інших модів з океанами, річками чи пляжами.
 
 # --- blocks ---
 config.updateaquaticbackport.blocks.placementRules.tooltip=Вільніше розміщення з 1.13: гарбузам, ліхтарям Джека та хвірткам не потрібен блок під ними, а двері можна ставити до бічної сторони блока.

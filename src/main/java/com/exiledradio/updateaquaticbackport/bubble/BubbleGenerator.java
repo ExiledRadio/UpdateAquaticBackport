@@ -3,6 +3,7 @@ package com.exiledradio.updateaquaticbackport.bubble;
 import com.exiledradio.backportcore.terrain.WorldHeights;
 import com.exiledradio.backportcore.worldgen.FlatWorlds;
 import com.exiledradio.updateaquaticbackport.ModConfig;
+import com.exiledradio.updateaquaticbackport.common.AquaticWorlds;
 
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
@@ -34,6 +35,7 @@ public final class BubbleGenerator implements IWorldGenerator {
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world, IChunkGenerator generator, IChunkProvider provider) {
         if (!ModConfig.bubbles.generate || BubbleContent.column() == null || world.provider.doesWaterVaporize()
+                || !AquaticWorlds.at(world)
                 || !FlatWorlds.decoration(world) && !FlatWorlds.modern(world)) {
             // A superflat world made before 1.9.0 without decoration gets none. Today the magma of its ocean ruins
             // has columns, as chunks finish all magma the same way.

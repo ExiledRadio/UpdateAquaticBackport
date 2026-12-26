@@ -332,6 +332,8 @@ config.updateaquaticbackport.bubbles.generate.tooltip=Blasensäulen bilden sich 
 # --- ocean ---
 config.updateaquaticbackport.oceans.underwaterCaves=Unterwasserhöhlen und -schluchten
 config.updateaquaticbackport.oceans.underwaterCaves.tooltip=Unterwasserhöhlen und -schluchten durchziehen in neu generierten Chunks den Meeresboden.
+config.updateaquaticbackport.oceans.moddedDimensions=Dimensionen anderer Mods
+config.updateaquaticbackport.oceans.moddedDimensions.tooltip=Die Meerespflanzen und Kreaturen der 1.13 erscheinen auch in Dimensionen anderer Mods mit Ozeanen, Flüssen oder Stränden von selbst.
 
 # --- blocks ---
 config.updateaquaticbackport.blocks.placementRules.tooltip=Die lockerere Platzierung von 1.13: Kürbisse, Kürbislaternen und Zauntore brauchen keinen Block darunter, und Türen lassen sich an die Seite eines Blocks setzen.

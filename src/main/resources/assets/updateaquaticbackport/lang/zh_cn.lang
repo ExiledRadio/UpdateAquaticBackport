@@ -332,6 +332,8 @@ config.updateaquaticbackport.bubbles.generate.tooltip=在新生成的区块中�
 # --- ocean ---
 config.updateaquaticbackport.oceans.underwaterCaves=水下洞穴与峡谷
 config.updateaquaticbackport.oceans.underwaterCaves.tooltip=在新生成的区块中，水下洞穴与峡谷会贯穿海底。
+config.updateaquaticbackport.oceans.moddedDimensions=其他模组的维度
+config.updateaquaticbackport.oceans.moddedDimensions.tooltip=1.13 的海洋植物和生物也会自然出现在其他模组中有海洋、河流或沙滩的维度。
 
 # --- blocks ---
 config.updateaquaticbackport.blocks.placementRules.tooltip=1.13更宽松的放置规则：南瓜、南瓜灯和栅栏门下方无需方块，门也可以贴着方块侧面放置。

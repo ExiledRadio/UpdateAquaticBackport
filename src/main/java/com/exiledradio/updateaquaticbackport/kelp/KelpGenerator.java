@@ -1,6 +1,7 @@
 package com.exiledradio.updateaquaticbackport.kelp;
 
 import com.exiledradio.updateaquaticbackport.ModConfig;
+import com.exiledradio.updateaquaticbackport.common.AquaticWorlds;
 import com.exiledradio.updateaquaticbackport.common.ModernWorlds;
 import com.exiledradio.updateaquaticbackport.common.OceanKind;
 
@@ -56,7 +57,7 @@ public final class KelpGenerator implements IWorldGenerator {
 
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world, IChunkGenerator generator, IChunkProvider provider) {
-        if (!KelpContent.enabled() || !ModConfig.kelp.generate || !world.provider.isSurfaceWorld()
+        if (!KelpContent.enabled() || !ModConfig.kelp.generate || !world.provider.isSurfaceWorld() || !AquaticWorlds.at(world)
                 || ModernWorlds.placesFeatures(world, generator) || !FlatWorlds.decoration(world)) {
             // Caves & Cliffs' 1.18 generator places 1.18.2's own kelp and seagrass in its oceans, rivers and swamps;
             // a superflat world without decoration gets no features.
