@@ -1,3 +1,7 @@
+# 1.6.4
+
+*   Fixed: hundreds of guardians in the lakes of some modpack biomes, such as RLCraft Dregora's Ravenous Jungle. Squid no longer disappear from biomes where a pack lists guardians as water creatures: only squid count toward the limit there.
+
 # 1.6.3
 
 *   Fixed: kelp, seagrass, coral, fish, dolphins, turtles and drowned also appeared in other mods' dimensions, such as Prehistoric Nature's. They now stay in vanilla's and data packs' dimensions. To bring them back, turn on Other Mods' Dimensions (Ocean Biomes). Plants already generated stay.

@@ -71,6 +71,7 @@ public final class SelfTestRunner {
             new FlatSelfTest(),
             new CommandsFurnaceSelfTest(),
             new MechanicsSelfTest(),
+            new WaterCreatureCapSelfTest(),
             new ChestSelfTest(),
             new ParitySelfTest(),
             new ModdedDimensionSelfTest(),
