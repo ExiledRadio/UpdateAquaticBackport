@@ -7,8 +7,8 @@ import net.minecraft.block.BlockChest;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityOcelot;
-import net.minecraft.init.Blocks;
 import net.minecraft.inventory.InventoryLargeChest;
+import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
@@ -23,6 +23,13 @@ import net.minecraft.world.World;
 import net.minecraftforge.items.VanillaDoubleChestItemHandler;
 
 import javax.annotation.Nullable;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 1.13's chest pairing (patch P11, {@code asm/ChestPairingPatch}): which chest a chest is joined to is stored, as
@@ -42,8 +49,9 @@ import javax.annotation.Nullable;
  * single; placed normally it joins a single chest of the same kind on its left or right that faces the same way.
  * Breaking a half leaves the other single.
  *
- * <p>Only vanilla's chest and trapped chest (and their own tile entity class) are handled; another mod's chest
- * subclass keeps 1.12.2's rules. Off ({@code mechanics.chestPairing}), everything is 1.12.2's, stored pairings are
+ * <p>Vanilla's chest and trapped chest are handled, other mods' chests that use vanilla's pairing code as it is, and
+ * Quark's wooden chests, which have a copy of it (patched too, and marked: {@link #MARK}). A chest joins only one of its
+ * own kind. Another mod's chest with rules of its own keeps them. Off ({@code mechanics.chestPairing}), everything is 1.12.2's, stored pairings are
  * kept but not used.
  */
 public final class ChestPairing {
@@ -51,6 +59,17 @@ public final class ChestPairing {
     /** The stored pairing, in the tile entity's Forge data. */
     public static final String KEY = "UpdateAquaticChestPair";
     private static final byte SINGLE = -1;
+    /** The field that {@code ChestPairingPatch} gives another mod's class once its own pairing code is patched. */
+    public static final String MARK = "updateaquatic$chestPairing";
+
+    /** What a chest class must leave to vanilla to be handled unpatched, by development and release name. */
+    private static final Set<String> PAIRING_METHODS = new HashSet<String>(Arrays.asList(
+            "getBoundingBox", "func_185496_a", "onBlockAdded", "func_176213_c", "getStateForPlacement", "func_180642_a",
+            "onBlockPlacedBy", "func_180633_a", "canPlaceBlockAt", "func_176196_c", "getContainer", "func_189418_a",
+            "getAdjacentChest", "func_174911_a", "checkForAdjacentChests", "func_145979_i", "getUpdatePacket", "func_189518_D_",
+            "onDataPacket", "getCapability"));
+    /** Chest classes, blocks and tile entities, and whether they are handled. */
+    private static final Map<Class<?>, Boolean> HANDLED = new ConcurrentHashMap<Class<?>, Boolean>();
 
     private static final AxisAlignedBB NORTH = new AxisAlignedBB(0.0625D, 0.0D, 0.0D, 0.9375D, 0.875D, 0.9375D);
     private static final AxisAlignedBB SOUTH = new AxisAlignedBB(0.0625D, 0.0D, 0.0625D, 0.9375D, 0.875D, 1.0D);
@@ -84,18 +103,62 @@ public final class ChestPairing {
         return ModConfig.mechanics.chestPairing;
     }
 
-    /** Vanilla's chest or trapped chest, with the setting on. */
+    /** A chest block this pairs, with the setting on. */
     public static boolean handles(Block block) {
-        return on() && (block == Blocks.CHEST || block == Blocks.TRAPPED_CHEST);
+        return on() && block instanceof BlockChest && handled(block.getClass(), BlockChest.class);
     }
 
-    /** A vanilla chest tile entity in a world, on a vanilla chest block, with the setting on. */
+    /** A chest tile entity this pairs, in a world and on a chest block this pairs, with the setting on. */
     public static boolean handles(TileEntityChest chest) {
-        if (!on() || chest.getClass() != TileEntityChest.class || chest.getWorld() == null) {
+        return on() && chest.getWorld() != null && handled(chest.getClass(), TileEntityChest.class)
+                && handles(chest.getWorld().getBlockState(chest.getPos()).getBlock());
+    }
+
+    private static boolean handled(Class<?> type, Class<?> vanilla) {
+        if (type == vanilla) {
+            return true;
+        }
+        Boolean known = HANDLED.get(type);
+        if (known == null) {
+            known = leavesPairingAlone(type, vanilla);
+            HANDLED.put(type, known);
+        }
+        return known;
+    }
+
+    /** Whether every class between this and vanilla's is patched or has no pairing code of its own. */
+    private static boolean leavesPairingAlone(Class<?> type, Class<?> vanilla) {
+        try {
+            for (Class<?> c = type; c != vanilla; c = c.getSuperclass()) {
+                if (marked(c)) {
+                    continue;
+                }
+                for (Method m : c.getDeclaredMethods()) {
+                    if (PAIRING_METHODS.contains(m.getName())) {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        } catch (LinkageError e) { // names a class of a mod that is not there
             return false;
         }
-        Block block = chest.getWorld().getBlockState(chest.getPos()).getBlock();
-        return block == Blocks.CHEST || block == Blocks.TRAPPED_CHEST;
+    }
+
+    private static boolean marked(Class<?> type) {
+        for (Field f : type.getDeclaredFields()) {
+            if (f.getName().equals(MARK)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The chest at a place if it is this block and, where one block has several kinds, of this kind. */
+    @Nullable
+    private static TileEntityChest chestAt(IBlockAccess world, BlockPos pos, Block block, @Nullable Object kind) {
+        TileEntityChest chest = chestAt(world, pos, block);
+        return chest != null && ChestKinds.of(chest) == kind ? chest : null;
     }
 
     @Nullable
@@ -103,8 +166,12 @@ public final class ChestPairing {
         if (world.getBlockState(pos).getBlock() != block) {
             return null;
         }
-        TileEntity tile = world.getTileEntity(pos);
-        return tile != null && tile.getClass() == TileEntityChest.class ? (TileEntityChest) tile : null;
+        return supported(world.getTileEntity(pos));
+    }
+
+    @Nullable
+    private static TileEntityChest supported(@Nullable TileEntity tile) {
+        return tile instanceof TileEntityChest && handled(tile.getClass(), TileEntityChest.class) ? (TileEntityChest) tile : null;
     }
 
     /** @return the stored pairing: null unknown, {@link #SINGLE}, or a facing index */
@@ -141,13 +208,14 @@ public final class ChestPairing {
             if (dir.getAxis().isVertical()) {
                 return null;
             }
-            TileEntityChest other = chestAt(world, pos.offset(dir), block);
+            TileEntityChest other = chestAt(world, pos.offset(dir), block, ChestKinds.of(chest));
             Byte back = other == null ? null : stored(other);
             return back != null && back == dir.getOpposite().getIndex() ? dir : null;
         }
         // Not stored: 1.12.2's pairing, with an unstored neighbor that pairs back.
-        EnumFacing pick = legacyPick(world, pos, block);
-        if (pick != null && legacyPick(world, pos.offset(pick), block) != pick.getOpposite()) {
+        Object kind = ChestKinds.of(chest);
+        EnumFacing pick = legacyPick(world, pos, block, kind);
+        if (pick != null && legacyPick(world, pos.offset(pick), block, kind) != pick.getOpposite()) {
             pick = null;
         }
         // A chest with nothing to pair with stays unstored: while a structure is built, its other half may be next.
@@ -162,9 +230,9 @@ public final class ChestPairing {
     }
 
     @Nullable
-    private static EnumFacing legacyPick(IBlockAccess world, BlockPos pos, Block block) {
+    private static EnumFacing legacyPick(IBlockAccess world, BlockPos pos, Block block, @Nullable Object kind) {
         for (EnumFacing dir : LEGACY_ORDER) {
-            TileEntityChest other = chestAt(world, pos.offset(dir), block);
+            TileEntityChest other = chestAt(world, pos.offset(dir), block, kind);
             if (other != null && stored(other) == null) {
                 return dir;
             }
@@ -215,17 +283,18 @@ public final class ChestPairing {
         EnumFacing facing = placer.getHorizontalFacing().getOpposite();
         EnumFacing partner = null;
         boolean sneaking = placer.isSneaking();
+        Object kind = ChestKinds.held(block, placer);
         if (sneaking && clicked != null && clicked.getAxis().isHorizontal()) {
-            EnumFacing attach = attachable(world, pos, clicked.getOpposite(), block);
+            EnumFacing attach = attachable(world, pos, clicked.getOpposite(), block, kind);
             if (attach != null && attach.getAxis() != clicked.getAxis()) {
                 facing = attach;
                 partner = clicked.getOpposite();
             }
         }
         if (partner == null && !sneaking) {
-            if (facing == attachable(world, pos, facing.rotateY(), block)) {
+            if (facing == attachable(world, pos, facing.rotateY(), block, kind)) {
                 partner = facing.rotateY();
-            } else if (facing == attachable(world, pos, facing.rotateYCCW(), block)) {
+            } else if (facing == attachable(world, pos, facing.rotateYCCW(), block, kind)) {
                 partner = facing.rotateYCCW();
             }
         }
@@ -235,10 +304,10 @@ public final class ChestPairing {
 
     /** 1.13's {@code getDirectionToAttach}: the facing of a single chest of this kind on that side, else null. */
     @Nullable
-    private static EnumFacing attachable(World world, BlockPos pos, EnumFacing side, Block block) {
+    private static EnumFacing attachable(World world, BlockPos pos, EnumFacing side, Block block, @Nullable Object kind) {
         BlockPos at = pos.offset(side);
         IBlockState state = world.getBlockState(at);
-        if (state.getBlock() != block || chestAt(world, at, block) == null || partner(world, at) != null) {
+        if (state.getBlock() != block || chestAt(world, at, block, kind) == null || partner(world, at) != null) {
             return null;
         }
         return state.getValue(BlockChest.FACING);
@@ -249,9 +318,11 @@ public final class ChestPairing {
         Pending pending = PENDING.get();
         PENDING.remove();
         // Stored single first, so a neighbor without a stored pairing does not take this new chest as its 1.12.2 pair.
-        TileEntity self = world.getTileEntity(pos);
-        if (self instanceof TileEntityChest && self.getClass() == TileEntityChest.class) {
-            store((TileEntityChest) self, null);
+        TileEntityChest self = supported(world.getTileEntity(pos));
+        Object kind = ChestKinds.of(block, stack);
+        if (self != null) {
+            ChestKinds.set(self, kind);
+            store(self, null);
         }
         EnumFacing partner;
         if (pending != null && pending.pos.equals(pos)) {
@@ -259,10 +330,10 @@ public final class ChestPairing {
         } else {
             // Placed without our placement state (another mod's code): the normal, non-sneaking rule.
             EnumFacing facing = state.getValue(BlockChest.FACING);
-            partner = facing == attachable(world, pos, facing.rotateY(), block) ? facing.rotateY()
-                    : facing == attachable(world, pos, facing.rotateYCCW(), block) ? facing.rotateYCCW() : null;
+            partner = facing == attachable(world, pos, facing.rotateY(), block, kind) ? facing.rotateY()
+                    : facing == attachable(world, pos, facing.rotateYCCW(), block, kind) ? facing.rotateYCCW() : null;
         }
-        if (partner != null && attachable(world, pos, partner, block) == null) {
+        if (partner != null && attachable(world, pos, partner, block, kind) == null) {
             partner = null;
         }
         join(world, pos, partner);
@@ -272,6 +343,12 @@ public final class ChestPairing {
                 ((TileEntityChest) tile).setCustomName(stack.getDisplayName());
             }
         }
+    }
+
+    /** Quark's chest item: the kind of a chest beside the place, or null (no kind) where chests pair by this. */
+    @Nullable
+    public static Object kindBeside(@Nullable Object kind, ItemBlock item) {
+        return handles(item.getBlock()) ? null : kind;
     }
 
     /** {@code canPlaceBlockAt}: anywhere the block can go (1.12.2 refused beside a double chest or two chests). */
@@ -287,8 +364,8 @@ public final class ChestPairing {
         if (!handles(block) || world.isRemote) {
             return;
         }
-        TileEntity tile = world.getTileEntity(pos);
-        Byte stored = tile instanceof TileEntityChest && tile.getClass() == TileEntityChest.class ? stored((TileEntityChest) tile) : null;
+        TileEntityChest chest = supported(world.getTileEntity(pos));
+        Byte stored = chest == null ? null : stored(chest);
         if (stored == null || stored == SINGLE || EnumFacing.byIndex(stored).getAxis().isVertical()) {
             return;
         }
