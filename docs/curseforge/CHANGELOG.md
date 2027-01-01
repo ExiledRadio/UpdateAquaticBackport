@@ -1,3 +1,8 @@
+# 1.6.5
+
+*   Fixed: ocean ruins on sloping sea floors stood a few blocks above the ground. New ruins get sand or gravel under them.
+*   Two of Quark's wooden chests can stand side by side without joining, as vanilla's can: place the second while sneaking. The same goes for other mods' chests that work like vanilla's.
+
 # 1.6.4
 
 *   Fixed: hundreds of guardians in the lakes of some modpack biomes, such as RLCraft Dregora's Ravenous Jungle. Squid no longer disappear from biomes where a pack lists guardians as water creatures: only squid count toward the limit there.

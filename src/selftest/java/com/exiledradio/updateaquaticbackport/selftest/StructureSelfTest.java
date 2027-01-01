@@ -102,6 +102,7 @@ public final class StructureSelfTest implements SelfTest {
         registration();
         biomes();
         templates();
+        groundUnderRuins();
         loot();
         generation();
     }
@@ -319,6 +320,47 @@ public final class StructureSelfTest implements SelfTest {
                 "shipwreck files carry the three chest markers: " + markers);
         c.ok(markers.containsKey("chest") && markers.containsKey("drowned"), "ruin files carry chest and drowned markers: " + markers);
         c.ok(heart != null, "the heart of the sea exists (conduit stream on)");
+    }
+
+    /** A ruin a few blocks above the floor gets sand or gravel under it; over a ravine, or in a world that is today's, it does not. */
+    private void groundUnderRuins() {
+        for (ResourceLocation id : new ResourceLocation[]{MapGenOceanRuin.BRICK[0], MapGenOceanRuin.WARM[0]}) {
+            boolean warm = id.getPath().contains("warm");
+            Block ground = warm ? Blocks.SAND : Blocks.GRAVEL;
+            c.eq("0 open", below(id, warm, 3, ground, false), id + " three above the floor stands on ground");
+            c.eq("0 filled", below(id, warm, 12, ground, false), id + " twelve above the floor is left as it is");
+            c.eq("0 filled", below(id, warm, 3, ground, true), id + " in a world that is today's is left as it is");
+        }
+    }
+
+    /** @return how many blocks are open, or filled, between the floor and the lowest blocks of a ruin {@code gap} above it */
+    private String below(ResourceLocation id, boolean warm, int gap, Block ground, boolean today) {
+        BlockPos floor = c.area();
+        for (BlockPos p : BlockPos.getAllInBox(floor.add(-1, 0, -1), floor.add(9, 0, 9))) {
+            world.setBlockState(p, Blocks.STONE.getDefaultState(), 2);
+            for (int up = 1; up <= gap; up++) {
+                world.setBlockState(p.up(up), Blocks.WATER.getDefaultState(), 2);
+            }
+        }
+        OceanRuinPiece piece = new OceanRuinPiece(id, floor.up(gap + 1), Rotation.NONE, 1.0F, warm, false, new Random(7));
+        if (today) {
+            piece.byPosition();
+        }
+        piece.addComponentParts(world, new Random(7), piece.getBoundingBox());
+        StructureBoundingBox box = piece.getBoundingBox();
+        int open = 0;
+        int filled = 0;
+        for (BlockPos p : BlockPos.getAllInBox(new BlockPos(box.minX, box.minY, box.minZ), new BlockPos(box.maxX, box.minY, box.maxZ))) {
+            for (int down = 1; down <= gap && world.getBlockState(p).getMaterial().blocksMovement(); down++) {
+                if (world.getBlockState(p.down(down)).getBlock() == ground) {
+                    filled++;
+                } else {
+                    open++;
+                }
+            }
+        }
+        c.ok(open + filled > 0, id + " has blocks in its lowest layer");
+        return gap <= 8 && !today ? open + " open" : filled + " filled";
     }
 
     /** Pivots by kind: shipwrecks turn around (4, 0, 15), ruins around their corner. */

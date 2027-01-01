@@ -32,6 +32,9 @@ import java.util.Random;
  */
 public class OceanRuinPiece extends TemplatePiece {
 
+    /** How far down the sea floor may be for a ruin to get ground under it: not down into a ravine or cave. */
+    private static final int DEEPEST_GROUND = 8;
+
     private boolean warm;
     private boolean large;
 
@@ -92,6 +95,43 @@ public class OceanRuinPiece extends TemplatePiece {
             y = lowest + 1;
         }
         setOrigin(new BlockPos(x0, y, z0));
+    }
+
+    @Override
+    public boolean addComponentParts(World world, Random random, StructureBoundingBox chunk) {
+        boolean placed = super.addComponentParts(world, random, chunk);
+        if (this.palette >= 0) { // below 0: a world that is today's block for block
+            fillBelow(world, chunk);
+        }
+        return placed;
+    }
+
+    /**
+     * Today's height leaves a ruin up to two blocks above a sloping floor, and more above a hollow. Here sand or gravel
+     * goes under its lowest blocks, down to the floor.
+     */
+    private void fillBelow(World world, StructureBoundingBox chunk) {
+        IBlockState ground = (this.warm ? Blocks.SAND : Blocks.GRAVEL).getDefaultState();
+        StructureBoundingBox box = this.boundingBox;
+        for (int x = Math.max(box.minX, chunk.minX); x <= Math.min(box.maxX, chunk.maxX); x++) {
+            for (int z = Math.max(box.minZ, chunk.minZ); z <= Math.min(box.maxZ, chunk.maxZ); z++) {
+                BlockPos lowest = new BlockPos(x, box.minY, z);
+                if (!isGround(world, lowest)) {
+                    continue;
+                }
+                int gap = 0;
+                while (gap <= DEEPEST_GROUND && !isGround(world, lowest.down(gap + 1))) {
+                    gap++;
+                }
+                for (int down = gap <= DEEPEST_GROUND ? gap : 0; down > 0; down--) {
+                    world.setBlockState(lowest.down(down), ground, 2);
+                }
+            }
+        }
+    }
+
+    private static boolean isGround(World world, BlockPos pos) {
+        return world.getBlockState(pos).getMaterial().blocksMovement();
     }
 
     @Override
